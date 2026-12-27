@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Mellow、Windows と Linux のための静かなブラウザー</title>
+    <meta name="description" content="Mellow は Windows と Linux のためのミニマルなブラウザーです。最初の起動から広告とトラッカーをブロックします。アカウントもテレメトリーも AI もありません。">
+    <meta name="theme-color" content="#FBE7EB" media="(prefers-color-scheme: light)">
+    <meta name="theme-color" content="#2C2326" media="(prefers-color-scheme: dark)">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Mellow、Windows と Linux のための静かなブラウザー">
+    <meta property="og:description" content="Mellow は Windows と Linux のためのミニマルなブラウザーです。最初の起動から広告とトラッカーをブロックします。アカウントもテレメトリーも AI もありません。">
+    <meta property="og:locale" content="ja_JP">
+    <meta property="og:url" content="https://mellow-browser.github.io/ja/">
+    <meta property="og:image" content="https://mellow-browser.github.io/img/preview-ja.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Mellow のロゴ、「でしゃばらないブラウザー」という言葉、花の咲いた木の絵を表示した Mellow のウィンドウ。">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="canonical" href="https://mellow-browser.github.io/ja/">
+    <link rel="alternate" hreflang="en" href="https://mellow-browser.github.io/">
+    <link rel="alternate" hreflang="de" href="https://mellow-browser.github.io/de/">
+    <link rel="alternate" hreflang="es" href="https://mellow-browser.github.io/es/">
+    <link rel="alternate" hreflang="fr" href="https://mellow-browser.github.io/fr/">
+    <link rel="alternate" hreflang="it" href="https://mellow-browser.github.io/it/">
+    <link rel="alternate" hreflang="pl" href="https://mellow-browser.github.io/pl/">
+    <link rel="alternate" hreflang="pt" href="https://mellow-browser.github.io/pt/">
+    <link rel="alternate" hreflang="ru" href="https://mellow-browser.github.io/ru/">
+    <link rel="alternate" hreflang="ja" href="https://mellow-browser.github.io/ja/">
+    <link rel="alternate" hreflang="zh-Hans" href="https://mellow-browser.github.io/zh/">
+    <link rel="alternate" hreflang="x-default" href="https://mellow-browser.github.io/">
+    <link rel="icon" href="../img/icon.svg" type="image/svg+xml" data-asleep="../img/sleeping-tab.svg">
+    <link rel="stylesheet" href="../style.css">
+    <script src="../script.js" defer></script>
+  </head>
+  <body>
+    <header class="site-header">
+      <a href="#top" aria-label="Mellow"><img class="on-light" src="../img/logo-on-light.svg" alt="" width="101" height="34"><img class="on-dark" src="../img/logo-on-dark.svg" alt="" width="101" height="34"></a>
+      <nav aria-label="ページメニュー">
+        <a class="wide" href="#privacy">プライバシー</a>
+        <a class="wide" href="#questions">質問</a>
+        <button type="button" popovertarget="languages"><span lang="ja">日本語</span></button>
+        <div id="languages" popover>
+          <a href="../index.html" hreflang="en" lang="en">English</a>
+          <a href="../de/index.html" hreflang="de" lang="de">Deutsch</a>
+          <a href="../es/index.html" hreflang="es" lang="es">Español</a>
+          <a href="../fr/index.html" hreflang="fr" lang="fr">Français</a>
+          <a href="../it/index.html" hreflang="it" lang="it">Italiano</a>
+          <a href="../pl/index.html" hreflang="pl" lang="pl">Polski</a>
+          <a href="../pt/index.html" hreflang="pt" lang="pt-BR">Português</a>
+          <a href="../ru/index.html" hreflang="ru" lang="ru">Русский</a>
+          <a href="index.html" hreflang="ja" lang="ja" aria-current="page">日本語</a>
+          <a href="../zh/index.html" hreflang="zh-Hans" lang="zh-Hans">简体中文</a>
+        </div>
+      </nav>
+      <a class="button" href="#download">ダウンロード</a>
+    </header>
+    <main id="top">
+      <section class="hero">
+        <h1>でしゃばらないブラウザー</h1>
+        <div>
+          <p>細いバーが 1 本。残りはすべてページです。Mellow は最初の起動から広告とトラッカーをブロックします。</p>
+          <a class="button" href="#download">ダウンロード</a>
+        </div>
+        <div class="window">
+          <picture>
+            <source media="(prefers-color-scheme: dark)" srcset="../img/window-en-dark-900.webp 900w, ../img/window-en-dark.webp 1800w" sizes="(max-width: 640px) 600px, (max-width: 900px) 760px, 75vw">
+            <img src="../img/window-en-light.webp" srcset="../img/window-en-light-900.webp 900w, ../img/window-en-light.webp 1800w" sizes="(max-width: 640px) 600px, (max-width: 900px) 760px, 75vw" width="1800" height="1035" alt="Mellow のウィンドウ。アドレスと 4 つのタブがある細いピンクのバーと、その下に花の咲いた木の絵のページ。" fetchpriority="high">
+          </picture>
+        </div>
+      </section>
+      <section class="bar">
+        <h2>高さ 44 ピクセルのバーにすべてを</h2>
+        <p>アドレス、タブ、メニューが 1 行に収まります。実際の大きさはこのとおりです。</p>
+        <div class="strip" role="region" aria-label="実際の大きさの Mellow のバー" tabindex="0"><picture><source media="(prefers-color-scheme: dark)" srcset="../img/bar-en-dark.webp"><img src="../img/bar-en-light.webp" width="1200" height="44" alt="Mellow のバー。矢印、再読み込み、星の付いたアドレス、4 つのタブ、メニュー。" loading="lazy"></picture></div>
+      </section>
+      <section class="desk">
+        <h2>1 つのウィンドウに最大 4 ページ</h2>
+        <p>Split View はページを並べて表示します。タブは名前付きのグループにまとめたり、別々のスペースに分けたり、横に移したりできます。</p>
+        <picture>
+          <source media="(prefers-color-scheme: dark)" srcset="../img/split-en-dark-900.webp 900w, ../img/split-en-dark.webp 1800w" sizes="(max-width: 900px) 92vw, 85vw">
+          <img src="../img/split-en-light.webp" srcset="../img/split-en-light-900.webp 900w, ../img/split-en-light.webp 1800w" sizes="(max-width: 900px) 92vw, 85vw" width="1800" height="1035" alt="左側に Trip to Arles と Kitchen のグループのタブがあり、絵と列車の時刻表の 2 ページを並べた Mellow のウィンドウ。" loading="lazy">
+        </picture>
+      </section>
+      <section class="privacy" id="privacy">
+        <h2>アカウントも、テレメトリーも、AI もなし</h2>
+        <p>履歴、ブックマーク、設定はお使いのディスクに残ります。開いたページのほかに、Mellow が通信するのは次の場合だけです。</p>
+        <dl>
+          <dt>ブロックリスト</dt>
+          <dd>EasyList、uBlock Origin、Brave、CERT Polska、PhishDestroy が作る広告、トラッカー、詐欺サイトのリストを 1 日 1 回ダウンロードします。</dd>
+          <dt>新しいバージョン</dt>
+          <dd>更新があるか確認します。その際に識別子は送りません。</dd>
+          <dt>拡張機能</dt>
+          <dd>追加した場合、Mellow は 1 日 1 回新しいバージョンを確認します。確認先は GitHub 上の作者で、Chrome ウェブストアはオンにしたときだけです。</dd>
+          <dt>検索</dt>
+          <dd>バーに入力した言葉は、Enter キーを押した後に DuckDuckGo、または選んだ検索エンジンに送られます。入力中の候補は、オンにするまでオフです。</dd>
+        </dl>
+      </section>
+      <section class="faces">
+        <h2>意味のある 3 つの顔</h2>
+        <article class="private">
+          <img src="../img/private-mode.svg" alt="" width="72" height="72" loading="lazy">
+          <h3>プライベートウィンドウではウインク</h3>
+          <p>履歴と Cookie がディスクに書き込まれることはありません。最後のプライベートウィンドウを閉じると消えます。</p>
+          <img class="shot" src="../img/private-en.webp" width="960" height="900" alt="閉じると何が消えるかを説明する、暗い開始ページの Mellow のプライベートウィンドウ。" loading="lazy">
+        </article>
+        <article class="asleep">
+          <img src="../img/sleeping-tab.svg" alt="" width="72" height="72" loading="lazy">
+          <h3>タブを使わないときは眠る</h3>
+          <p>30 分使わなかったタブはメモリを空けます。クリックすると、履歴、フォーム、ページの位置もそのままに戻ります。</p>
+          <picture><source media="(prefers-color-scheme: dark)" srcset="../img/tabs-en-dark.webp"><img class="shot" src="../img/tabs-en-light.webp" width="684" height="66" alt="アクティブなタブの隣に、眠った顔の付いたスリープ中のタブが 2 つ。" loading="lazy"></picture>
+        </article>
+        <article class="done">
+          <img src="../img/downloaded.svg" alt="" width="72" height="72" loading="lazy">
+          <h3>ファイルの準備ができると笑顔に</h3>
+          <p>進み具合、速度、キャンセル、再試行は、バーのボタン 1 つにまとまっています。</p>
+          <picture><source media="(prefers-color-scheme: dark)" srcset="../img/downloads-en-dark.webp"><img class="shot" src="../img/downloads-en-light.webp" width="884" height="330" alt="ダウンロードの一覧。1 つは進行中、もう 1 つは完了し、笑顔が付いています。" loading="lazy"></picture>
+        </article>
+      </section>
+      <section class="questions" id="questions">
+        <h2>ダウンロードの前に</h2>
+        <div>
+          <details>
+            <summary>インストール中に Windows の警告が出るのはなぜですか？</summary>
+            <p>インストーラーにはまだデジタル署名がありません。警告で「詳細情報」を選び、次に「実行」を選んでください。</p>
+          </details>
+          <details>
+            <summary>Netflix は見られますか？</summary>
+            <p>いいえ。Netflix や Disney+ などのサービスには Widevine という保護が必要ですが、Mellow にはありません。この保護のない動画は再生できます。</p>
+          </details>
+          <details>
+            <summary>拡張機能は入れられますか？</summary>
+            <p>はい。Mellow は Bitwarden、Dark Reader、SponsorBlock などを作者から直接入手します。ほかの拡張機能はファイルから追加するか、Chrome ウェブストアをオンにして追加できます。Bitwarden ではログイン、パスワードの入力と保存ができます。自分で広告をブロックする拡張機能や、パソコンのプログラムと接続する拡張機能は動きません。追加する前に Mellow がお知らせします。</p>
+          </details>
+          <details>
+            <summary>見た目は変えられますか？</summary>
+            <p>はい。ライトまたはダークのテーマ、7 色のうちの 1 つか自分の色、バーの高さ、角、文字の大きさを選べます。新しいタブのページには時計と自分の画像を表示できます。</p>
+          </details>
+          <details>
+            <summary>Mellow は詐欺サイトを警告してくれますか？</summary>
+            <p>はい。約 74 万件の詐欺サイトのアドレスの一覧をパソコンに保存し、開く前に止めます。訪れたアドレスをどこかに送ることはありません。ごく新しい詐欺サイトは、まだ一覧にないことがあります。</p>
+          </details>
+          <details>
+            <summary>プライベートモードはネット上で私を隠しますか？</summary>
+            <p>いいえ。サイトとインターネットプロバイダーには、引き続き接続が見えます。プライベートモードは、パソコンに残る跡に関するものです。</p>
+          </details>
+          <details>
+            <summary>Linux に Mellow を入れるには？</summary>
+            <p>.deb パッケージは Ubuntu 22.04、Debian 12、Linux Mint 21 以降向けです。ソフトウェアのインストーラーで開くか、ファイルのあるフォルダーで <code>sudo apt install ./Mellow-0.31.3-amd64.deb</code> と入力してください。更新時にはパスワードを求められます。ほかのディストリビューションと Mac にはまだ対応していません。</p>
+          </details>
+          <details>
+            <summary>Mellow は何をもとに作られていますか？</summary>
+            <p>Electron です。ページは、Chrome と同じエンジンの Chromium が表示します。</p>
+          </details>
+        </div>
+      </section>
+      <section class="download" id="download">
+        <div>
+          <h2>Windows 版と Linux 版の Mellow</h2>
+          <p>64 ビット版の Windows 10 と 11 用: 127 MB、管理者権限は不要です。<br>64 ビット版の Ubuntu、Debian、Linux Mint 用: 108 MB。</p>
+          <a class="button" href="https://github.com/thebiggestmatrix/Mellow/releases/download/v0.31.3/Mellow-Setup-0.31.3.exe">Windows 版をダウンロード</a>
+          <a class="button" href="https://github.com/thebiggestmatrix/Mellow/releases/download/v0.31.3/Mellow-0.31.3-amd64.deb">Linux 版をダウンロード</a>
+        </div>
+        <div class="face">
+          <img class="calm" src="../img/icon.svg" alt="" width="300" height="300" loading="lazy">
+          <img class="happy" src="../img/downloaded.svg" alt="" width="300" height="300" loading="lazy">
+        </div>
+      </section>
+    </main>
+    <footer class="site-footer">
+      <p><a href="../privacy.html" hreflang="en">プライバシーと連絡先（英語）</a></p>
+      <p>使用しているライブラリのライセンスは、プログラムのフォルダーにあります。</p>
+      <p>画像の絵: フィンセント・ファン・ゴッホ「桃色の桃の木」、1888 年、パブリックドメイン。</p>
+    </footer>
+  </body>
+</html>

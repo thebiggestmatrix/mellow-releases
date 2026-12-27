@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="zh-Hans">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Mellow，适用于 Windows 和 Linux 的安静浏览器</title>
+    <meta name="description" content="Mellow 是适用于 Windows 和 Linux 的极简浏览器。从首次启动起就拦截广告和跟踪器。没有账号，没有遥测，没有 AI。">
+    <meta name="theme-color" content="#FBE7EB" media="(prefers-color-scheme: light)">
+    <meta name="theme-color" content="#2C2326" media="(prefers-color-scheme: dark)">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Mellow，适用于 Windows 和 Linux 的安静浏览器">
+    <meta property="og:description" content="Mellow 是适用于 Windows 和 Linux 的极简浏览器。从首次启动起就拦截广告和跟踪器。没有账号，没有遥测，没有 AI。">
+    <meta property="og:locale" content="zh_CN">
+    <meta property="og:url" content="https://mellow-browser.github.io/zh/">
+    <meta property="og:image" content="https://mellow-browser.github.io/img/preview-zh.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Mellow 标志、“一款不打扰你的浏览器”字样，以及显示着开花树木画作的 Mellow 窗口。">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="canonical" href="https://mellow-browser.github.io/zh/">
+    <link rel="alternate" hreflang="en" href="https://mellow-browser.github.io/">
+    <link rel="alternate" hreflang="de" href="https://mellow-browser.github.io/de/">
+    <link rel="alternate" hreflang="es" href="https://mellow-browser.github.io/es/">
+    <link rel="alternate" hreflang="fr" href="https://mellow-browser.github.io/fr/">
+    <link rel="alternate" hreflang="it" href="https://mellow-browser.github.io/it/">
+    <link rel="alternate" hreflang="pl" href="https://mellow-browser.github.io/pl/">
+    <link rel="alternate" hreflang="pt" href="https://mellow-browser.github.io/pt/">
+    <link rel="alternate" hreflang="ru" href="https://mellow-browser.github.io/ru/">
+    <link rel="alternate" hreflang="ja" href="https://mellow-browser.github.io/ja/">
+    <link rel="alternate" hreflang="zh-Hans" href="https://mellow-browser.github.io/zh/">
+    <link rel="alternate" hreflang="x-default" href="https://mellow-browser.github.io/">
+    <link rel="icon" href="../img/icon.svg" type="image/svg+xml" data-asleep="../img/sleeping-tab.svg">
+    <link rel="stylesheet" href="../style.css">
+    <script src="../script.js" defer></script>
+  </head>
+  <body>
+    <header class="site-header">
+      <a href="#top" aria-label="Mellow"><img class="on-light" src="../img/logo-on-light.svg" alt="" width="101" height="34"><img class="on-dark" src="../img/logo-on-dark.svg" alt="" width="101" height="34"></a>
+      <nav aria-label="页面菜单">
+        <a class="wide" href="#privacy">隐私</a>
+        <a class="wide" href="#questions">问题</a>
+        <button type="button" popovertarget="languages"><span lang="zh-Hans">简体中文</span></button>
+        <div id="languages" popover>
+          <a href="../index.html" hreflang="en" lang="en">English</a>
+          <a href="../de/index.html" hreflang="de" lang="de">Deutsch</a>
+          <a href="../es/index.html" hreflang="es" lang="es">Español</a>
+          <a href="../fr/index.html" hreflang="fr" lang="fr">Français</a>
+          <a href="../it/index.html" hreflang="it" lang="it">Italiano</a>
+          <a href="../pl/index.html" hreflang="pl" lang="pl">Polski</a>
+          <a href="../pt/index.html" hreflang="pt" lang="pt-BR">Português</a>
+          <a href="../ru/index.html" hreflang="ru" lang="ru">Русский</a>
+          <a href="../ja/index.html" hreflang="ja" lang="ja">日本語</a>
+          <a href="index.html" hreflang="zh-Hans" lang="zh-Hans" aria-current="page">简体中文</a>
+        </div>
+      </nav>
+      <a class="button" href="#download">下载</a>
+    </header>
+    <main id="top">
+      <section class="hero">
+        <h1>一款不打扰你的浏览器</h1>
+        <div>
+          <p>一条窄栏，其余都留给页面。Mellow 从首次启动起就拦截广告和跟踪器。</p>
+          <a class="button" href="#download">下载</a>
+        </div>
+        <div class="window">
+          <picture>
+            <source media="(prefers-color-scheme: dark)" srcset="../img/window-en-dark-900.webp 900w, ../img/window-en-dark.webp 1800w" sizes="(max-width: 640px) 600px, (max-width: 900px) 760px, 75vw">
+            <img src="../img/window-en-light.webp" srcset="../img/window-en-light-900.webp 900w, ../img/window-en-light.webp 1800w" sizes="(max-width: 640px) 600px, (max-width: 900px) 760px, 75vw" width="1800" height="1035" alt="Mellow 窗口：带地址和四个标签页的粉色窄栏，下方是显示开花树木画作的页面。" fetchpriority="high">
+          </picture>
+        </div>
+      </section>
+      <section class="bar">
+        <h2>一切都在 44 像素高的工具栏里</h2>
+        <p>地址、标签页和菜单共用一行。这是它的实际大小：</p>
+        <div class="strip" role="region" aria-label="实际大小的 Mellow 工具栏" tabindex="0"><picture><source media="(prefers-color-scheme: dark)" srcset="../img/bar-en-dark.webp"><img src="../img/bar-en-light.webp" width="1200" height="44" alt="Mellow 工具栏：箭头、重新加载、带星形按钮的地址、四个标签页和菜单。" loading="lazy"></picture></div>
+      </section>
+      <section class="desk">
+        <h2>一个窗口最多四个页面</h2>
+        <p>Split View 可并排显示页面。标签页可以放进命名分组、分到不同空间，或移到侧边。</p>
+        <picture>
+          <source media="(prefers-color-scheme: dark)" srcset="../img/split-en-dark-900.webp 900w, ../img/split-en-dark.webp 1800w" sizes="(max-width: 900px) 92vw, 85vw">
+          <img src="../img/split-en-light.webp" srcset="../img/split-en-light-900.webp 900w, ../img/split-en-light.webp 1800w" sizes="(max-width: 900px) 92vw, 85vw" width="1800" height="1035" alt="Mellow 窗口：左侧标签页分为 Trip to Arles 和 Kitchen 两组，并排显示两个页面：一幅画和一张火车时刻表。" loading="lazy">
+        </picture>
+      </section>
+      <section class="privacy" id="privacy">
+        <h2>没有账号，没有遥测，没有 AI</h2>
+        <p>历史记录、书签和设置都保存在你的磁盘上。除了你打开的页面，Mellow 只为以下内容联网：</p>
+        <dl>
+          <dt>拦截列表</dt>
+          <dd>每天下载一次由 EasyList、uBlock Origin、Brave、CERT Polska 和 PhishDestroy 制作的广告、跟踪器和诈骗网站列表。</dd>
+          <dt>新版本</dt>
+          <dd>检查是否有更新，且不发送任何标识符。</dd>
+          <dt>扩展程序</dt>
+          <dd>如果你添加了扩展程序，Mellow 每天检查一次新版本：向 GitHub 上的作者查询；只有在你开启后，才会查询 Chrome 应用商店。</dd>
+          <dt>搜索</dt>
+          <dd>在地址栏输入的文字会在你按下回车键后发送给 DuckDuckGo 或你选择的搜索引擎。输入时的建议默认关闭，需要你自己开启。</dd>
+        </dl>
+      </section>
+      <section class="faces">
+        <h2>三张脸，各有含义</h2>
+        <article class="private">
+          <img src="../img/private-mode.svg" alt="" width="72" height="72" loading="lazy">
+          <h3>在隐私窗口中眨眼</h3>
+          <p>历史记录和 Cookie 从不写入磁盘。关闭最后一个隐私窗口后，它们就会消失。</p>
+          <img class="shot" src="../img/private-en.webp" width="960" height="900" alt="Mellow 隐私窗口：深色起始页说明关闭后哪些内容会消失。" loading="lazy">
+        </article>
+        <article class="asleep">
+          <img src="../img/sleeping-tab.svg" alt="" width="72" height="72" loading="lazy">
+          <h3>不需要标签页时就睡觉</h3>
+          <p>闲置半小时的标签页会释放内存。点击它，历史记录、表单和页面位置都会恢复。</p>
+          <picture><source media="(prefers-color-scheme: dark)" srcset="../img/tabs-en-dark.webp"><img class="shot" src="../img/tabs-en-light.webp" width="684" height="66" alt="活动标签页旁边有两个带睡脸的休眠标签页。" loading="lazy"></picture>
+        </article>
+        <article class="done">
+          <img src="../img/downloaded.svg" alt="" width="72" height="72" loading="lazy">
+          <h3>文件就绪时微笑</h3>
+          <p>进度、速度、取消和重试都在工具栏的一个按钮里。</p>
+          <picture><source media="(prefers-color-scheme: dark)" srcset="../img/downloads-en-dark.webp"><img class="shot" src="../img/downloads-en-light.webp" width="884" height="330" alt="下载列表：一个文件正在下载，另一个已完成，并带有笑脸。" loading="lazy"></picture>
+        </article>
+      </section>
+      <section class="questions" id="questions">
+        <h2>下载之前</h2>
+        <div>
+          <details>
+            <summary>为什么安装时 Windows 会发出警告？</summary>
+            <p>安装程序还没有数字签名。请在警告中选择“更多信息”，然后选择“仍要运行”。</p>
+          </details>
+          <details>
+            <summary>可以看 Netflix 吗？</summary>
+            <p>不可以。Netflix、Disney+ 等服务需要 Widevine 保护，而 Mellow 没有。没有这种保护的视频可以播放。</p>
+          </details>
+          <details>
+            <summary>可以安装扩展程序吗？</summary>
+            <p>可以。Mellow 直接从作者处获取 Bitwarden、Dark Reader、SponsorBlock 等扩展程序。你也可以从文件添加其他扩展程序，或开启 Chrome 应用商店。Bitwarden 可以登录、填写和保存密码。自行拦截广告或连接电脑程序的扩展程序无法工作。Mellow 会在添加前告诉你。</p>
+          </details>
+          <details>
+            <summary>可以更改外观吗？</summary>
+            <p>可以。你可以选择浅色或深色主题、七种颜色之一或自定义颜色、工具栏高度、圆角和文字大小。新标签页可以显示时钟和你自己的图片。</p>
+          </details>
+          <details>
+            <summary>Mellow 会提醒我诈骗网站吗？</summary>
+            <p>会。它在你的电脑上保存约 74 万个诈骗网址的列表，并在打开前将其拦下。它从不把你访问的地址发送到任何地方。最新出现的诈骗网站可能还不在列表中。</p>
+          </details>
+          <details>
+            <summary>隐私模式能让我在网上隐身吗？</summary>
+            <p>不能。网站和网络服务商仍然能看到你的连接。隐私模式针对的是电脑上留下的痕迹。</p>
+          </details>
+          <details>
+            <summary>如何在 Linux 上安装 Mellow？</summary>
+            <p>.deb 软件包适用于 Ubuntu 22.04、Debian 12、Linux Mint 21 及更新版本。用软件安装器打开它，或在文件所在文件夹中输入 <code>sudo apt install ./Mellow-0.31.3-amd64.deb</code>。更新时会要求输入密码。目前尚不支持其他发行版和 Mac。</p>
+          </details>
+          <details>
+            <summary>Mellow 基于什么构建？</summary>
+            <p>Electron。页面由 Chromium 显示，与 Chrome 使用相同的引擎。</p>
+          </details>
+        </div>
+      </section>
+      <section class="download" id="download">
+        <div>
+          <h2>适用于 Windows 和 Linux 的 Mellow</h2>
+          <p>适用于 64 位 Windows 10 和 11：127 MB，无需管理员权限。<br>适用于 64 位 Ubuntu、Debian 和 Linux Mint：108 MB。</p>
+          <a class="button" href="https://github.com/thebiggestmatrix/Mellow/releases/download/v0.31.3/Mellow-Setup-0.31.3.exe">下载 Windows 版</a>
+          <a class="button" href="https://github.com/thebiggestmatrix/Mellow/releases/download/v0.31.3/Mellow-0.31.3-amd64.deb">下载 Linux 版</a>
+        </div>
+        <div class="face">
+          <img class="calm" src="../img/icon.svg" alt="" width="300" height="300" loading="lazy">
+          <img class="happy" src="../img/downloaded.svg" alt="" width="300" height="300" loading="lazy">
+        </div>
+      </section>
+    </main>
+    <footer class="site-footer">
+      <p><a href="../privacy.html" hreflang="en">隐私和联系方式（英文）</a></p>
+      <p>所用库的许可证位于程序文件夹中。</p>
+      <p>截图中的画作：文森特·梵高《粉红色的桃树》，1888 年，公有领域。</p>
+    </footer>
+  </body>
+</html>

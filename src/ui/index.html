@@ -1,0 +1,974 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="utf-8">
+    <title>Mellow</title>
+    <link rel="stylesheet" href="style.css">
+    <script type="module" src="ui.js"></script>
+  </head>
+  <body>
+    <p id="fullscreen-note" role="status"></p>
+    <header>
+      <img class="private-only" id="private-mark" src="logo/private-mode.svg" width="26" height="26">
+      <button class="icon-button" id="back" data-button="back" data-label="back" data-icon="back" data-keys="back"></button>
+      <button class="icon-button" id="forward" data-button="forward" data-label="forward" data-icon="forward" data-keys="forward"></button>
+      <button class="icon-button" id="reload" data-button="reload" data-label="reload" data-icon="reload" data-keys="reload"></button>
+      <button class="icon-button" id="stop" data-button="reload" data-label="stop" data-icon="stop" hidden></button>
+      <form id="address-form">
+        <span id="insecure" role="img" data-label="insecure" data-icon="insecure" hidden></span>
+        <input id="address" type="text" inputmode="url" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="go" role="combobox" aria-autocomplete="list" aria-controls="suggestions" aria-expanded="false" data-label="address">
+        <span id="copied" aria-hidden="true"></span>
+        <button class="icon-button" id="stop-reading" type="button" data-label="stopReading" data-icon="article" data-keys="reader" hidden></button>
+        <button class="button" id="page-zoom" type="button" hidden></button>
+        <button class="icon-button" id="bookmark" data-button="bookmark" type="button"><span data-icon="addBookmark"></span><span data-icon="bookmarked"></span></button>
+      </form>
+      <div id="tab-strip">
+        <button id="space-button" popovertarget="spaces" hidden><span class="mark" aria-hidden="true"></span><span class="title"></span></button>
+        <button class="icon-button" id="playing-button" data-icon="sound" data-label="playing" popovertarget="playing" hidden></button>
+        <ul id="tabs" data-label="tabs"></ul>
+        <button class="icon-button" id="new-tab" data-button="newTab" data-label="newTab" data-icon="newTab" data-keys="newTab"></button>
+        <button class="icon-button" id="fold-tabs" data-icon="side"></button>
+        <div id="tabs-width" role="separator" aria-orientation="vertical" aria-valuemin="48" aria-valuemax="360" tabindex="0" data-label="tabsWidth"></div>
+      </div>
+      <span id="drag-space"></span>
+      <button class="button" id="add-extension" data-text="addExtension" hidden></button>
+      <ul id="extension-buttons" data-button="extensions" data-label="extensions" hidden></ul>
+      <button class="button" id="stop-recording" hidden><span data-icon="stopRecording"></span><span class="time"></span></button>
+      <button class="icon-button" id="sharing" data-icon="share" hidden></button>
+      <button class="icon-button ordinary-only" id="history-button" data-button="history" data-label="history" data-icon="visited" data-keys="history"></button>
+      <button class="icon-button" id="settings-button" data-button="settings" data-label="settings" data-icon="settings"></button>
+      <button class="icon-button" id="downloads-button" popovertarget="downloads" data-label="downloads" hidden><span data-icon="download"></span><img src="logo/downloaded.svg" alt="" width="24" height="24"></button>
+      <button class="icon-button" id="profile-button" popovertarget="profiles" hidden><span class="mark"></span></button>
+      <button class="icon-button" id="menu-button" popovertarget="menu" data-label="menu" data-icon="menu"></button>
+      <ul class="panel" id="suggestions" role="listbox" data-label="suggestions" popover="manual"></ul>
+      <p id="announcement" role="status"></p>
+    </header>
+    <form id="find-bar" role="search" data-label="find" hidden>
+      <input id="find-text" type="text" autocomplete="off" spellcheck="false" maxlength="1000" data-label="find">
+      <span id="found" role="status"></span>
+      <button class="icon-button" id="find-back" type="button" data-label="findBack" data-icon="up"></button>
+      <button class="icon-button" id="find-next" type="button" data-label="findNext" data-icon="down"></button>
+      <button class="icon-button" id="find-close" type="button" data-label="findClose" data-icon="stop"></button>
+    </form>
+    <div id="hide-bar" role="group" data-label="hideElements" hidden>
+      <p><span data-text="hidePick"></span> <span id="hidden-here" role="status"></span></p>
+      <button class="button quiet" id="undo-hiding" data-text="undoHiding"></button>
+      <button class="button quiet" id="show-hidden" data-text="showHidden"></button>
+      <button class="button" id="stop-hiding" data-text="stopHiding"></button>
+    </div>
+    <nav id="bookmarks-bar" data-label="bookmarksBar" hidden>
+      <p></p>
+      <ul></ul>
+    </nav>
+    <div id="stage">
+      <section id="split" data-label="splitView" hidden>
+        <div id="divider" role="separator" aria-orientation="vertical" aria-valuemin="20" aria-valuemax="80" tabindex="0" data-label="splitWidth"></div>
+        <div id="divider-rows" role="separator" aria-orientation="horizontal" aria-valuemin="20" aria-valuemax="80" tabindex="0" data-label="splitHeight" hidden></div>
+        <template id="pane-template"><button class="other-pane"><span class="title"></span><span class="go"></span></button></template>
+      </section>
+      <section id="glance" data-label="glance" hidden>
+        <div id="glance-bar">
+          <span class="title"></span>
+          <button class="icon-button" id="keep-glance" data-label="keepGlance" data-icon="open"></button>
+          <button class="icon-button" id="split-glance" data-label="openInSplit" data-icon="split"></button>
+          <button class="icon-button" id="close-glance" data-label="closeGlance" data-icon="stop"></button>
+        </div>
+      </section>
+      <main>
+        <section id="start">
+          <div class="private-only" id="private-start">
+            <img src="logo/private-mode.svg" alt="" width="96" height="96">
+            <h1 data-text="privateMode"></h1>
+            <p data-text="privateForgets"></p>
+            <p data-text="privateLimits"></p>
+          </div>
+          <h1 class="ordinary-only" id="start-logo">
+            <picture>
+              <source media="(prefers-color-scheme: dark)" srcset="logo/logo-on-dark.svg">
+              <img src="logo/logo-on-light.svg" alt="Mellow" width="237" height="80">
+            </picture>
+          </h1>
+          <time class="ordinary-only" id="clock"></time>
+          <p class="ordinary-only" id="bookmarks-empty" data-text="bookmarksEmpty"></p>
+          <ul class="ordinary-only bookmarks" id="bookmarks" data-label="bookmarks"></ul>
+          <div class="ordinary-only" id="bookmark-folders"></div>
+        </section>
+        <section id="error" hidden>
+          <h1 id="error-title"></h1>
+          <p id="error-text"></p>
+          <button class="button" id="retry" data-text="retry"></button>
+          <button class="button" id="leave-page" data-text="leavePage"></button>
+          <button class="button quiet" id="open-anyway" data-text="openAnyway"></button>
+        </section>
+        <form class="question" id="login" aria-labelledby="login-title" novalidate hidden>
+          <h1 id="login-title"></h1>
+          <p data-text="loginText"></p>
+          <p id="login-open" data-text="loginOpen" hidden></p>
+          <label for="login-name" data-text="loginName"></label>
+          <input id="login-name" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="1000">
+          <label for="login-password" data-text="loginPassword"></label>
+          <input id="login-password" type="password" autocomplete="off" maxlength="1000" aria-describedby="login-wrong">
+          <p id="login-wrong" role="alert"></p>
+          <div class="row">
+            <button class="button" data-text="logIn"></button>
+            <button class="button quiet" id="login-refuse" type="button" data-text="cancel"></button>
+          </div>
+        </form>
+        <form class="question" id="share" aria-labelledby="share-title" hidden>
+          <h1 id="share-title"></h1>
+          <p data-text="shareText"></p>
+          <p id="share-wait" role="status" data-text="shareWait"></p>
+          <p id="share-failed" role="alert" data-text="shareFailed" hidden></p>
+          <div id="share-list" role="radiogroup" aria-labelledby="share-title"></div>
+          <label id="share-sound-row" hidden><input id="share-sound" type="checkbox"><span data-text="shareSound"></span></label>
+          <div class="row">
+            <button class="button" id="share-start" data-text="shareStart" disabled></button>
+            <button class="button quiet" id="share-refuse" type="button" data-text="shareRefuse"></button>
+          </div>
+        </form>
+        <template id="share-template">
+          <label><input type="radio" name="source"><img alt=""><span></span></label>
+        </template>
+      </main>
+      <div id="drop-zone" hidden></div>
+    </div>
+    <div class="panel" id="menu" role="dialog" data-label="menu" popover>
+      <button class="menu-item" id="install-update" hidden></button>
+      <button class="menu-item" id="new-private-window"><span data-text="newPrivateWindow"></span><kbd data-combo="newPrivateWindow"></kbd></button>
+      <button class="menu-item" id="open-spaces" data-text="spaces"></button>
+      <button class="menu-item" id="open-switcher"><span data-text="openTabs"></span><kbd data-combo="switcher"></kbd></button>
+      <button class="menu-item" id="protection" role="switch" hidden><span></span><i class="switch"></i></button>
+      <button class="menu-item" id="dimming" role="switch" hidden><span></span><i class="switch"></i></button>
+      <hr>
+      <div class="page-only" id="zoom-row">
+        <span data-text="thisZoom"></span>
+        <button class="icon-button" id="zoom-out" data-label="zoomOut" data-icon="minus"></button>
+        <button class="button quiet" id="zoom-reset"></button>
+        <button class="icon-button" id="zoom-in" data-label="zoomIn" data-icon="newTab"></button>
+        <button class="icon-button" id="toggle-split" data-icon="split"></button>
+        <button class="icon-button" id="full-screen" data-label="fullScreen" data-icon="fullScreen"></button>
+      </div>
+      <button class="menu-item page-only" id="toggle-reader"><span></span><kbd data-combo="reader"></kbd></button>
+      <button class="menu-item page-only" id="toggle-float" data-text="floatVideo"></button>
+      <button class="menu-item page-only" id="toggle-hiding" data-text="hideElements"></button>
+      <button class="menu-item page-only" id="open-style" data-text="ownStyle"></button>
+      <button class="menu-item page-only" id="open-find"><span data-text="find"></span><kbd data-combo="find"></kbd></button>
+      <button class="menu-item page-only" id="print"><span data-text="print"></span><kbd data-combo="print"></kbd></button>
+      <button class="menu-item page-only" id="save-pdf" data-text="savePdf"></button>
+      <button class="menu-item page-only" id="save-image" data-text="savePicture"></button>
+      <button class="menu-item page-only" id="open-tools"><span data-text="tools"></span><kbd data-combo="tools"></kbd></button>
+      <hr class="page-only">
+      <button class="menu-item ordinary-only" id="open-bookmarks" data-text="bookmarks"></button>
+      <button class="menu-item ordinary-only" id="open-history"><span data-text="history"></span><kbd data-combo="history"></kbd></button>
+      <button class="menu-item" id="open-downloads"><span data-text="downloads"></span><kbd data-combo="downloads"></kbd></button>
+      <button class="menu-item ordinary-only" id="open-extensions" data-text="extensions"></button>
+      <button class="menu-item ordinary-only" id="open-profiles" data-text="profiles"></button>
+      <hr class="ordinary-only">
+      <button class="menu-item ordinary-only" id="open-imports" data-text="imports"></button>
+      <button class="menu-item ordinary-only" id="open-site-data" data-text="siteData"></button>
+      <button class="menu-item ordinary-only clear-data" data-text="clearData"></button>
+      <hr>
+      <button class="menu-item" id="open-settings" data-text="settings"></button>
+      <button class="menu-item" id="open-report" data-text="report"></button>
+      <button class="menu-item" id="check-updates"><span role="status"></span><kbd></kbd></button>
+    </div>
+    <dialog class="panel" id="tour">
+      <form>
+        <div id="tour-steps" aria-live="polite">
+          <section>
+            <picture>
+              <source media="(prefers-color-scheme: dark)" srcset="logo/logo-on-dark.svg">
+              <img src="logo/logo-on-light.svg" alt="" width="178" height="60">
+            </picture>
+            <h2 id="tour-welcome" data-text="welcomeTitle"></h2>
+            <p data-text="welcomeText"></p>
+            <fieldset class="choice languages">
+              <legend data-text="language"></legend>
+              <label><input type="radio" name="language" value="en"><span lang="en">English</span></label>
+              <label><input type="radio" name="language" value="de"><span lang="de">Deutsch</span></label>
+              <label><input type="radio" name="language" value="es"><span lang="es">Español</span></label>
+              <label><input type="radio" name="language" value="fr"><span lang="fr">Français</span></label>
+              <label><input type="radio" name="language" value="it"><span lang="it">Italiano</span></label>
+              <label><input type="radio" name="language" value="pl"><span lang="pl">Polski</span></label>
+              <label><input type="radio" name="language" value="pt"><span lang="pt-BR">Português</span></label>
+              <label><input type="radio" name="language" value="ru"><span lang="ru">Русский</span></label>
+              <label><input type="radio" name="language" value="ja"><span lang="ja">日本語</span></label>
+              <label><input type="radio" name="language" value="zh"><span lang="zh-Hans">简体中文</span></label>
+            </fieldset>
+          </section>
+          <section hidden>
+            <h2 id="tour-look" data-text="lookTitle"></h2>
+            <fieldset class="choice">
+              <legend data-text="theme"></legend>
+              <label><input type="radio" name="theme" value="system"><span data-text="themeSystem"></span></label>
+              <label><input type="radio" name="theme" value="light"><span data-text="themeLight"></span></label>
+              <label><input type="radio" name="theme" value="dark"><span data-text="themeDark"></span></label>
+            </fieldset>
+            <fieldset class="colors">
+              <legend data-text="color"></legend>
+              <label><input type="radio" name="color" value="#E79AAE"><i data-color="rose"></i><span data-text="colorRose"></span></label>
+              <label><input type="radio" name="color" value="#EDB08C"><i data-color="peach"></i><span data-text="colorPeach"></span></label>
+              <label><input type="radio" name="color" value="#E3C46E"><i data-color="honey"></i><span data-text="colorHoney"></span></label>
+              <label><input type="radio" name="color" value="#A9C79A"><i data-color="sage"></i><span data-text="colorSage"></span></label>
+              <label><input type="radio" name="color" value="#93BFDD"><i data-color="sky"></i><span data-text="colorSky"></span></label>
+              <label><input type="radio" name="color" value="#BDA9E0"><i data-color="lilac"></i><span data-text="colorLilac"></span></label>
+              <label><input type="radio" name="color" value="#ABABB0"><i data-color="graphite"></i><span data-text="colorGraphite"></span></label>
+            </fieldset>
+          </section>
+          <section data-near="#address-form" hidden>
+            <h2 id="tour-address" data-text="addressTitle"></h2>
+            <p data-text="addressText"></p>
+            <label for="tour-engine" data-text="searchEngine"></label>
+            <select id="tour-engine" name="engine" aria-describedby="tour-engine-hint"></select>
+            <p class="hint" id="tour-engine-hint" data-text="engineChoiceHint"></p>
+          </section>
+          <section data-near="#tabs" hidden>
+            <h2 id="tour-tabs" data-text="tabs"></h2>
+            <p><span data-text="tabsText"></span> <kbd data-combo="newTab"></kbd></p>
+            <p data-text="tabsSleep"></p>
+            <fieldset class="choice">
+              <legend data-text="tabsPlace"></legend>
+              <label><input type="radio" name="layout" value="top"><span data-text="topTabs"></span></label>
+              <label><input type="radio" name="layout" value="side"><span data-text="sideTabs"></span></label>
+            </fieldset>
+          </section>
+          <section data-near="#menu-button" hidden>
+            <img src="logo/icon.svg" alt="" width="72" height="72">
+            <h2 id="tour-ads" data-text="adsTitle"></h2>
+            <p data-text="adsText"></p>
+          </section>
+          <section data-near="#menu-button" hidden>
+            <img src="logo/private-mode.svg" alt="" width="72" height="72">
+            <h2 id="tour-private" data-text="privateMode"></h2>
+            <p data-text="privateText"></p>
+            <p data-text="privateLimits"></p>
+          </section>
+          <section hidden>
+            <h2 id="tour-imports" data-text="moveTitle"></h2>
+            <div id="tour-browsers" hidden>
+              <p data-text="moveText"></p>
+              <label for="tour-browser" data-text="importFrom"></label>
+              <select id="tour-browser"></select>
+              <button class="button" id="tour-import" type="button" data-text="importNow"></button>
+              <p id="tour-imported" role="status"></p>
+            </div>
+            <p id="tour-no-browsers" data-text="importEmpty"></p>
+          </section>
+          <section data-near="#menu-button" hidden>
+            <img src="logo/icon.svg" alt="" width="72" height="72">
+            <h2 id="tour-end" data-text="endTitle"></h2>
+            <p data-text="endText"></p>
+          </section>
+        </div>
+        <footer>
+          <button class="icon-button" id="mute" type="button" data-label="muteSong" aria-pressed="false"><span data-icon="sound"></span><span data-icon="silent"></span></button>
+          <span id="tour-place"></span>
+          <button class="button quiet" id="tour-skip" type="button" data-text="tourSkip"></button>
+          <button class="button quiet" id="tour-back" type="button" data-text="back"></button>
+          <button class="button" id="tour-next"></button>
+        </footer>
+      </form>
+      <audio id="song" src="mellow.mp3" preload="none" loop></audio>
+    </dialog>
+    <div class="panel" id="settings" role="dialog" data-label="settings" popover>
+      <h2 data-text="settings"></h2>
+      <label for="settings-search" data-text="searchSettings"></label>
+      <input id="settings-search" type="search" autocomplete="off" spellcheck="false">
+      <div class="parts">
+        <div role="tablist" aria-orientation="vertical" data-label="settings">
+          <button class="menu-item" id="part-look" role="tab" data-part="look" aria-controls="panel-look"><i data-icon="palette"></i><span data-text="partLook"></span></button>
+          <button class="menu-item" id="part-tabs" role="tab" data-part="tabs" aria-controls="panel-tabs"><i data-icon="tabs"></i><span data-text="partTabs"></span></button>
+          <button class="menu-item" id="part-search" role="tab" data-part="search" aria-controls="panel-search"><i data-icon="search"></i><span data-text="partSearch"></span></button>
+          <button class="menu-item" id="part-pages" role="tab" data-part="pages" aria-controls="panel-pages"><i data-icon="page"></i><span data-text="partPages"></span></button>
+          <button class="menu-item" id="part-start" role="tab" data-part="start" aria-controls="panel-start"><i data-icon="power"></i><span data-text="partStart"></span></button>
+          <button class="menu-item" id="part-keys" role="tab" data-part="keys" aria-controls="panel-keys"><i data-icon="keyboard"></i><span data-text="partKeys"></span></button>
+          <button class="menu-item" id="part-engine" role="tab" data-part="engine" aria-controls="panel-engine"><i data-icon="sliders"></i><span data-text="partEngine"></span></button>
+        </div>
+        <div class="scroll">
+          <p id="settings-empty" role="status" data-text="settingsNotFound" hidden></p>
+          <section id="panel-look" role="tabpanel" aria-labelledby="part-look">
+            <h3 data-text="partLook"></h3>
+            <fieldset class="choice">
+              <legend data-text="theme"></legend>
+              <label><input type="radio" name="theme" value="system"><span data-text="themeSystem"></span></label>
+              <label><input type="radio" name="theme" value="light"><span data-text="themeLight"></span></label>
+              <label><input type="radio" name="theme" value="dark"><span data-text="themeDark"></span></label>
+            </fieldset>
+            <fieldset class="choice languages">
+              <legend data-text="language"></legend>
+              <label><input type="radio" name="language" value="en"><span lang="en">English</span></label>
+              <label><input type="radio" name="language" value="de"><span lang="de">Deutsch</span></label>
+              <label><input type="radio" name="language" value="es"><span lang="es">Español</span></label>
+              <label><input type="radio" name="language" value="fr"><span lang="fr">Français</span></label>
+              <label><input type="radio" name="language" value="it"><span lang="it">Italiano</span></label>
+              <label><input type="radio" name="language" value="pl"><span lang="pl">Polski</span></label>
+              <label><input type="radio" name="language" value="pt"><span lang="pt-BR">Português</span></label>
+              <label><input type="radio" name="language" value="ru"><span lang="ru">Русский</span></label>
+              <label><input type="radio" name="language" value="ja"><span lang="ja">日本語</span></label>
+              <label><input type="radio" name="language" value="zh"><span lang="zh-Hans">简体中文</span></label>
+            </fieldset>
+            <fieldset class="colors">
+              <legend data-text="color"></legend>
+              <label><input type="radio" name="color" value="#E79AAE"><i data-color="rose"></i><span data-text="colorRose"></span></label>
+              <label><input type="radio" name="color" value="#EDB08C"><i data-color="peach"></i><span data-text="colorPeach"></span></label>
+              <label><input type="radio" name="color" value="#E3C46E"><i data-color="honey"></i><span data-text="colorHoney"></span></label>
+              <label><input type="radio" name="color" value="#A9C79A"><i data-color="sage"></i><span data-text="colorSage"></span></label>
+              <label><input type="radio" name="color" value="#93BFDD"><i data-color="sky"></i><span data-text="colorSky"></span></label>
+              <label><input type="radio" name="color" value="#BDA9E0"><i data-color="lilac"></i><span data-text="colorLilac"></span></label>
+              <label><input type="radio" name="color" value="#ABABB0"><i data-color="graphite"></i><span data-text="colorGraphite"></span></label>
+              <label><input id="own-color" type="color" name="color"><span data-text="ownColor"></span></label>
+            </fieldset>
+            <fieldset class="choice">
+              <legend data-text="interfaceSize"></legend>
+              <label><input type="radio" name="size" value="90"><span>90%</span></label>
+              <label><input type="radio" name="size" value="100"><span>100%</span></label>
+              <label><input type="radio" name="size" value="115"><span>115%</span></label>
+              <label><input type="radio" name="size" value="130"><span>130%</span></label>
+            </fieldset>
+            <fieldset class="choice">
+              <legend data-text="corners"></legend>
+              <label><input type="radio" name="corners" value="round"><span data-text="cornersRound"></span></label>
+              <label><input type="radio" name="corners" value="soft"><span data-text="cornersSoft"></span></label>
+              <label><input type="radio" name="corners" value="square"><span data-text="cornersSquare"></span></label>
+            </fieldset>
+            <fieldset id="glass-choice" aria-describedby="glass-hint">
+              <legend data-text="glass"></legend>
+              <div class="choice">
+                <label><input type="radio" name="glass" value="off"><span data-text="off"></span></label>
+                <label><input type="radio" name="glass" value="on"><span data-text="on"></span></label>
+              </div>
+              <p class="hint" id="glass-hint" data-text="glassHint"></p>
+            </fieldset>
+            <fieldset class="columns ordinary-only">
+              <legend data-text="newTab"></legend>
+              <label><input type="checkbox" name="start" value="logo"><span data-text="logo"></span></label>
+              <label><input type="checkbox" name="start" value="clock"><span data-text="clock"></span></label>
+              <label><input type="checkbox" name="start" value="bookmarks"><span data-text="bookmarks"></span></label>
+            </fieldset>
+            <fieldset class="ordinary-only">
+              <legend data-text="background"></legend>
+              <label><input type="radio" name="background" value="plain"><span data-text="backgroundPlain"></span></label>
+              <label><input type="radio" name="background" value="tint"><span data-text="backgroundTint"></span></label>
+              <label><input type="radio" name="background" value="image"><span data-text="backgroundImage"></span></label>
+              <div class="row" id="picture-buttons" hidden>
+                <button class="button" id="choose-picture" data-text="changePicture"></button>
+                <button class="button quiet" id="remove-picture" data-text="removePicture"></button>
+              </div>
+            </fieldset>
+          </section>
+          <section id="panel-tabs" role="tabpanel" aria-labelledby="part-tabs">
+            <h3 data-text="partTabs"></h3>
+            <fieldset class="choice">
+              <legend data-text="tabs"></legend>
+              <label><input type="radio" name="layout" value="top"><span data-text="topTabs"></span></label>
+              <label><input type="radio" name="layout" value="side"><span data-text="sideTabs"></span></label>
+            </fieldset>
+            <fieldset id="side-choice" aria-describedby="side-hint">
+              <legend data-text="tabsAtSide"></legend>
+              <div class="choice">
+                <label><input type="radio" name="sideTabs" value="shown"><span data-text="sideShown"></span></label>
+                <label><input type="radio" name="sideTabs" value="hidden"><span data-text="sideHidden"></span></label>
+              </div>
+              <p class="hint" id="side-hint" data-text="sideHiddenHint"></p>
+            </fieldset>
+            <fieldset class="choice">
+              <legend data-text="barHeight"></legend>
+              <label><input type="radio" name="density" value="compact"><span data-text="heightSmall"></span></label>
+              <label><input type="radio" name="density" value="normal"><span data-text="heightMedium"></span></label>
+              <label><input type="radio" name="density" value="roomy"><span data-text="heightLarge"></span></label>
+            </fieldset>
+            <fieldset class="choice">
+              <legend data-text="addressWidth"></legend>
+              <label><input type="radio" name="addressWidth" value="narrow"><span data-text="widthNarrow"></span></label>
+              <label><input type="radio" name="addressWidth" value="normal"><span data-text="widthNormal"></span></label>
+              <label><input type="radio" name="addressWidth" value="wide"><span data-text="widthWide"></span></label>
+            </fieldset>
+            <fieldset aria-describedby="address-place-hint">
+              <legend data-text="addressPlace"></legend>
+              <div class="choice">
+                <label><input type="radio" name="addressPlace" value="start"><span data-text="placeStart"></span></label>
+                <label><input type="radio" name="addressPlace" value="center"><span data-text="placeCenter"></span></label>
+                <label><input type="radio" name="addressPlace" value="end"><span data-text="placeEnd"></span></label>
+              </div>
+              <p class="hint" id="address-place-hint" data-text="addressPlaceHint"></p>
+            </fieldset>
+            <fieldset class="choice">
+              <legend data-text="addressShown"></legend>
+              <label><input type="radio" name="addressText" value="full"><span data-text="addressFull"></span></label>
+              <label><input type="radio" name="addressText" value="host"><span data-text="addressHost"></span></label>
+            </fieldset>
+            <fieldset class="choice ordinary-only">
+              <legend data-text="bookmarksBar"></legend>
+              <label><input type="radio" name="bar" value="always"><span data-text="barAlways"></span></label>
+              <label><input type="radio" name="bar" value="blank"><span data-text="barBlank"></span></label>
+              <label><input type="radio" name="bar" value="never"><span data-text="barNever"></span></label>
+            </fieldset>
+            <fieldset class="columns" aria-describedby="buttons-hint">
+              <legend data-text="barButtons"></legend>
+              <label><input type="checkbox" name="buttons" value="back"><span data-text="back"></span></label>
+              <label><input type="checkbox" name="buttons" value="forward"><span data-text="forward"></span></label>
+              <label><input type="checkbox" name="buttons" value="reload"><span data-text="reload"></span></label>
+              <label><input type="checkbox" name="buttons" value="bookmark"><span data-text="addBookmark"></span></label>
+              <label><input type="checkbox" name="buttons" value="newTab"><span data-text="newTab"></span></label>
+              <label><input type="checkbox" name="buttons" value="extensions"><span data-text="extensions"></span></label>
+              <label><input type="checkbox" name="buttons" value="history"><span data-text="history"></span></label>
+              <label><input type="checkbox" name="buttons" value="downloads"><span data-text="downloads"></span></label>
+              <label><input type="checkbox" name="buttons" value="settings"><span data-text="settings"></span></label>
+              <p class="hint" id="buttons-hint" data-text="barButtonsHint"></p>
+            </fieldset>
+            <fieldset class="choice">
+              <legend data-text="newTabs"></legend>
+              <label><input type="radio" name="newTabs" value="end"><span data-text="newTabsEnd"></span></label>
+              <label><input type="radio" name="newTabs" value="beside"><span data-text="newTabsBeside"></span></label>
+            </fieldset>
+            <fieldset class="choice">
+              <legend data-text="lastTab"></legend>
+              <label><input type="radio" name="lastTab" value="close"><span data-text="lastTabClose"></span></label>
+              <label><input type="radio" name="lastTab" value="blank"><span data-text="lastTabBlank"></span></label>
+            </fieldset>
+            <fieldset>
+              <legend data-text="sleeping"></legend>
+              <label class="above" for="sleep-after" data-text="sleepAfter"></label>
+              <select id="sleep-after" name="sleepAfter">
+                <option value="0" data-text="barNever"></option>
+                <option value="5" data-minutes></option>
+                <option value="15" data-minutes></option>
+                <option value="30" data-minutes></option>
+                <option value="60" data-minutes></option>
+                <option value="120" data-minutes></option>
+              </select>
+              <form class="ordinary-only" id="awake-form">
+                <label for="awake-site" data-text="awakeSite"></label>
+                <input id="awake-site" type="text" inputmode="url" autocomplete="off" spellcheck="false" placeholder="example.com">
+                <button class="button" data-text="add"></button>
+              </form>
+              <ul class="ordinary-only" id="awake"></ul>
+            </fieldset>
+            <fieldset>
+              <legend data-text="unusedTabs"></legend>
+              <label class="above" for="close-after" data-text="closeAfter"></label>
+              <select id="close-after" name="closeAfter" aria-describedby="close-after-hint">
+                <option value="0" data-text="barNever"></option>
+                <option value="1" data-text="oneDay"></option>
+                <option value="7" data-text="sevenDays"></option>
+                <option value="30" data-text="thirtyDays"></option>
+              </select>
+              <p class="hint" id="close-after-hint" data-text="closeAfterHint"></p>
+            </fieldset>
+          </section>
+          <section id="panel-search" role="tabpanel" aria-labelledby="part-search">
+            <h3 data-text="partSearch"></h3>
+            <fieldset>
+              <legend data-text="searchEngine"></legend>
+              <ul id="engines"></ul>
+              <button class="menu-item" id="add-engine" data-text="addEngine"></button>
+              <form id="engine-form" hidden>
+                <label for="engine-name" data-text="engineName"></label>
+                <input id="engine-name" type="text" maxlength="40" autocomplete="off" spellcheck="false">
+                <label for="engine-url" data-text="engineUrl"></label>
+                <input id="engine-url" type="text" maxlength="2000" autocomplete="off" spellcheck="false" placeholder="https://example.com/search?q=%s" aria-describedby="engine-hint">
+                <p id="engine-hint" data-text="engineHint"></p>
+                <button class="button" data-text="save"></button>
+                <button class="button quiet" id="cancel-engine" type="button" data-text="cancel"></button>
+              </form>
+            </fieldset>
+            <fieldset aria-describedby="asking-hint">
+              <legend data-text="asking"></legend>
+              <div class="choice">
+                <label><input type="radio" name="asking" value="off"><span data-text="off"></span></label>
+                <label><input type="radio" name="asking" value="on"><span data-text="on"></span></label>
+              </div>
+              <p class="hint" id="asking-hint" data-text="askingHint"></p>
+            </fieldset>
+            <fieldset aria-describedby="words-hint">
+              <legend data-text="words"></legend>
+              <p class="hint" id="words-hint" data-text="wordsHint"></p>
+              <ul id="words"></ul>
+              <button class="menu-item" id="add-word" type="button" data-text="addWord"></button>
+              <form id="word-form" hidden>
+                <label for="word-name" data-text="word"></label>
+                <input id="word-name" type="text" maxlength="20" autocomplete="off" spellcheck="false">
+                <label for="word-url" data-text="engineUrl"></label>
+                <input id="word-url" type="text" maxlength="2000" autocomplete="off" spellcheck="false" placeholder="https://example.com/search?q=%s" aria-describedby="word-hint">
+                <p id="word-hint" data-text="engineHint"></p>
+                <button class="button" data-text="save"></button>
+                <button class="button quiet" id="cancel-word" type="button" data-text="cancel"></button>
+              </form>
+            </fieldset>
+          </section>
+          <section id="panel-pages" role="tabpanel" aria-labelledby="part-pages">
+            <h3 data-text="partPages"></h3>
+            <fieldset>
+              <legend data-text="pageZoom"></legend>
+              <select name="zoom" data-label="pageZoom">
+                <option value="75">75%</option>
+                <option value="90">90%</option>
+                <option value="100">100%</option>
+                <option value="110">110%</option>
+                <option value="125">125%</option>
+                <option value="150">150%</option>
+                <option value="175">175%</option>
+                <option value="200">200%</option>
+              </select>
+            </fieldset>
+            <fieldset>
+              <legend data-text="scrolling"></legend>
+              <select name="scrolling" data-label="scrolling" aria-describedby="scrolling-hint">
+                <option value="normal" data-text="scrollingNormal"></option>
+                <option value="light" data-text="scrollingLight"></option>
+                <option value="medium" data-text="scrollingMedium"></option>
+                <option value="strong" data-text="scrollingStrong"></option>
+              </select>
+              <p class="hint" id="scrolling-hint" data-text="scrollingHint"></p>
+            </fieldset>
+            <fieldset aria-describedby="dimming-hint">
+              <legend data-text="dimPages"></legend>
+              <div class="choice">
+                <label><input type="radio" name="dimming" value="off"><span data-text="off"></span></label>
+                <label><input type="radio" name="dimming" value="on"><span data-text="on"></span></label>
+              </div>
+              <p class="hint" id="dimming-hint" data-text="dimPagesHint"></p>
+            </fieldset>
+            <fieldset aria-describedby="auto-video-hint">
+              <legend data-text="autoVideo"></legend>
+              <div class="choice">
+                <label><input type="radio" name="autoVideo" value="off"><span data-text="off"></span></label>
+                <label><input type="radio" name="autoVideo" value="on"><span data-text="on"></span></label>
+              </div>
+              <p class="hint" id="auto-video-hint" data-text="autoVideoHint"></p>
+            </fieldset>
+            <fieldset aria-describedby="gestures-hint">
+              <legend data-text="gestures"></legend>
+              <div class="choice">
+                <label><input type="radio" name="gestures" value="off"><span data-text="off"></span></label>
+                <label><input type="radio" name="gestures" value="on"><span data-text="on"></span></label>
+              </div>
+              <p class="hint" id="gestures-hint" data-text="gesturesHint"></p>
+            </fieldset>
+            <fieldset aria-describedby="saving-hint">
+              <legend data-text="saving"></legend>
+              <div class="choice">
+                <label><input type="radio" name="saving" value="off"><span data-text="off"></span></label>
+                <label><input type="radio" name="saving" value="battery"><span data-text="savingBattery"></span></label>
+                <label><input type="radio" name="saving" value="on"><span data-text="barAlways"></span></label>
+              </div>
+              <p class="hint" id="saving-hint" data-text="savingHint"></p>
+            </fieldset>
+            <fieldset aria-describedby="web-store-hint">
+              <legend data-text="webStore"></legend>
+              <div class="choice">
+                <label><input type="radio" name="webStore" value="off"><span data-text="off"></span></label>
+                <label><input type="radio" name="webStore" value="on"><span data-text="on"></span></label>
+              </div>
+              <p class="hint" id="web-store-hint" data-text="webStoreHint"></p>
+            </fieldset>
+            <fieldset>
+              <legend data-text="permissions"></legend>
+              <p class="hint" data-text="permissionsHint"></p>
+              <p id="permissions-empty" data-text="permissionsEmpty"></p>
+              <ul id="permissions"></ul>
+            </fieldset>
+          </section>
+          <section id="panel-start" role="tabpanel" aria-labelledby="part-start">
+            <h3 data-text="partStart"></h3>
+            <fieldset>
+              <legend data-text="startup"></legend>
+              <label><input type="radio" name="startup" value="restore"><span data-text="startupRestore"></span></label>
+              <label><input type="radio" name="startup" value="blank"><span data-text="startupBlank"></span></label>
+              <label><input type="radio" name="startup" value="page"><span data-text="startupPage"></span></label>
+              <form id="start-page-form" hidden>
+                <label for="start-page" data-text="startPage"></label>
+                <input id="start-page" type="text" inputmode="url" autocomplete="off" spellcheck="false">
+                <button class="button" data-text="save"></button>
+              </form>
+            </fieldset>
+            <fieldset aria-describedby="closing-hint">
+              <legend data-text="closing"></legend>
+              <div class="choice">
+                <label><input type="radio" name="closing" value="off"><span data-text="off"></span></label>
+                <label><input type="radio" name="closing" value="on"><span data-text="on"></span></label>
+              </div>
+              <p class="hint" id="closing-hint" data-text="closingHint"></p>
+            </fieldset>
+            <fieldset>
+              <legend data-text="downloading"></legend>
+              <p id="download-folder"></p>
+              <p class="hint" id="download-folder-hint" data-text="downloadFolderHint"></p>
+              <div class="row">
+                <button class="button choose-download-folder" id="choose-download-folder" data-text="chooseFolder"></button>
+                <button class="button quiet open-download-folder" data-text="openFolder"></button>
+                <button class="button quiet reset-download-folder" id="reset-download-folder" data-text="resetFolder"></button>
+              </div>
+            </fieldset>
+            <fieldset aria-describedby="saveAs-hint">
+              <legend data-text="saveAs"></legend>
+              <div class="choice">
+                <label><input type="radio" name="saveAs" value="off"><span data-text="off"></span></label>
+                <label><input type="radio" name="saveAs" value="on"><span data-text="on"></span></label>
+              </div>
+              <p class="hint" id="saveAs-hint" data-text="saveAsHint"></p>
+            </fieldset>
+            <fieldset>
+              <legend data-text="defaultBrowser"></legend>
+              <p id="default-browser"></p>
+              <p class="hint" id="default-hint" data-text="defaultHint"></p>
+              <div class="row">
+                <button class="button" id="choose-default" data-text="chooseDefault"></button>
+              </div>
+            </fieldset>
+            <fieldset class="ordinary-only" aria-describedby="settings-file-hint">
+              <legend data-text="settingsInFile"></legend>
+              <p class="hint" id="settings-file-hint" data-text="settingsFileHint"></p>
+              <div class="row">
+                <button class="button" id="save-settings" data-text="saveToFile"></button>
+                <button class="button quiet" id="load-settings" data-text="loadFromFile"></button>
+              </div>
+            </fieldset>
+            <fieldset class="ordinary-only">
+              <legend data-text="tour"></legend>
+              <p id="tour-hint" data-text="tourHint"></p>
+              <button class="button" id="open-tour" data-text="openTour" aria-describedby="tour-hint"></button>
+            </fieldset>
+          </section>
+          <section id="panel-keys" role="tabpanel" aria-labelledby="part-keys">
+            <h3 data-text="partKeys"></h3>
+            <fieldset aria-describedby="keys-hint">
+              <legend class="silent" data-text="shortcuts"></legend>
+              <p id="keys-hint" data-text="keysHint"></p>
+              <ul id="keys"></ul>
+              <p class="hint" id="keys-note" role="status"></p>
+              <button class="button quiet" id="reset-keys" data-text="resetKeys"></button>
+            </fieldset>
+          </section>
+          <section id="panel-engine" role="tabpanel" aria-labelledby="part-engine">
+            <h3 data-text="partEngine"></h3>
+            <fieldset id="tweaks" aria-describedby="tweaks-hint">
+              <legend class="silent" data-text="chromium"></legend>
+              <p id="tweaks-hint" data-text="chromiumHint"></p>
+              <label><input type="checkbox" name="tweaks" value="noAcceleration" aria-describedby="noAcceleration-hint"><span data-text="noAcceleration"></span></label>
+              <p class="hint" id="noAcceleration-hint" data-text="noAccelerationHint"></p>
+              <label><input type="checkbox" name="tweaks" value="noSmoothScrolling" aria-describedby="noSmoothScrolling-hint"><span data-text="noSmoothScrolling"></span></label>
+              <p class="hint" id="noSmoothScrolling-hint" data-text="noSmoothScrollingHint"></p>
+              <label><input type="checkbox" name="tweaks" value="lessMotion" aria-describedby="lessMotion-hint"><span data-text="lessMotion"></span></label>
+              <p class="hint" id="lessMotion-hint" data-text="lessMotionHint"></p>
+              <label><input type="checkbox" name="tweaks" value="noQuic" aria-describedby="noQuic-hint"><span data-text="noQuic"></span></label>
+              <p class="hint" id="noQuic-hint" data-text="noQuicHint"></p>
+              <label><input type="checkbox" name="tweaks" value="noAutoplay" aria-describedby="noAutoplay-hint"><span data-text="noAutoplay"></span></label>
+              <p class="hint" id="noAutoplay-hint" data-text="noAutoplayHint"></p>
+              <label><input type="checkbox" name="tweaks" value="strictWebrtc" aria-describedby="strictWebrtc-hint"><span data-text="strictWebrtc"></span></label>
+              <p class="hint" id="strictWebrtc-hint" data-text="strictWebrtcHint"></p>
+              <label><input type="checkbox" name="tweaks" value="experimental" aria-describedby="experimental-hint"><span data-text="experimental"></span></label>
+              <p class="hint" id="experimental-hint" data-text="experimentalHint"></p>
+              <div role="status"><p id="restart-hint" data-text="restartHint" hidden></p></div>
+              <div class="row">
+                <button class="button" id="restart" data-text="restart" hidden></button>
+                <button class="button quiet" id="reset-tweaks" data-text="resetTweaks"></button>
+                <button class="button quiet" id="open-graphics" data-text="openGraphics"></button>
+              </div>
+            </fieldset>
+          </section>
+        </div>
+      </div>
+    </div>
+    <template id="awake-template">
+      <li><span class="title"></span><button class="icon-button" data-icon="stop"></button></li>
+    </template>
+    <template id="word-template">
+      <li><b></b><span class="place"></span><button class="icon-button" data-icon="stop"></button></li>
+    </template>
+    <template id="engine-template">
+      <li>
+        <label><input type="radio" name="engine"><span class="title"></span></label>
+        <button class="icon-button" data-action="remove" data-icon="stop"></button>
+      </li>
+    </template>
+    <div class="panel" id="history" role="dialog" data-label="history" popover>
+      <h2 data-text="history"></h2>
+      <label for="history-search" data-text="searchHistory"></label>
+      <input id="history-search" type="search" autocomplete="off" spellcheck="false">
+      <div class="scroll">
+        <p id="history-empty" role="status"></p>
+        <div id="history-pages"></div>
+        <button class="menu-item" id="more-history" data-text="moreHistory"></button>
+      </div>
+      <button class="menu-item clear-data" data-text="clearData"></button>
+    </div>
+    <template id="history-template">
+      <li>
+        <button class="menu-item"><img alt="" width="16" height="16"><span class="page-icon" data-icon="page"></span><span class="title"></span><span class="place"></span><time></time></button>
+        <button class="icon-button" data-action="forget" data-icon="stop"></button>
+      </li>
+    </template>
+    <div class="panel" id="playing" role="dialog" data-label="playing" popover>
+      <h2 data-text="playing"></h2>
+      <p role="status"></p>
+      <ul data-label="playing"></ul>
+    </div>
+    <template id="playing-template">
+      <li>
+        <button class="menu-item open"><img alt="" width="16" height="16"><span class="page-icon" data-icon="page"></span><span class="title"></span><span class="place"></span></button>
+        <button class="icon-button" data-action="hold"><span data-icon="pause"></span><span data-icon="resume"></span></button>
+        <button class="icon-button" data-action="mute"><span data-icon="sound"></span><span data-icon="silent"></span></button>
+      </li>
+    </template>
+    <div class="panel" id="switcher" role="dialog" data-label="openTabs" popover>
+      <label for="switcher-search" data-text="searchTabs"></label>
+      <input id="switcher-search" type="text" autocomplete="off" spellcheck="false" maxlength="200" role="combobox" aria-expanded="true" aria-autocomplete="list" aria-controls="switcher-tabs">
+      <p id="switcher-empty" role="status" data-text="tabNotFound" hidden></p>
+      <ul id="switcher-tabs" role="listbox" data-label="openTabs"></ul>
+    </div>
+    <template id="switcher-template">
+      <li role="option"><img alt="" width="16" height="16"><span class="page-icon" data-icon="page"></span><span class="title"></span><span class="place"></span></li>
+    </template>
+    <div class="panel" id="style-editor" role="dialog" data-label="ownStyle" popover>
+      <h2 data-text="ownStyle"></h2>
+      <form>
+        <label for="style-text"></label>
+        <textarea id="style-text" rows="10" maxlength="50000" spellcheck="false" autocapitalize="off" aria-describedby="style-refused style-hint"></textarea>
+        <p id="style-refused" role="alert"></p>
+        <p id="style-hint" data-text="styleHint"></p>
+        <div class="row">
+          <button class="button" data-text="applyStyle"></button>
+          <button class="button quiet" id="remove-style" type="button" data-text="removeStyle"></button>
+        </div>
+      </form>
+    </div>
+    <div class="panel" id="report" role="dialog" data-label="report" popover>
+      <h2 data-text="report"></h2>
+      <form>
+        <label for="report-text" data-text="reportText"></label>
+        <textarea id="report-text" rows="5" maxlength="4000" aria-describedby="report-missing report-added"></textarea>
+        <p id="report-missing" role="alert"></p>
+        <p id="report-added"></p>
+        <fieldset aria-describedby="report-files-hint">
+          <legend data-text="reportFiles"></legend>
+          <p class="hint" id="report-files-hint" data-text="reportFilesHint"></p>
+          <div class="row">
+            <button class="button quiet" id="take-picture" type="button"><span data-icon="camera"></span><span data-text="takePicture"></span></button>
+            <button class="button quiet" id="record-window" type="button"><span data-icon="record"></span><span data-text="recordWindow"></span></button>
+          </div>
+          <p id="capture-failed" role="alert"></p>
+          <ul id="report-files" hidden></ul>
+          <template id="report-file-template">
+            <li><img alt=""><video controls muted></video><div><span></span><button class="icon-button" type="button" data-icon="remove"></button></div></li>
+          </template>
+        </fieldset>
+        <fieldset>
+          <legend data-text="reportWhere"></legend>
+          <label><input type="radio" name="way" value="email" aria-describedby="report-email" checked><span data-text="email"></span></label>
+          <p id="report-email" data-text="emailHint"></p>
+          <label><input type="radio" name="way" value="issue" aria-describedby="report-issue"><span>GitHub</span></label>
+          <p id="report-issue" data-text="issueHint"></p>
+        </fieldset>
+        <button class="button" data-text="prepareReport"></button>
+        <button class="button quiet" id="copy-report" type="button" data-text="copyReport"></button>
+        <p id="report-note" role="status"></p>
+      </form>
+    </div>
+    <div class="panel" id="group-editor" role="dialog" data-label="group" popover>
+      <form>
+        <label for="group-name" data-text="profileName"></label>
+        <input id="group-name" type="text" maxlength="40" autocomplete="off" spellcheck="false">
+        <fieldset>
+          <legend data-text="profileColor"></legend>
+          <label><input type="radio" name="color" value="rose"><i data-color="rose"></i><span data-text="colorRose"></span></label>
+          <label><input type="radio" name="color" value="peach"><i data-color="peach"></i><span data-text="colorPeach"></span></label>
+          <label><input type="radio" name="color" value="honey"><i data-color="honey"></i><span data-text="colorHoney"></span></label>
+          <label><input type="radio" name="color" value="sage"><i data-color="sage"></i><span data-text="colorSage"></span></label>
+          <label><input type="radio" name="color" value="sky"><i data-color="sky"></i><span data-text="colorSky"></span></label>
+          <label><input type="radio" name="color" value="lilac"><i data-color="lilac"></i><span data-text="colorLilac"></span></label>
+        </fieldset>
+        <button class="button" data-text="save"></button>
+        <button class="button quiet" id="cancel-group" type="button" data-text="cancel"></button>
+      </form>
+    </div>
+    <template id="group-template">
+      <li class="group"><button><i data-icon="folder"></i><span class="title"></span><span class="count"></span></button></li>
+    </template>
+    <div class="panel" id="bookmark-editor" role="dialog" data-label="editBookmarks" popover>
+      <form>
+        <div class="for-page">
+          <label for="bookmark-name" data-text="bookmarkName"></label>
+          <input id="bookmark-name" maxlength="300" autocomplete="off">
+        </div>
+        <label for="bookmark-folder" data-text="folder"></label>
+        <input id="bookmark-folder" maxlength="300" autocomplete="off" list="folder-names" aria-describedby="folder-hint">
+        <datalist id="folder-names"></datalist>
+        <p class="for-page" id="folder-hint" data-text="folderHint"></p>
+        <div class="order">
+          <button class="menu-item" id="place-earlier" type="button" data-text="placeEarlier"></button>
+          <button class="menu-item" id="place-later" type="button" data-text="placeLater"></button>
+        </div>
+        <button class="menu-item" id="dissolve-folder" type="button" data-text="keepBookmarks"></button>
+        <button class="button" data-text="save"></button>
+        <button class="button quiet" id="cancel-bookmark" type="button" data-text="cancel"></button>
+      </form>
+    </div>
+    <div class="panel" id="bar-folder" role="dialog" popover><ul></ul></div>
+    <template id="bar-template">
+      <li><button class="menu-item"><img alt="" width="16" height="16"><span data-icon="page"></span><span class="title"></span></button></li>
+    </template>
+    <template id="bookmark-template">
+      <li draggable="true">
+        <button class="tab"><img alt="" width="16" height="16" draggable="false"><span class="page-icon" data-icon="page"></span><span class="title"></span></button>
+        <button class="edit" data-icon="edit"></button>
+        <button class="close" data-icon="stop"></button>
+      </li>
+    </template>
+    <template id="folder-template">
+      <div class="folder" draggable="true">
+        <details><summary></summary><ul class="bookmarks"></ul></details>
+        <button class="edit" data-icon="edit"></button>
+        <button class="close" data-icon="stop"></button>
+      </div>
+    </template>
+    <div class="panel" id="site-data" role="dialog" data-label="siteData" popover>
+      <h2 data-text="siteData"></h2>
+      <button class="menu-item" id="forget-closed" role="switch"><span data-text="forgetClosed"></span><i class="switch"></i></button>
+      <p data-text="siteDataEmpty"></p>
+      <ul data-label="siteData"></ul>
+      <button class="menu-item" id="forget-all" data-text="forgetAll"></button>
+    </div>
+    <div class="panel" id="imports" role="dialog" data-label="imports" popover>
+      <h2 data-text="imports"></h2>
+      <p id="import-empty" data-text="importEmpty"></p>
+      <form id="import-form" hidden>
+        <fieldset id="import-browsers"><legend data-text="importFrom"></legend></fieldset>
+        <fieldset>
+          <legend data-text="importWhat"></legend>
+          <label><input type="checkbox" name="bookmarks" checked><span data-text="bookmarks"></span></label>
+          <label><input type="checkbox" name="history" checked><span data-text="history"></span></label>
+        </fieldset>
+        <button class="button"></button>
+        <p data-text="importLimits"></p>
+      </form>
+      <p id="import-result" role="status"></p>
+      <button class="menu-item" id="from-file" data-text="fromFile"></button>
+      <button class="menu-item" id="to-file" data-text="toFile"></button>
+    </div>
+    <div class="panel" id="extensions" role="dialog" data-label="extensions" popover>
+      <h2 data-text="extensions"></h2>
+      <p id="extensions-empty" data-text="extensionsEmpty"></p>
+      <p data-text="extensionLimits"></p>
+      <ul data-label="extensions"></ul>
+      <div class="add-extension">
+        <button class="menu-item" id="add-from-file"><span data-text="addFromFile"></span><span data-icon="file"></span></button>
+        <button class="menu-item" id="open-store"><span data-text="openStore"></span><span data-icon="open"></span></button>
+      </div>
+      <div id="suggested-extensions" role="group" data-label="popularExtensions">
+        <h3 data-text="popularExtensions"></h3>
+        <ul></ul>
+      </div>
+    </div>
+    <template id="extension-template">
+      <li>
+        <img alt="" width="24" height="24">
+        <div>
+          <span class="title"></span>
+          <span class="detail"></span>
+        </div>
+        <button class="icon-button" data-action="options" data-icon="settings"></button>
+        <button class="icon-button" data-action="remove" data-icon="remove"></button>
+        <button class="toggle" data-action="set-enabled" role="switch"><i class="switch"></i></button>
+        <p class="note"></p>
+        <p class="gaps"></p>
+        <button class="button" data-action="install"></button>
+        <p class="sources"></p>
+        <details><summary data-text="extensionPermissions"></summary><ul></ul></details>
+      </li>
+    </template>
+    <p class="panel" id="store-hint" role="status" data-text="storeHint" popover></p>
+    <template id="extension-button-template">
+      <li><button class="icon-button"><img alt="" width="20" height="20"><span class="page-icon" data-icon="extension"></span><span class="badge"></span></button></li>
+    </template>
+    <div class="panel" id="profiles" role="dialog" data-label="profiles" popover>
+      <h2 data-text="profiles"></h2>
+      <ul data-label="profiles"></ul>
+      <button class="menu-item" id="add-profile" data-text="addProfile"></button>
+      <form id="profile-form" hidden>
+        <label for="profile-name" data-text="profileName"></label>
+        <input id="profile-name" name="name" type="text" maxlength="40" autocomplete="off" spellcheck="false">
+        <fieldset>
+          <legend data-text="profileColor"></legend>
+          <label><input type="radio" name="color" value="rose"><i data-color="rose"></i><span data-text="colorRose"></span></label>
+          <label><input type="radio" name="color" value="peach"><i data-color="peach"></i><span data-text="colorPeach"></span></label>
+          <label><input type="radio" name="color" value="honey"><i data-color="honey"></i><span data-text="colorHoney"></span></label>
+          <label><input type="radio" name="color" value="sage"><i data-color="sage"></i><span data-text="colorSage"></span></label>
+          <label><input type="radio" name="color" value="sky"><i data-color="sky"></i><span data-text="colorSky"></span></label>
+          <label><input type="radio" name="color" value="lilac"><i data-color="lilac"></i><span data-text="colorLilac"></span></label>
+        </fieldset>
+        <button class="button" data-text="save"></button>
+        <button class="button quiet" id="cancel-profile" type="button" data-text="cancel"></button>
+      </form>
+    </div>
+    <div class="panel" id="spaces" role="dialog" data-label="spaces" popover>
+      <h2 data-text="spaces"></h2>
+      <p data-text="spacesHint"></p>
+      <ul data-label="spaces"></ul>
+      <button class="menu-item" id="add-space" data-text="addSpace"></button>
+      <form id="space-form" hidden>
+        <label for="space-name" data-text="profileName"></label>
+        <input id="space-name" name="name" type="text" maxlength="40" autocomplete="off" spellcheck="false">
+        <fieldset>
+          <legend data-text="profileColor"></legend>
+          <label><input type="radio" name="color" value="rose"><i data-color="rose"></i><span data-text="colorRose"></span></label>
+          <label><input type="radio" name="color" value="peach"><i data-color="peach"></i><span data-text="colorPeach"></span></label>
+          <label><input type="radio" name="color" value="honey"><i data-color="honey"></i><span data-text="colorHoney"></span></label>
+          <label><input type="radio" name="color" value="sage"><i data-color="sage"></i><span data-text="colorSage"></span></label>
+          <label><input type="radio" name="color" value="sky"><i data-color="sky"></i><span data-text="colorSky"></span></label>
+          <label><input type="radio" name="color" value="lilac"><i data-color="lilac"></i><span data-text="colorLilac"></span></label>
+        </fieldset>
+        <button class="button" data-text="save"></button>
+        <button class="button quiet" id="cancel-space" type="button" data-text="cancel"></button>
+      </form>
+    </div>
+    <template id="profile-template">
+      <li>
+        <button class="menu-item open"><span class="mark" aria-hidden="true"></span><span class="title"></span><span class="detail"></span></button>
+        <button class="icon-button" data-action="change" data-icon="edit"></button>
+        <button class="icon-button" data-action="remove" data-icon="remove"></button>
+      </li>
+    </template>
+    <template id="site-template">
+      <li>
+        <div>
+          <span class="title"></span>
+          <span class="detail"></span>
+        </div>
+        <button class="icon-button" data-action="keep"><span data-icon="unpinned"></span><span data-icon="pinned"></span></button>
+        <button class="icon-button" data-action="forget" data-icon="remove"></button>
+      </li>
+    </template>
+    <div class="panel" id="downloads" role="dialog" data-label="downloads" popover>
+      <p data-text="downloadsEmpty"></p>
+      <ul></ul>
+      <button class="menu-item open-download-folder" data-text="openFolder"></button>
+    </div>
+    <template id="download-template">
+      <li>
+        <img src="logo/downloaded.svg" alt="" width="32" height="32">
+        <span class="file-icon" data-icon="file"></span>
+        <div>
+          <span class="title"></span>
+          <progress></progress>
+          <span class="detail"></span>
+        </div>
+        <button class="icon-button" data-action="cancel" data-icon="stop"></button>
+        <button class="icon-button" data-action="retry" data-icon="reload"></button>
+        <button class="icon-button" data-action="open" data-icon="open"></button>
+        <button class="icon-button" data-action="show" data-icon="folder"></button>
+        <button class="icon-button" data-action="trash" data-icon="remove"></button>
+        <button class="icon-button" data-action="forget" data-icon="stop"></button>
+      </li>
+    </template>
+    <template id="tab-template">
+      <li>
+        <button class="tab"><img alt="" width="16" height="16"><span class="page-icon" data-icon="page"></span><span class="title"></span></button>
+        <span class="pin" data-icon="pinned" hidden></span>
+        <span class="unread" aria-hidden="true"></span>
+        <button class="sound" hidden><span data-icon="sound"></span><span data-icon="silent"></span></button>
+        <button class="close" data-icon="stop"></button>
+      </li>
+    </template>
+  </body>
+</html>

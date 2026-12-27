@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Privacy and security, Mellow</title>
+    <meta name="description" content="What Mellow saves on your computer, which servers it contacts, and how to reach its publisher or report a security problem.">
+    <meta name="theme-color" content="#FBE7EB" media="(prefers-color-scheme: light)">
+    <meta name="theme-color" content="#2C2326" media="(prefers-color-scheme: dark)">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Privacy and security, Mellow">
+    <meta property="og:description" content="What Mellow saves on your computer, which servers it contacts, and how to reach its publisher or report a security problem.">
+    <meta property="og:locale" content="en_US">
+    <meta property="og:url" content="https://mellow-browser.github.io/privacy.html">
+    <meta property="og:image" content="https://mellow-browser.github.io/img/preview-en.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="The Mellow logo, the words “A browser that keeps to itself” and a Mellow window with a painting of a tree in bloom.">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="canonical" href="https://mellow-browser.github.io/privacy.html">
+    <link rel="alternate" hreflang="en" href="https://mellow-browser.github.io/privacy.html">
+    <link rel="alternate" hreflang="pl" href="https://mellow-browser.github.io/pl/privacy.html">
+    <link rel="alternate" hreflang="x-default" href="https://mellow-browser.github.io/privacy.html">
+    <link rel="icon" href="img/icon.svg" type="image/svg+xml" data-asleep="img/sleeping-tab.svg">
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
+  </head>
+  <body>
+    <header class="site-header">
+      <a href="index.html" aria-label="Mellow, home page"><img class="on-light" src="img/logo-on-light.svg" alt="" width="101" height="34"><img class="on-dark" src="img/logo-on-dark.svg" alt="" width="101" height="34"></a>
+      <nav aria-label="Page menu">
+        <a href="pl/privacy.html" hreflang="pl" lang="pl">Polski</a>
+      </nav>
+    </header>
+    <main>
+      <article class="policy">
+        <h1>Privacy and security</h1>
+        <p>Mellow has no accounts, telemetry or ads, and it does not send your browsing data to its publisher. This policy covers Mellow for Windows and Linux from version 0.26.0. Last changed on 27 December 2026.</p>
+        <h2 id="publisher">Who is responsible</h2>
+        <p>Mellow is published by <a href="https://github.com/thebiggestmatrix">thebiggestmatrix</a>. For anything about privacy, write to <a href="mailto:mellowcontactinc@gmail.com">mellowcontactinc@gmail.com</a>.</p>
+        <h2 id="computer">What stays on your computer</h2>
+        <p>Mellow saves these in your user folder on this computer. The publisher has no access to them.</p>
+        <ul>
+          <li>History: up to 5,000 addresses with page titles, the number of visits and the last visit, and small icons of those sites.</li>
+          <li>Bookmarks and the list of open tabs, including pinned ones, with the names of tab groups and spaces, and the addresses and titles of up to 20 pages back and 20 forward in each tab and the date you last used it.</li>
+          <li>Cookies and other data saved by websites.</li>
+          <li>Extensions you add and whatever they save. Removing an extension deletes its data too.</li>
+          <li>Your settings, including the sites you made exceptions for, hid something on (with the page address if you hid it only there), zoomed, gave your own style (with its text) or keep awake, search engines and words for searching on sites you added, your start page, the download folder and a copy of the picture you chose as the new tab background.</li>
+          <li>Names and colors of profiles. Each profile keeps its own copy of everything above, except the theme, color and language. Removing a profile deletes its data. Profiles have no passwords, so anyone who uses your account on this computer can open them.</li>
+        </ul>
+        <p>When you open the import panel or the tour, which also appears on the first start, Mellow looks for other browsers and their profiles on this computer. It reads bookmarks and history only after you choose them, saves them in Mellow and sends them nowhere. It does not copy passwords or cookies.</p>
+        <p>You can save your settings to a file wherever you choose. It holds the look, search engines, words for searching on sites, start page, shortcuts and behavior, without history, bookmarks or lists of sites. Mellow does not send this file anywhere.</p>
+        <p>You can delete history and site data in the menu, along with the zoom saved for sites. You bring hidden elements back separately, on each page, and remove your own style of a site the same way. In a private window, Mellow does not save history, tabs or cookies to disk. Files you download and pages you save as a picture or PDF stay on disk in both modes. When you right-click the address bar, Mellow reads the clipboard to offer “Paste and open”; it does not save it, or send it anywhere until you choose that.</p>
+        <p>When you uninstall Mellow, it asks whether to delete this data. If you keep it, you can remove it later by deleting the folder <code>%APPDATA%\Mellow</code>.</p>
+        <h2 id="connections">When Mellow goes online by itself</h2>
+        <p>Each of these servers sees your IP address, as with any connection. Mellow adds no identifier and does not tell them which pages you visit.</p>
+        <ul>
+          <li><strong>Ad blocking lists</strong>, once a day: easylist.to, ublockorigin.github.io and raw.githubusercontent.com.</li>
+          <li><strong>Lists of dangerous sites</strong>, once a day: hole.cert.pl and raw.githubusercontent.com. Addresses are compared with the list on your computer.</li>
+          <li><strong>New versions</strong>, shortly after start and every six hours: github.com. See the <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">GitHub privacy statement</a>.</li>
+          <li><strong>Extensions from their authors</strong>, only if you have any: api.github.com, github.com and release-assets.githubusercontent.com. Mellow downloads the extension from there and once a day, separately for each open profile, asks for its newer version. GitHub sees your IP address and which extension it is. See the <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">GitHub privacy statement</a>.</li>
+          <li><strong>Extensions from the Chrome Web Store</strong>, only if you turn the store on: clients2.google.com. Once a day, separately for each open profile, the store gets the list of extensions you added from it and their versions, to answer whether there are newer ones. When you add an extension, it sees which one you download. Anyone who had extensions from the store before version 0.29.0 has it turned on. See the <a href="https://policies.google.com/privacy">Google privacy policy</a>.</li>
+        </ul>
+        <h2 id="browsing">When you browse</h2>
+        <p>Words you search for in the address bar go to duckduckgo.com after you press Enter. See the <a href="https://duckduckgo.com/privacy">DuckDuckGo privacy policy</a>. If you choose another search engine in settings, the words go there and its policy applies. When you start with a word from the “Searching on sites” list, such as “yt”, the rest goes straight to that site.</p>
+        <p>Search engine suggestions are off by default. If you turn them on, the text you type in the address bar goes to the search engine you chose while you type, along with your IP address but without cookies. Mellow skips text that looks like an address, and private windows. It does not save the suggestions.</p>
+        <p>Websites you open receive your IP address and whatever you give them. They follow their own policies. A site gets your camera, microphone, location or clipboard contents only after you agree, and that consent ends when you close Mellow or take it back in settings. It sees a screen or window only after you choose one, and Mellow asks again each time.</p>
+        <p>Names and passwords you type into Mellow's sign-in form go only to the server that asks for them. Mellow does not save them to disk and forgets them when you close it.</p>
+        <p>An extension can connect to its own servers and see what you allow when you add it. Its author sets the rules. Extensions do not run in private windows.</p>
+        <p>Windows may check downloaded programs with Microsoft, depending on your Windows settings.</p>
+        <h2 id="website">When you visit this website</h2>
+        <p>The site runs on GitHub Pages. GitHub records the IP addresses of visitors for security, and the installer is downloaded from GitHub too. The site has no cookies, analytics or ads and loads nothing from other companies. See the <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">GitHub privacy statement</a>.</p>
+        <h2 id="contact">When you write to us</h2>
+        <p>We use your address and message only to reply and to solve the problem you describe. The legal basis is our legitimate interest in answering messages. The mailbox is run by Google, which may process data outside your country. See the <a href="https://policies.google.com/privacy">Google privacy policy</a>. We delete the messages once they are no longer needed, at the latest 12 months after the last one.</p>
+        <p>“Report a bug” in the menu prepares a message with your description, the Mellow version and the system version, and you send it. If you choose GitHub, it receives the text as soon as the form opens, and the report is public once sent.</p>
+        <p>You can add pictures of the Mellow window or a short recording without sound. They also show the open page, so check them before you send them. Mellow records only its own window and only after you click. It saves the files on your computer when you prepare the report and deletes them the next time it starts. You attach them to the message yourself.</p>
+        <h2 id="rights">Your rights</h2>
+        <p>You can ask to see, correct or delete the data from your messages, to limit its use, or object to it. You can also complain to the data protection authority in your country. Mellow makes no automated decisions about you.</p>
+        <h2 id="security">Reporting a security problem</h2>
+        <p>Write to <a href="mailto:mellowcontactinc@gmail.com">mellowcontactinc@gmail.com</a> with “Security” in the subject. Give the Mellow version, the steps to repeat the problem and what an attacker could do. Please do not include other people’s data, and give us time to release a fix before you publish the details.</p>
+        <p>Test only on your own computer and accounts. There are no paid rewards.</p>
+        <h2 id="changes">Changes</h2>
+        <p>When Mellow starts to handle data differently, we will change this page and the date at the top.</p>
+      </article>
+    </main>
+  </body>
+</html>

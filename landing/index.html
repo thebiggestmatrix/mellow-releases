@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Mellow, a calm browser for Windows and Linux</title>
+    <meta name="description" content="Mellow is a minimal browser for Windows and Linux. It blocks ads and trackers from the first launch. No accounts, no telemetry, no AI.">
+    <meta name="theme-color" content="#FBE7EB" media="(prefers-color-scheme: light)">
+    <meta name="theme-color" content="#2C2326" media="(prefers-color-scheme: dark)">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Mellow, a calm browser for Windows and Linux">
+    <meta property="og:description" content="Mellow is a minimal browser for Windows and Linux. It blocks ads and trackers from the first launch. No accounts, no telemetry, no AI.">
+    <meta property="og:locale" content="en_US">
+    <meta property="og:url" content="https://mellow-browser.github.io/">
+    <meta property="og:image" content="https://mellow-browser.github.io/img/preview-en.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="The Mellow logo, the words “A browser that keeps to itself” and a Mellow window with a painting of a tree in bloom.">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="canonical" href="https://mellow-browser.github.io/">
+    <link rel="alternate" hreflang="en" href="https://mellow-browser.github.io/">
+    <link rel="alternate" hreflang="de" href="https://mellow-browser.github.io/de/">
+    <link rel="alternate" hreflang="es" href="https://mellow-browser.github.io/es/">
+    <link rel="alternate" hreflang="fr" href="https://mellow-browser.github.io/fr/">
+    <link rel="alternate" hreflang="it" href="https://mellow-browser.github.io/it/">
+    <link rel="alternate" hreflang="pl" href="https://mellow-browser.github.io/pl/">
+    <link rel="alternate" hreflang="pt" href="https://mellow-browser.github.io/pt/">
+    <link rel="alternate" hreflang="ru" href="https://mellow-browser.github.io/ru/">
+    <link rel="alternate" hreflang="ja" href="https://mellow-browser.github.io/ja/">
+    <link rel="alternate" hreflang="zh-Hans" href="https://mellow-browser.github.io/zh/">
+    <link rel="alternate" hreflang="x-default" href="https://mellow-browser.github.io/">
+    <link rel="icon" href="img/icon.svg" type="image/svg+xml" data-asleep="img/sleeping-tab.svg">
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
+  </head>
+  <body>
+    <header class="site-header">
+      <a href="#top" aria-label="Mellow"><img class="on-light" src="img/logo-on-light.svg" alt="" width="101" height="34"><img class="on-dark" src="img/logo-on-dark.svg" alt="" width="101" height="34"></a>
+      <nav aria-label="Page menu">
+        <a class="wide" href="#privacy">Privacy</a>
+        <a class="wide" href="#questions">Questions</a>
+        <button type="button" popovertarget="languages"><span lang="en">English</span></button>
+        <div id="languages" popover>
+          <a href="index.html" hreflang="en" lang="en" aria-current="page">English</a>
+          <a href="de/index.html" hreflang="de" lang="de">Deutsch</a>
+          <a href="es/index.html" hreflang="es" lang="es">Español</a>
+          <a href="fr/index.html" hreflang="fr" lang="fr">Français</a>
+          <a href="it/index.html" hreflang="it" lang="it">Italiano</a>
+          <a href="pl/index.html" hreflang="pl" lang="pl">Polski</a>
+          <a href="pt/index.html" hreflang="pt" lang="pt-BR">Português</a>
+          <a href="ru/index.html" hreflang="ru" lang="ru">Русский</a>
+          <a href="ja/index.html" hreflang="ja" lang="ja">日本語</a>
+          <a href="zh/index.html" hreflang="zh-Hans" lang="zh-Hans">简体中文</a>
+        </div>
+      </nav>
+      <a class="button" href="#download">Download</a>
+    </header>
+    <main id="top">
+      <section class="hero">
+        <h1>A browser that keeps to itself</h1>
+        <div>
+          <p>One thin bar, and the rest is the page. Mellow blocks ads and trackers from the first launch.</p>
+          <a class="button" href="#download">Download</a>
+        </div>
+        <div class="window">
+          <picture>
+            <source media="(prefers-color-scheme: dark)" srcset="img/window-en-dark-900.webp 900w, img/window-en-dark.webp 1800w" sizes="(max-width: 640px) 600px, (max-width: 900px) 760px, 75vw">
+            <img src="img/window-en-light.webp" srcset="img/window-en-light-900.webp 900w, img/window-en-light.webp 1800w" sizes="(max-width: 640px) 600px, (max-width: 900px) 760px, 75vw" width="1800" height="1035" alt="A Mellow window: a thin pink bar with the address and four tabs, and below it a page with a painting of a tree in bloom." fetchpriority="high">
+          </picture>
+        </div>
+      </section>
+      <section class="bar">
+        <h2>Everything in a bar 44 pixels tall</h2>
+        <p>The address, tabs and menu share one row. Here it is at actual size:</p>
+        <div class="strip" role="region" aria-label="The Mellow bar at actual size" tabindex="0"><picture><source media="(prefers-color-scheme: dark)" srcset="img/bar-en-dark.webp"><img src="img/bar-en-light.webp" width="1200" height="44" alt="The Mellow bar: arrows, reload, the address with a star, four tabs and the menu." loading="lazy"></picture></div>
+      </section>
+      <section class="desk">
+        <h2>Up to four pages in one window</h2>
+        <p>Split View puts pages side by side. Tabs can sit in named groups, live in separate spaces or move to the side.</p>
+        <picture>
+          <source media="(prefers-color-scheme: dark)" srcset="img/split-en-dark-900.webp 900w, img/split-en-dark.webp 1800w" sizes="(max-width: 900px) 92vw, 85vw">
+          <img src="img/split-en-light.webp" srcset="img/split-en-light-900.webp 900w, img/split-en-light.webp 1800w" sizes="(max-width: 900px) 92vw, 85vw" width="1800" height="1035" alt="A Mellow window with tabs on the left, in the groups Trip to Arles and Kitchen, and two pages side by side: a painting and a train timetable." loading="lazy">
+        </picture>
+      </section>
+      <section class="privacy" id="privacy">
+        <h2>No account, no telemetry, no AI</h2>
+        <p>History, bookmarks and settings stay on your disk. Apart from the pages you open, Mellow goes online only for these:</p>
+        <dl>
+          <dt>Blocking lists</dt>
+          <dd>Once a day it downloads lists of ads, trackers and scams made by EasyList, uBlock Origin, Brave, CERT Polska and PhishDestroy.</dd>
+          <dt>New versions</dt>
+          <dd>It checks for an update and sends no identifier when it does.</dd>
+          <dt>Extensions</dt>
+          <dd>If you add any, Mellow checks once a day for newer versions: with their authors on GitHub, and with the Chrome Web Store only if you turn it on.</dd>
+          <dt>Search</dt>
+          <dd>Words typed in the bar go to DuckDuckGo, or the search engine you choose, after you press Enter. Suggestions while you type are off until you turn them on.</dd>
+        </dl>
+      </section>
+      <section class="faces">
+        <h2>Three faces that mean something</h2>
+        <article class="private">
+          <img src="img/private-mode.svg" alt="" width="72" height="72" loading="lazy">
+          <h3>Winks in a private window</h3>
+          <p>History and cookies are never written to disk. They are gone once you close the last private window.</p>
+          <img class="shot" src="img/private-en.webp" width="960" height="900" alt="A private Mellow window with a dark start page that explains what disappears when it closes." loading="lazy">
+        </article>
+        <article class="asleep">
+          <img src="img/sleeping-tab.svg" alt="" width="72" height="72" loading="lazy">
+          <h3>Sleeps when a tab is not needed</h3>
+          <p>A tab left alone for half an hour frees its memory. Click it and it returns with its history, form and place on the page.</p>
+          <picture><source media="(prefers-color-scheme: dark)" srcset="img/tabs-en-dark.webp"><img class="shot" src="img/tabs-en-light.webp" width="684" height="66" alt="Two sleeping tabs with a sleeping face next to the active tab." loading="lazy"></picture>
+        </article>
+        <article class="done">
+          <img src="img/downloaded.svg" alt="" width="72" height="72" loading="lazy">
+          <h3>Smiles when a file is ready</h3>
+          <p>Progress, speed, cancel and retry are behind one button in the bar.</p>
+          <picture><source media="(prefers-color-scheme: dark)" srcset="img/downloads-en-dark.webp"><img class="shot" src="img/downloads-en-light.webp" width="884" height="330" alt="The download list: one file in progress, another finished, with a smiling face." loading="lazy"></picture>
+        </article>
+      </section>
+      <section class="questions" id="questions">
+        <h2>Before you download</h2>
+        <div>
+          <details>
+            <summary>Why does Windows warn me during installation?</summary>
+            <p>The installer is not digitally signed yet. In the warning, choose “More info”, then “Run anyway”.</p>
+          </details>
+          <details>
+            <summary>Can I watch Netflix?</summary>
+            <p>No. Netflix, Disney+ and similar services require Widevine protection, which Mellow does not have. Video without that protection works.</p>
+          </details>
+          <details>
+            <summary>Can I install extensions?</summary>
+            <p>Yes. Mellow gets Bitwarden, Dark Reader, SponsorBlock and a few more straight from their authors. You can add others from a file, or turn on the Chrome Web Store. Bitwarden signs in, fills and saves passwords. Extensions that block ads themselves or connect to programs on your computer do not work. Mellow tells you before you add one.</p>
+          </details>
+          <details>
+            <summary>Can I change how it looks?</summary>
+            <p>Yes. Choose a light or dark theme, one of seven colors or your own, the bar height, corners and text size. The new tab page can show a clock and your own picture.</p>
+          </details>
+          <details>
+            <summary>Will Mellow warn me about scams?</summary>
+            <p>Yes. It keeps a list of about 740,000 scam addresses on your computer and stops them before they open. It never sends the addresses you visit anywhere. Very new scams may not be on the list yet.</p>
+          </details>
+          <details>
+            <summary>Does private mode hide me online?</summary>
+            <p>No. Websites and your internet provider still see your connection. Private mode is about traces on your computer.</p>
+          </details>
+          <details>
+            <summary>How do I install Mellow on Linux?</summary>
+            <p>The .deb package is for Ubuntu 22.04, Debian 12, Linux Mint 21 and newer. Open it with the software installer or type <code>sudo apt install ./Mellow-0.31.3-amd64.deb</code> in the folder with the file. Updates ask for your password. Other distributions and Mac are not supported yet.</p>
+          </details>
+          <details>
+            <summary>What is Mellow built on?</summary>
+            <p>Electron. Pages are displayed by Chromium, the same engine as in Chrome.</p>
+          </details>
+        </div>
+      </section>
+      <section class="download" id="download">
+        <div>
+          <h2>Mellow for Windows and Linux</h2>
+          <p>For 64-bit Windows 10 and 11: 127 MB, no administrator rights needed.<br>For 64-bit Ubuntu, Debian and Linux Mint: 108 MB.</p>
+          <a class="button" href="https://github.com/thebiggestmatrix/Mellow/releases/download/v0.31.3/Mellow-Setup-0.31.3.exe">Download for Windows</a>
+          <a class="button" href="https://github.com/thebiggestmatrix/Mellow/releases/download/v0.31.3/Mellow-0.31.3-amd64.deb">Download for Linux</a>
+        </div>
+        <div class="face">
+          <img class="calm" src="img/icon.svg" alt="" width="300" height="300" loading="lazy">
+          <img class="happy" src="img/downloaded.svg" alt="" width="300" height="300" loading="lazy">
+        </div>
+      </section>
+    </main>
+    <footer class="site-footer">
+      <p><a href="privacy.html">Privacy and contact</a></p>
+      <p>Licenses of the libraries used are in the program folder.</p>
+      <p>Painting in the screenshots: Vincent van Gogh, “The Pink Peach Tree”, 1888, public domain.</p>
+    </footer>
+  </body>
+</html>

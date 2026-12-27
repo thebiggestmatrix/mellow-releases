@@ -1,0 +1,52 @@
+{
+  "name": "mellow",
+  "productName": "Mellow",
+  "version": "0.31.3",
+  "description": "A calm, private desktop browser.",
+  "license": "GPL-3.0-or-later",
+  "private": true,
+  "type": "module",
+  "main": "dist/main.cjs",
+  "scripts": {
+    "build": "node build.mjs",
+    "filters": "node scripts/filters.mjs",
+    "engine": "node scripts/engine.mjs",
+    "start": "npm run build && electron .",
+    "typecheck": "tsc --noEmit",
+    "test:unit": "node --test \"tests/unit/*.test.ts\"",
+    "test:e2e": "npm run build && playwright test --project=e2e",
+    "test": "npm run typecheck && npm run test:unit && npm run test:e2e",
+    "dist": "npm run build && electron-builder --publish=never && node scripts/sign-update.ts",
+    "update-key": "node scripts/update-key.mjs",
+    "test:packaged": "playwright test --project=packaged",
+    "test:landing": "playwright test --project=landing",
+    "test:update": "node tests/packaged/update.mjs",
+    "release": "npm outdated electron && npm audit --audit-level=high && npm run filters && npm test && npm run dist && npm run test:packaged && npm run test:landing && npm run test:update"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "^4.14.1",
+    "@fontsource-variable/quicksand": "^5.3.1",
+    "@mozilla/readability": "0.6.0",
+    "@phosphor-icons/core": "^2.1.1",
+    "@playwright/test": "^1.66.1",
+    "@types/node": "^26.6.12",
+    "electron": "^45.8.2",
+    "electron-builder": "^26.18.0",
+    "electron-chrome-extensions": "4.10.0",
+    "electron-updater": "^6.8.11",
+    "esbuild": "^0.28.2",
+    "tldts": "^7.6.10",
+    "typescript": "^7.1.2"
+  },
+  "overrides": {
+    "app-builder-lib": {
+      "tar": "^8.2.1",
+      "semver": "^7.8.6"
+    },
+    "electron-updater": {
+      "semver": "^7.8.6"
+    }
+  },
+  "homepage": "https://mellow-browser.github.io",
+  "author": "Mellow"
+}
