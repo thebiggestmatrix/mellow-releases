@@ -73,7 +73,7 @@ for (const language of everyLanguage) {
     const published = files.map((name) => `https://github.com/thebiggestmatrix/Mellow/releases/download/v${version}/${name}`);
     expect(await page.locator('.download .button').evaluateAll((links) => links.map((link) => (link as HTMLAnchorElement).href))).toEqual(published);
     await expect(page.locator('details code')).toHaveText(`sudo apt install ./${files[1]}`, { useInnerText: false });
-    await expect(page.locator('.privacy a')).toHaveAttribute('href', 'https://github.com/thebiggestmatrix/Mellow');
+    for (const place of ['.hero', '.download']) await expect(page.locator(`${place} .source`)).toHaveAttribute('href', 'https://github.com/thebiggestmatrix/Mellow');
     const sizes = [...(await page.locator('.download p').innerText()).matchAll(/(\d+)\sMB/g)].map((match) => Number(match[1]));
     expect(sizes).toHaveLength(2);
     for (const [index, name] of files.entries()) expect(Math.abs(statSync(`release/${name}`).size / 2 ** 20 - sizes[index]!), name).toBeLessThan(1);
@@ -145,7 +145,7 @@ for (const language of everyLanguage) {
       if (!name) break;
       focused.push(name);
     }
-    expect(focused).toEqual([...Array(3).fill('A:solid'), 'BUTTON:solid', 'A:solid', 'A:solid', 'DIV:solid', 'A:solid', ...Array(8).fill('SUMMARY:solid'), 'A:solid', 'A:solid', 'A:solid']);
+    expect(focused).toEqual([...Array(3).fill('A:solid'), 'BUTTON:solid', 'A:solid', 'A:solid', 'A:solid', 'DIV:solid', ...Array(8).fill('SUMMARY:solid'), 'A:solid', 'A:solid', 'A:solid', 'A:solid']);
 
     await page.locator('.strip').focus();
     await page.keyboard.press('ArrowRight');

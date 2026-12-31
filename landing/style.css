@@ -237,6 +237,13 @@ section {
   padding: clamp(72px, 11vw, 152px) var(--edge) 0;
 }
 
+.source {
+  display: block;
+  width: fit-content;
+  margin-top: 14px;
+  font-weight: 700;
+}
+
 .hero {
   display: grid;
   grid-template-columns: 17rem minmax(0, 1fr);
@@ -315,10 +322,6 @@ section {
     grid-template-columns: 15rem minmax(0, 1fr);
     gap: 32px clamp(24px, 4vw, 64px);
     margin-top: 56px;
-  }
-
-  dl + p {
-    margin-top: 48px;
   }
 
   dt {
