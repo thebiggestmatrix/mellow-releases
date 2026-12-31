@@ -317,6 +317,10 @@ section {
     margin-top: 56px;
   }
 
+  dl + p {
+    margin-top: 48px;
+  }
+
   dt {
     font-size: 1.5rem;
     font-weight: 700;
