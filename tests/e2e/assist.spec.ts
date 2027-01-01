@@ -141,6 +141,31 @@ test('a public report opens as a tab, and a missing mail program is not a dead e
   expect((await seen(app)).opened).toHaveLength(2);
 });
 
+test('support pages open only after a click, each in a new tab', async ({ launch }) => {
+  const { app, ui } = await launch({ args: ['--host-resolver-rules=MAP * ~NOTFOUND , EXCLUDE 127.0.0.1'] });
+  await watch(app);
+  const loaded = (url: string) => app.evaluate(({ webContents }, wanted) => webContents.getAllWebContents().filter((contents) => contents.getURL() === wanted).length, url);
+  const windows = [ui, await openPrivate(app, ui)];
+  for (const window of windows) {
+    const own = window.getByRole('dialog', { name: 'Support Mellow' });
+    await expect(own).toBeHidden();
+    for (const [index, [name, page]] of [['GitHub Sponsors', 'github.com/sponsors/thebiggestmatrix'], ['Ko-fi', 'ko-fi.com/thebiggestmatrix']].entries()) {
+      await window.locator('#menu-button').click();
+      await window.locator('#menu').getByRole('button', { name: 'Support Mellow' }).click();
+      await expect(window.locator('#menu')).toBeHidden();
+      await expect(own.getByRole('button', { name: 'GitHub Sponsors' })).toBeFocused();
+      await expect(tabs(window)).toHaveCount(index + 1);
+      if (index) await window.keyboard.press('Tab');
+      await expect(own.getByRole('button', { name: name! })).toBeFocused();
+      await window.keyboard.press('Enter');
+      await expect(own).toBeHidden();
+      await expect(tabs(window)).toHaveCount(index + 2);
+      await expect.poll(() => loaded(`https://${page}`)).toBe(windows.indexOf(window) + 1);
+    }
+  }
+  expect(await seen(app)).toEqual({ opened: [], copied: [], told: [] });
+});
+
 test('history shows site icons, and clearing it removes them from the disk', async ({ launch, site, userData }) => {
   site.pages.set('/icon.png', (_request, response) => { response.writeHead(200, { 'content-type': 'image/png' }); response.end(Buffer.from(pixel, 'base64')); });
   site.pages.set('/film', '<title>Film</title><link rel="icon" href="/icon.png">');

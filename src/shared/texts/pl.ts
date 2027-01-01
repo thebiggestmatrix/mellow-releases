@@ -644,4 +644,7 @@ export const pl: Messages = {
   longReportDetail: 'Wklej go w treści zgłoszenia.',
   mailFailed: 'Nie udało się otworzyć programu pocztowego',
   mailFailedDetail: 'Treść zgłoszenia jest skopiowana. Wklej ją do wiadomości na adres {name}.',
+  support: 'Wesprzyj Mellow',
+  supportText: 'Mellow jest za darmo i wszystkie funkcje takie zostaną. Wpłaty są dobrowolne.',
+  supportHint: 'GitHub wymaga zalogowania. Ko-fi działa bez konta.',
 };

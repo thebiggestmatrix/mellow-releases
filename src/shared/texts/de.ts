@@ -644,4 +644,7 @@ export const de: Messages = {
   longReportDetail: 'Füge sie in die Meldung ein.',
   mailFailed: 'Das E-Mail-Programm wurde nicht geöffnet',
   mailFailedDetail: 'Die Meldung ist kopiert. Füge sie in eine Nachricht an {name} ein.',
+  support: 'Mellow unterstützen',
+  supportText: 'Mellow ist kostenlos, und alle Funktionen bleiben kostenlos. Spenden sind freiwillig.',
+  supportHint: 'GitHub verlangt eine Anmeldung. Ko-fi funktioniert ohne Konto.',
 };

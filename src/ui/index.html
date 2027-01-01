@@ -170,6 +170,7 @@
       <hr>
       <button class="menu-item" id="open-settings" data-text="settings"></button>
       <button class="menu-item" id="open-report" data-text="report"></button>
+      <button class="menu-item" id="open-support" data-text="support"></button>
       <button class="menu-item" id="check-updates"><span role="status"></span><kbd></kbd></button>
     </div>
     <dialog class="panel" id="tour">
@@ -764,6 +765,15 @@
         <button class="button quiet" id="copy-report" type="button" data-text="copyReport"></button>
         <p id="report-note" role="status"></p>
       </form>
+    </div>
+    <div class="panel" id="support" role="dialog" data-label="support" popover>
+      <h2 data-text="support"></h2>
+      <p data-text="supportText"></p>
+      <div class="row">
+        <button class="button" value="https://github.com/sponsors/thebiggestmatrix" autofocus>GitHub Sponsors</button>
+        <button class="button" value="https://ko-fi.com/thebiggestmatrix">Ko-fi</button>
+      </div>
+      <p data-text="supportHint"></p>
     </div>
     <div class="panel" id="group-editor" role="dialog" data-label="group" popover>
       <form>

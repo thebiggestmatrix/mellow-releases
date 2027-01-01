@@ -127,6 +127,10 @@ Mellow is built with Electron and TypeScript. Building the installers, tests, up
 - The default browser is chosen in Windows settings, which Mellow only opens (on Linux Mellow sets it directly). It does not open `.html` files from disk.
 - On Linux there is no glass window, and sign-in with passkeys was not tested. Fedora, Arch and other systems without `.deb` packages have no package yet.
 
+## Support Mellow
+
+Mellow is free, and every feature stays free. If you like it, you can leave a voluntary tip through [GitHub Sponsors](https://github.com/sponsors/thebiggestmatrix) or [Ko-fi](https://ko-fi.com/thebiggestmatrix).
+
 ## Contributing
 
 Report bugs and ideas in the issues. For a larger change, open an issue first, so that nobody works in vain. A change should come with a test that fails without it, and `npm test` should pass. By sending a change you agree to publish it under the license of the project.

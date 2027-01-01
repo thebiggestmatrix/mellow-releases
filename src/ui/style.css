@@ -2333,6 +2333,24 @@ body:not([data-start~='bookmarks']) :is(#bookmarks, #bookmark-folders, #bookmark
   }
 }
 
+#support {
+  h2 {
+    margin: 0 0 8px;
+    font-size: 16px;
+  }
+
+  p {
+    margin: 0;
+  }
+
+  .row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-block: 12px;
+  }
+}
+
 #site-data {
   width: 360px;
 

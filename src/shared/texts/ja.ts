@@ -644,4 +644,7 @@ export const ja: Messages = {
   longReportDetail: '報告に貼り付けてください。',
   mailFailed: 'メールソフトが開きませんでした',
   mailFailedDetail: '報告はコピーされています。{name} 宛てのメッセージに貼り付けてください。',
+  support: 'Mellow を支援',
+  supportText: 'Mellow は無料で、すべての機能はこれからも無料です。支援は任意です。',
+  supportHint: 'GitHub ではログインが必要です。Ko-fi はアカウントなしで使えます。',
 };

@@ -644,4 +644,7 @@ export const es: Messages = {
   longReportDetail: 'Pégala en el informe.',
   mailFailed: 'No se abrió el programa de correo',
   mailFailedDetail: 'El informe está copiado. Pégalo en un mensaje para {name}.',
+  support: 'Apoyar a Mellow',
+  supportText: 'Mellow es gratis y todas sus funciones seguirán siéndolo. Las donaciones son voluntarias.',
+  supportHint: 'GitHub pide iniciar sesión. Ko-fi funciona sin cuenta.',
 };

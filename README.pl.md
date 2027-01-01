@@ -127,6 +127,10 @@ Mellow powstaje w Electronie i TypeScripcie. Budowanie instalatorów, testy, akt
 - domyślną przeglądarkę wybiera się w ustawieniach Windows, Mellow tylko je otwiera (na Linuksie ustawia ją samo); plików `.html` z dysku nie otwiera
 - na Linuksie nie ma okna ze szkła, a logowanie kluczem dostępu nie było sprawdzane; Fedora, Arch i inne systemy bez paczek `.deb` nie mają jeszcze swojej paczki
 
+## Wesprzyj Mellow
+
+Mellow jest za darmo i wszystkie funkcje takie zostaną. Jeśli je lubisz, możesz zostawić dobrowolną wpłatę przez [GitHub Sponsors](https://github.com/sponsors/thebiggestmatrix) albo [Ko-fi](https://ko-fi.com/thebiggestmatrix).
+
 ## Współpraca
 
 Błędy i pomysły zgłaszaj w Issues. Przed większą zmianą najpierw załóż zgłoszenie, żeby nikt nie pracował na darmo. Zmiana powinna mieć test, który bez niej nie przechodzi, a `npm test` powinien przejść. Wysyłając zmianę, zgadzasz się opublikować ją na licencji projektu.

@@ -653,6 +653,9 @@ const en = {
   longReportDetail: 'Paste it into the report.',
   mailFailed: 'The e-mail program did not open',
   mailFailedDetail: 'The report is copied. Paste it into a message to {name}.',
+  support: 'Support Mellow',
+  supportText: 'Mellow is free, and every feature stays free. Tips are voluntary.',
+  supportHint: 'GitHub asks you to sign in. Ko-fi works without an account.',
 };
 
 export type MessageKey = keyof typeof en;

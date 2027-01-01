@@ -550,6 +550,7 @@ export const rows: readonly (readonly string[])[] = [
     'プライバシーと連絡先（英語）',
     '隐私和联系方式（英文）',
   ],
+  ['Support Mellow: ', 'Mellow unterstützen: ', 'Apoyar a Mellow: ', 'Soutenir Mellow : ', 'Sostieni Mellow: ', 'Apoiar o Mellow: ', 'Поддержать Mellow: ', 'Mellow を支援: ', '支持 Mellow：'],
   [
     'Licenses of the libraries used are in the program folder.',
     'Die Lizenzen der verwendeten Bibliotheken liegen im Programmordner.',

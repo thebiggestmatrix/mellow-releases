@@ -644,4 +644,7 @@ export const pt: Messages = {
   longReportDetail: 'Cole-a no relato.',
   mailFailed: 'O programa de e-mail não abriu',
   mailFailedDetail: 'O relato está copiado. Cole-o em uma mensagem para {name}.',
+  support: 'Apoiar o Mellow',
+  supportText: 'O Mellow é gratuito e todos os recursos continuarão gratuitos. As doações são voluntárias.',
+  supportHint: 'O GitHub pede login. O Ko-fi funciona sem conta.',
 };

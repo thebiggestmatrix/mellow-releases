@@ -644,4 +644,7 @@ export const it: Messages = {
   longReportDetail: 'Incollala nella segnalazione.',
   mailFailed: 'Il programma di posta non si è aperto',
   mailFailedDetail: 'La segnalazione è copiata. Incollala in un messaggio a {name}.',
+  support: 'Sostieni Mellow',
+  supportText: 'Mellow è gratuito e tutte le sue funzioni lo resteranno. Le donazioni sono volontarie.',
+  supportHint: 'GitHub chiede di accedere. Ko-fi funziona senza account.',
 };

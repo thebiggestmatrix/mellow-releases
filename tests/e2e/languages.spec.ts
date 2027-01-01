@@ -32,6 +32,14 @@ for (const language of languages) {
     await settle(ui, '#menu');
     expect(await cut(ui, '#menu')).toEqual([]);
     await ui.screenshot({ path: `test-results/shots/lang-${language}-menu.png` });
+    await ui.locator('#open-support').click();
+    await expect(ui.getByRole('dialog', { name: texts.support, exact: true })).toBeVisible();
+    await settle(ui, '#support');
+    expect(await cut(ui, '#support')).toEqual([]);
+    expect((await new AxeBuilder({ page: ui }).setLegacyMode().include('#support').analyze()).violations.map(({ id, nodes }) => [id, nodes[0]!.html])).toEqual([]);
+    await ui.screenshot({ path: `test-results/shots/lang-${language}-support.png` });
+    await ui.keyboard.press('Escape');
+    await ui.locator('#menu-button').click();
     await ui.locator('#open-settings').click();
     await expect(ui.getByRole('dialog', { name: texts.settings, exact: true })).toBeVisible();
     await settle(ui, '#settings');

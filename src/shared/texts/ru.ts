@@ -644,4 +644,7 @@ export const ru: Messages = {
   longReportDetail: 'Вставьте его в сообщение.',
   mailFailed: 'Почтовая программа не открылась',
   mailFailedDetail: 'Сообщение скопировано. Вставьте его в письмо на адрес {name}.',
+  support: 'Поддержать Mellow',
+  supportText: 'Mellow бесплатен, и все функции останутся бесплатными. Пожертвования добровольны.',
+  supportHint: 'GitHub требует входа. Ko-fi работает без аккаунта.',
 };

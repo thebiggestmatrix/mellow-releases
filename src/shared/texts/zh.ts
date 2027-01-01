@@ -644,4 +644,7 @@ export const zh: Messages = {
   longReportDetail: '请将它粘贴到报告中。',
   mailFailed: '电子邮件程序没有打开',
   mailFailedDetail: '报告已复制。请将它粘贴到发给 {name} 的邮件中。',
+  support: '支持 Mellow',
+  supportText: 'Mellow 是免费的，所有功能也会一直免费。捐助完全自愿。',
+  supportHint: 'GitHub 需要登录。Ko-fi 无需账号即可使用。',
 };
