@@ -260,6 +260,7 @@ export class MellowWindow implements BrowserHost {
     const paint = () => this.#scheduleUpdate();
     nativeTheme.on('updated', paint);
     this.base.on('resize', () => this.#layout());
+    this.base.on('restore', paint);
     this.base.on('app-command', (_event, command) => {
       if (command === 'browser-backward') this.#run({ type: 'back' });
       if (command === 'browser-forward') this.#run({ type: 'forward' });
@@ -1839,6 +1840,7 @@ export class MellowWindow implements BrowserHost {
   }
 
   #layout(): void {
+    if (this.base.isMinimized()) return;
     const [width = 0, height = 0] = this.base.getContentSize();
     const noteWidth = Math.min(this.#scaled(note.width), width);
     this.#ui.setBounds(this.#noteTimer ? { x: Math.round((width - noteWidth) / 2), y: note.top, width: noteWidth, height: this.#scaled(note.height) } : { x: 0, y: 0, width, height });

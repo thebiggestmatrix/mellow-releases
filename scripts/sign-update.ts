@@ -19,6 +19,7 @@ export async function signUpdate(manifest: string, privateKey: string): Promise<
 }
 
 if (import.meta.main) for (const manifest of ['release/latest.yml', 'release/latest-linux.yml'].filter(existsSync)) {
+  if (manifest.endsWith('linux.yml') && !/^files:\n\s+- url: \S+\.deb$/m.test(await readFile(manifest, 'utf8'))) throw new Error('The .deb package must come first: Mellow up to 0.31.4 compares an update only with the first file');
   const release = await signUpdate(manifest, await readFile(keyFile, 'utf8'));
   if (!isFromPublisher(release, updateKey)) throw new Error('The private key does not match src/main/update-key.ts');
   console.log(`Signed ${manifest}: ${release.version}`);

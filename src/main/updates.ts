@@ -1,5 +1,5 @@
 import { app } from 'electron';
-import { DebUpdater, NsisUpdater } from 'electron-updater';
+import { DebUpdater, NsisUpdater, RpmUpdater } from 'electron-updater';
 import { createHash } from 'node:crypto';
 import { existsSync, readFileSync } from 'node:fs';
 import path from 'node:path';
@@ -15,7 +15,7 @@ const nobody = '00000000-0000-0000-0000-000000000000';
 
 export class Updates {
   readonly #changed: () => void;
-  readonly #updater: DebUpdater | NsisUpdater | null = null;
+  readonly #updater: DebUpdater | NsisUpdater | RpmUpdater | null = null;
   #state: UpdateState = { status: 'off', version: '' };
   #isUntouched = () => true;
   #restartRequested = false;
@@ -34,9 +34,10 @@ export class Updates {
     });
     const resource = (name: string) => path.join(process.resourcesPath, name);
     if (!app.isPackaged || !existsSync(resource('app-update.yml'))) return;
-    const isDeb = existsSync(resource('package-type')) && readFileSync(resource('package-type'), 'utf8').trim() === 'deb';
-    if (!isWindows && !isDeb) return;
-    const updater = (this.#updater = isWindows ? new NsisUpdater() : new DebUpdater());
+    const format = existsSync(resource('package-type')) && readFileSync(resource('package-type'), 'utf8').trim();
+    const Updater = isWindows ? NsisUpdater : format === 'deb' ? DebUpdater : format === 'rpm' ? RpmUpdater : null;
+    if (!Updater) return;
+    const updater = (this.#updater = new Updater());
     Object.assign(updater, { stagingUserIdPromise: { value: Promise.resolve(nobody) } });
     updater.logger = null;
     updater.autoDownload = false;
@@ -62,7 +63,8 @@ export class Updates {
       if (!isFromPublisher(updateInfo, updateKey)) throw new Error(`Update ${updateInfo.version} is not signed by the publisher`);
       this.#set('downloading', updateInfo.version);
       const [file] = await this.#updater.downloadUpdate();
-      this.#isUntouched = () => existsSync(file!) && createHash('sha512').update(readFileSync(file!)).digest('base64') === updateInfo.files[0]!.sha512;
+      const signed = updateInfo.files.map(({ sha512 }) => sha512);
+      this.#isUntouched = () => existsSync(file!) && signed.includes(createHash('sha512').update(readFileSync(file!)).digest('base64'));
       this.#set('ready', updateInfo.version);
     } catch (error) {
       console.error('Update refused', error);

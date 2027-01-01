@@ -21,7 +21,6 @@ const pages = {
   zh: page('zh/', 'zh-Hans', '简体中文', '下载'),
 };
 const everyLanguage = Object.keys(pages) as (keyof typeof pages)[];
-const languages = ['pl', 'en'] as const;
 const sizes = [[1920, 1080], [1440, 900], [1280, 720], [820, 1100], [390, 844], [320, 640]] as const;
 
 const loadImages = (page: Page) => page.evaluate(async () => {
@@ -69,14 +68,14 @@ for (const language of everyLanguage) {
   test(`${language}: the buttons for each system lead to the published files of this version`, async ({ page }) => {
     await page.goto(pages[language].url);
     const { version } = JSON.parse(readFileSync('package.json', 'utf8')) as { version: string };
-    const files = [`Mellow-Setup-${version}.exe`, `Mellow-${version}-amd64.deb`];
+    const files = [`Mellow-Setup-${version}.exe`, `Mellow-${version}-amd64.deb`, `Mellow-${version}-x86_64.rpm`];
     const published = files.map((name) => `https://github.com/thebiggestmatrix/Mellow/releases/download/v${version}/${name}`);
     expect(await page.locator('.download .button').evaluateAll((links) => links.map((link) => (link as HTMLAnchorElement).href))).toEqual(published);
-    await expect(page.locator('details code')).toHaveText(`sudo apt install ./${files[1]}`, { useInnerText: false });
+    await expect(page.locator('details code')).toHaveText([`sudo apt install ./${files[1]}`, `sudo dnf install ./${files[2]}`, `sudo zypper install --allow-unsigned-rpm ./${files[2]}`], { useInnerText: false });
     expect(await page.locator('.site-footer a[href^="https:"]').evaluateAll((links) => links.map((link) => (link as HTMLAnchorElement).href))).toEqual(['https://github.com/sponsors/thebiggestmatrix', 'https://ko-fi.com/thebiggestmatrix']);
     for (const place of ['.hero', '.download']) await expect(page.locator(`${place} .source`)).toHaveAttribute('href', 'https://github.com/thebiggestmatrix/Mellow');
     const sizes = [...(await page.locator('.download p').innerText()).matchAll(/(\d+)\sMB/g)].map((match) => Number(match[1]));
-    expect(sizes).toHaveLength(2);
+    expect(sizes).toHaveLength(3);
     for (const [index, name] of files.entries()) expect(Math.abs(statSync(`release/${name}`).size / 2 ** 20 - sizes[index]!), name).toBeLessThan(1);
   });
 
@@ -92,9 +91,9 @@ for (const language of everyLanguage) {
           await page.goto(pages[language].url);
           const button = page.locator(place).getByRole('link', { name: pages[language].download, exact: true });
           await expect(button).toHaveAttribute('href', `#${await choice.getAttribute('id')}`);
-          await expect(page.locator(`${place} a[href*=".exe"], ${place} a[href*=".deb"]`)).toHaveCount(0);
+          await expect(page.locator(`${place} a[href*=".exe"], ${place} a[href*=".deb"], ${place} a[href*=".rpm"]`)).toHaveCount(0);
           await button.click();
-          await expect(choice.locator('.button')).toHaveCount(2);
+          await expect(choice.locator('.button')).toHaveCount(3);
           for (const file of await choice.locator('.button').all()) {
             await expect(file).toBeInViewport({ ratio: 1 });
             const [box, header] = [(await file.boundingBox())!, (await page.locator('.site-header').boundingBox())!];
@@ -146,7 +145,7 @@ for (const language of everyLanguage) {
       if (!name) break;
       focused.push(name);
     }
-    expect(focused).toEqual([...Array(3).fill('A:solid'), 'BUTTON:solid', 'A:solid', 'A:solid', 'A:solid', 'DIV:solid', ...Array(8).fill('SUMMARY:solid'), ...Array(6).fill('A:solid')]);
+    expect(focused).toEqual([...Array(3).fill('A:solid'), 'BUTTON:solid', 'A:solid', 'A:solid', 'A:solid', 'DIV:solid', ...Array(8).fill('SUMMARY:solid'), ...Array(7).fill('A:solid')]);
 
     await page.locator('.strip').focus();
     await page.keyboard.press('ArrowRight');
@@ -172,8 +171,8 @@ for (const language of everyLanguage) {
   });
 }
 
-const policies = { pl: 'landing/pl/privacy.html', en: 'landing/privacy.html' };
-for (const language of languages) {
+const policies = Object.fromEntries(everyLanguage.map((language) => [language, pages[language].file.replace('index', 'privacy')])) as Record<keyof typeof pages, string>;
+for (const language of everyLanguage) {
   for (const colorScheme of ['light', 'dark'] as const) {
     for (const [width, height] of [[1440, 900], [320, 640]] as const) {
       test(`policy, ${language}, ${colorScheme}, ${width}px: readable and self-contained`, async ({ page }) => {
@@ -184,7 +183,7 @@ for (const language of languages) {
         await page.goto(pages[language].url);
         await page.locator('.site-footer a[href$="privacy.html"]').click();
         await expect(page).toHaveURL(pathToFileURL(policies[language]).href);
-        await expect(page.locator('html')).toHaveAttribute('lang', language);
+        await expect(page.locator('html')).toHaveAttribute('lang', pages[language].tag);
         await loadImages(page);
         expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(width);
         expect(await page.evaluate(() => document.body.innerText + document.title)).not.toMatch(/[–—]/);
@@ -203,10 +202,16 @@ for (const language of languages) {
     for (const host of hosts) expect(text).toContain(host);
     await expect(page.locator('a[href="mailto:mellowcontactinc@gmail.com"]')).toHaveCount(2);
     await expect(page.locator('#website + p')).toContainText('GitHub Pages');
-    await page.locator('nav a').click();
-    await expect(page).toHaveURL(pathToFileURL(policies[language === 'pl' ? 'en' : 'pl']).href);
+    for (const other of everyLanguage) {
+      await page.goto(pathToFileURL(policies[language]).href);
+      await page.getByRole('button', { name: pages[language].name }).click();
+      await page.locator('#languages').getByRole('link', { name: pages[other].name }).click();
+      await expect(page).toHaveURL(pathToFileURL(policies[other]).href);
+      await expect(page.locator('#languages [aria-current]')).toHaveText(pages[other].name, { useInnerText: false });
+    }
+    await page.goto(pathToFileURL(policies[language]).href);
     await page.locator('.site-header a').first().click();
-    await expect(page).toHaveURL(pages[language === 'pl' ? 'en' : 'pl'].url);
+    await expect(page).toHaveURL(pages[language].url);
   });
 }
 
@@ -231,15 +236,19 @@ test('all languages have the same structure and nothing is left in English', asy
     await page.goto(url);
     return page.evaluate(() => Array.from(document.body.querySelectorAll('*'), (element) => element.tagName).join());
   };
-  const texts = () => page.evaluate(() => [document.title, ...Array.from(document.querySelectorAll('h1, h2, h3, p, dt, dd, summary'), (element) => element.textContent!), ...Array.from(document.querySelectorAll('[alt]:not([alt=""]), [aria-label]'), (element) => element.getAttribute('alt') ?? element.getAttribute('aria-label')!), ...Array.from(document.querySelectorAll('meta[content]'), (meta) => meta.getAttribute('content')!)].filter((text) => text.trim().split(/\s+/).length > 3 && !text.startsWith('width=')));
-  const english = await outline(pages.en.url);
-  const inEnglish = new Set(await texts());
-  expect(inEnglish.size).toBeGreaterThan(45);
-  for (const language of everyLanguage.slice(1)) {
-    expect(await outline(pages[language].url), language).toBe(english);
-    expect((await texts()).filter((text) => inEnglish.has(text)), language).toEqual([]);
+  const texts = () => page.evaluate(() => [document.title, ...Array.from(document.querySelectorAll('h1, h2, h3, p, li, dt, dd, summary'), (element) => element.textContent!), ...Array.from(document.querySelectorAll('[alt]:not([alt=""]), [aria-label]'), (element) => element.getAttribute('alt') ?? element.getAttribute('aria-label')!), ...Array.from(document.querySelectorAll('meta[content]'), (meta) => meta.getAttribute('content')!)].filter((text) => text.trim().split(/\s+/).length > 3 && !text.startsWith('width=')));
+  const links = () => page.locator('main a').evaluateAll((all) => all.map((link) => link.getAttribute('href')!).sort());
+  for (const [address, least] of [[(language: keyof typeof pages) => pages[language].url, 45], [(language: keyof typeof pages) => pathToFileURL(policies[language]).href, 35]] as const) {
+    const english = await outline(address('en'));
+    const inEnglish = new Set(await texts());
+    const sameLinks = await links();
+    expect(inEnglish.size).toBeGreaterThan(least);
+    for (const language of everyLanguage.slice(1)) {
+      expect(await outline(address(language)), language).toBe(english);
+      expect((await texts()).filter((text) => inEnglish.has(text)), language).toEqual([]);
+      if (address('en').includes('privacy')) expect(await links(), language).toEqual(sameLinks);
+    }
   }
-  expect(await outline(pathToFileURL(policies.pl).href)).toBe(await outline(pathToFileURL(policies.en).href));
 });
 
 test('the tab icon falls asleep while the page is hidden', async ({ page }) => {
@@ -275,7 +284,7 @@ test('the page still reads without JavaScript', async ({ browser }) => {
 });
 
 test('search engines and link previews get one full address per page', async ({ page }) => {
-  const sets = [everyLanguage.map((language) => [language, pages[language].file] as const), [['en', policies.en], ['pl', policies.pl]] as const];
+  const sets = [everyLanguage.map((language) => [language, pages[language].file] as const), everyLanguage.map((language) => [language, policies[language]] as const)];
   const site = /^https:\/\/[^/]+\//.exec(/rel="canonical" href="([^"]+)"/.exec(readFileSync('landing/index.html', 'utf8'))?.[1] ?? '')?.[0];
   expect(site).toBeTruthy();
   const title = {} as Record<keyof typeof pages, string>;
@@ -308,7 +317,7 @@ test('search engines and link previews get one full address per page', async ({ 
 });
 
 test('nothing on the site points at this computer', () => {
-  for (const file of [...everyLanguage.map((language) => pages[language].file), policies.en, policies.pl, 'landing/style.css', 'landing/script.js']) {
+  for (const file of [...everyLanguage.flatMap((language) => [pages[language].file, policies[language]]), 'landing/style.css', 'landing/script.js']) {
     expect(readFileSync(file, 'utf8')).not.toMatch(/file:|\.\.\/release|[A-Z]:[\\/]|localhost/);
   }
 });

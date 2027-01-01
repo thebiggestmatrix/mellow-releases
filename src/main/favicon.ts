@@ -24,7 +24,7 @@ function request(session: Electron.Session, url: string, signal: AbortSignal): P
 
 async function ask(session: Electron.Session, first: string, page: string, signal: AbortSignal): Promise<Answer | null> {
   if (/^data:/i.test(first)) {
-    const { headers, body } = await session.fetch(first, { signal });
+    const { headers, body } = await fetch(first);
     return { type: headers.get('content-type') ?? '', body };
   }
   let url = first;

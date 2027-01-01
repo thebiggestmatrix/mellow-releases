@@ -107,8 +107,8 @@ Każdej stronie i ramce, reklamom, sieci (na przykład publicznemu Wi-Fi), pobra
 - **Rozszerzenie dodane z pliku** jest tak bezpieczne jak jego źródło. Mellow nie wie, kto zrobił niepodpisany plik, i o tym mówi.
 - **Wyjątków HSTS** Mellow nie obsługuje osobno. Robi to Chromium.
 - **Złośliwy program już działający na komputerze** może czytać dane przeglądarki, jak w każdej innej.
-- **Instalator nie ma podpisu Windows**, więc pierwszej instalacji nie da się potwierdzić inaczej niż adresem pobrania. Tak samo jest z paczką `.deb`.
-- **Na Linuksie aktualizacja instaluje się z prawami administratora**, po pytaniu systemu o hasło. Mellow sprawdza podpis wydawcy przed pobraniem, a sumę kontrolną pliku jeszcze raz tuż przed instalacją, więc plik podmieniony w międzyczasie jest odrzucany (`tests/packaged/deb.mjs`). Złośliwy program działający już na koncie mógłby go podmienić jeszcze wtedy, gdy otwarte jest okno hasła.
+- **Instalator nie ma podpisu Windows**, więc pierwszej instalacji nie da się potwierdzić inaczej niż adresem pobrania. Tak samo jest z paczkami `.deb` i `.rpm`.
+- **Na Linuksie aktualizacja instaluje się z prawami administratora**, po pytaniu systemu o hasło. Mellow sprawdza podpis wydawcy przed pobraniem, a sumę kontrolną pliku jeszcze raz tuż przed instalacją, więc plik podmieniony w międzyczasie jest odrzucany (`tests/packaged/linux.mjs`). Złośliwy program działający już na koncie mógłby go podmienić jeszcze wtedy, gdy otwarte jest okno hasła.
 - **Na Linuksie ciasteczka są szyfrowane kluczem z pęku kluczy systemu** (GNOME Keyring albo KWallet). Bez pęku kluczy szyfrowanie jest tylko pozorne, tak jak w Chromium.
 - **Linux nie oznacza plików z internetu.** Mellow pyta przed otwarciem plików, które mogą uruchomić program, także `.desktop`, `.sh`, `.AppImage` i `.deb`.
 - **Koniec udostępniania ekranu** widzi tylko strona. Mellow pokazuje ikonę od zgody aż do przejścia na inną stronę, a jej kliknięcie odświeża stronę i na pewno kończy udostępnianie.

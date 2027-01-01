@@ -3,18 +3,20 @@ import assert from 'node:assert/strict';
 import { execFileSync, spawn, spawnSync } from 'node:child_process';
 import { generateKeyPairSync } from 'node:crypto';
 import { createReadStream, existsSync } from 'node:fs';
-import { copyFile, mkdir, mkdtemp, readdir, readFile, rm, stat, writeFile } from 'node:fs/promises';
+import { copyFile, mkdir, mkdtemp, readdir, readFile, realpath, rm, stat, writeFile } from 'node:fs/promises';
 import http from 'node:http';
 import os from 'node:os';
 import path from 'node:path';
 import { signUpdate } from '../../scripts/sign-update.ts';
 
 const [step, work] = process.argv.slice(2);
-if (process.platform !== 'linux' || !['build', 'run'].includes(step) || !path.isAbsolute(work ?? '')) throw new Error('On Linux: node tests/packaged/deb.mjs build|run /work/folder');
+if (process.platform !== 'linux' || !['build', 'run'].includes(step) || !path.isAbsolute(work ?? '')) throw new Error('On Linux: node tests/packaged/linux.mjs build|run /work/folder');
 const { version: oldVersion } = JSON.parse(await readFile('package.json', 'utf8'));
 const newVersion = '99.0.0';
 const port = 18_347;
-const packageFile = (version) => `Mellow-${version}-amd64.deb`;
+const isRpm = existsSync('/etc/fedora-release') || existsSync('/usr/bin/zypper');
+const format = isRpm ? 'rpm' : 'deb';
+const packageFile = (version) => `Mellow-${version}-${isRpm ? 'x86_64.rpm' : 'amd64.deb'}`;
 
 if (step === 'build') {
   await mkdir(work, { recursive: true });
@@ -23,7 +25,7 @@ if (step === 'build') {
   const config = path.join(work, 'electron-builder.yml');
   await writeFile(config, settings.replace(/^publish:\n(?: .+\n)+/m, `publish:\n  provider: generic\n  url: http://127.0.0.1:${port}\n`));
   for (const version of [oldVersion, newVersion]) {
-    execFileSync('npx', ['electron-builder', '--linux', 'deb', '--x64', '--publish=never', '--config', config, '-c.deb.compression=gz', `-c.extraMetadata.version=${version}`, `-c.directories.output=${path.join(work, version)}`], { stdio: ['ignore', 'ignore', 'inherit'] });
+    execFileSync('npx', ['electron-builder', '--linux', '--x64', '--publish=never', '--config', config, '-c.deb.compression=gz', '-c.rpm.compression=gzip', `-c.extraMetadata.version=${version}`, `-c.directories.output=${path.join(work, version)}`], { stdio: ['ignore', 'ignore', 'inherit'] });
   }
   await copyFile(path.join(work, newVersion, 'latest-linux.yml'), path.join(work, 'good.yml'));
   console.log(`built; sign ${path.join(work, 'good.yml')} and start the run step`);
@@ -32,7 +34,7 @@ if (step === 'build') {
 
 if (existsSync('/opt/Mellow')) throw new Error('/opt/Mellow exists. This test installs and removes Mellow, run it only in a separate container.');
 const program = '/opt/Mellow/mellow';
-const home = await mkdtemp(path.join(os.tmpdir(), 'mellow-deb-'));
+const home = await mkdtemp(path.join(os.tmpdir(), 'mellow-linux-'));
 const profile = path.join(home, '.config', 'Mellow');
 const refusal = path.join(home, 'refused');
 const wait = (time) => new Promise((resolve) => setTimeout(resolve, time));
@@ -41,7 +43,13 @@ async function until(what, check, limit = 40_000) {
   throw new Error(`Waited too long: ${what}`);
 }
 const root = (...command) => execFileSync('sudo', command, { stdio: ['ignore', 'pipe', 'pipe'] }).toString();
-const currentVersion = () => spawnSync('dpkg-query', ['-W', '-f=${Version}', 'mellow']).stdout.toString();
+const currentVersion = () => {
+  const { status, stdout } = isRpm ? spawnSync('rpm', ['-q', '--qf', '%{VERSION}', 'mellow']) : spawnSync('dpkg-query', ['-W', '-f=${Version}', 'mellow']);
+  return status === 0 ? stdout.toString() : '';
+};
+const hasZypper = existsSync('/usr/bin/zypper');
+const install = (file) => (hasZypper ? root('zypper', '--non-interactive', 'install', '--allow-unsigned-rpm', file) : isRpm ? root('dnf', 'install', '-y', file) : root('env', 'DEBIAN_FRONTEND=noninteractive', 'apt-get', 'install', '-y', file));
+const remove = () => (isRpm ? root('rpm', '-e', 'mellow') : root('dpkg', '--purge', 'mellow'));
 const running = () => spawnSync('pgrep', ['-x', 'mellow']).status === 0;
 const inHome = { ...process.env, HOME: home, XDG_CONFIG_HOME: path.join(home, '.config'), XDG_CACHE_HOME: path.join(home, '.cache'), XDG_DATA_HOME: path.join(home, '.local/share') };
 
@@ -59,7 +67,7 @@ const server = http.createServer(async (request, response) => {
   if (name === 'page') return response.setHeader('content-type', 'text/html').end('<title>Page</title>');
   const file = name === 'latest-linux.yml' ? variant(feed === 'tampered' ? 'good' : feed) : path.join(work, newVersion, name);
   if (feed === 'none' || !existsSync(file)) return response.writeHead(404).end();
-  if (!file.endsWith('.deb')) return response.end(await readFile(file));
+  if (!file.endsWith(`.${format}`)) return response.end(await readFile(file));
   response.writeHead(200, { 'content-length': (await stat(file)).size });
   let first = feed === 'tampered';
   for await (const chunk of createReadStream(file)) {
@@ -97,7 +105,7 @@ const isOffered = (offer) => offer.evaluate((button) => !button.hidden);
 const lineOf = (pid) => readFile(`/proc/${pid}/cmdline`, 'utf8').then((text) => text.split('\0'), () => []);
 
 try {
-  root('env', 'DEBIAN_FRONTEND=noninteractive', 'apt-get', 'install', '-y', path.join(work, oldVersion, packageFile(oldVersion)));
+  install(path.join(work, oldVersion, packageFile(oldVersion)));
   assert.equal(currentVersion(), oldVersion);
   const foreign = execFileSync('find', ['/opt/Mellow', '(', '!', '-user', 'root', '-o', '-perm', '-o+w', ')', '!', '-type', 'l']).toString();
   assert.equal(foreign, '', 'program files belong to root and nobody else can change them');
@@ -107,6 +115,9 @@ try {
   assert.doesNotMatch(entry, /no-sandbox/);
   execFileSync('desktop-file-validate', ['/usr/share/applications/mellow.desktop']);
   assert.ok(existsSync('/usr/share/icons/hicolor/512x512/apps/mellow.png'));
+  assert.equal(await realpath('/usr/bin/mellow'), program);
+  assert.equal(await readFile('/opt/Mellow/resources/package-type', 'utf8'), format);
+  if (isRpm) assert.deepEqual(execFileSync('rpm', ['-ql', 'mellow']).toString().trim().split('\n').filter((file) => !/^\/(opt\/Mellow|usr\/share)(\/|$)/.test(file)), [], 'no files that another program could also bring');
   const names = await readdir('/opt/Mellow/resources');
   for (const name of ['app-update.yml', 'package-type', 'apparmor-profile']) assert.ok(names.includes(name), name);
   assert.match(await readFile('/opt/Mellow/resources/apparmor-profile', 'utf8'), /"\/opt\/Mellow\/mellow" flags=\(unconfined\) \{\s+userns,/);
@@ -129,11 +140,11 @@ try {
     await check();
     await until(`refused: ${feed}`, async () => asked('.yml') > before && (await status()).startsWith('The update failed'));
     assert.equal(await isOffered(zero.offer), false);
-    assert.equal(asked('.deb'), 0, 'nothing is downloaded without the signature of the publisher');
+    assert.equal(asked(`.${format}`), 0, 'nothing is downloaded without the signature of the publisher');
   }
   feed = 'tampered';
   await check();
-  await until('refused: swapped file', async () => asked('.deb') > 0 && (await status()).startsWith('The update failed'));
+  await until('refused: swapped file', async () => asked(`.${format}`) > 0 && (await status()).startsWith('The update failed'));
   assert.equal(await isOffered(zero.offer), false);
   await zero.quit();
   assert.equal(currentVersion(), oldVersion);
@@ -177,21 +188,23 @@ try {
   });
   console.log('ok: a file swapped after the download gets no administrator rights');
   await relaunched(newVersion, 'restart in the new version');
+  assert.equal(await realpath('/usr/bin/mellow'), program, 'the command stays after an update');
   console.log('ok: update on demand, back to the program and tabs');
 
   assert.equal(existsSync(path.join(profile, '.updaterId')), false);
-  const updates = requests.filter(({ url }) => /\.(yml|deb)/.test(url));
+  const updates = requests.filter(({ url }) => /\.(yml|deb|rpm)/.test(url));
   assert.deepEqual([...new Set(updates.map(({ headers }) => headers['x-user-staging-id']))].filter((id) => id && !/^[0-]+$/.test(id)), []);
+  assert.deepEqual(updates.filter(({ url }) => url.endsWith(isRpm ? '.deb' : '.rpm')), [], 'only the package for this system is downloaded');
   assert.ok(updates.every(({ headers }) => !headers.cookie && !headers.referer));
   console.log('ok: requests without identifiers');
 
-  root('dpkg', '--purge', 'mellow');
+  remove();
   for (const left of ['/opt/Mellow', '/usr/bin/mellow', '/usr/share/applications/mellow.desktop', '/etc/apparmor.d/mellow']) assert.equal(existsSync(left), false, left);
   assert.ok(existsSync(profile), 'user data stays');
   console.log('ok: uninstalling removes the program and leaves the data');
 } finally {
   spawnSync('pkill', ['-KILL', '-x', 'mellow']);
-  if (currentVersion()) root('dpkg', '--purge', 'mellow');
+  if (currentVersion()) remove();
   server.closeAllConnections();
   server.close();
   await rm(home, { recursive: true, force: true, maxRetries: 20, retryDelay: 200 });

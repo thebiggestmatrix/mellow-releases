@@ -1,7 +1,7 @@
 {
   "name": "mellow",
   "productName": "Mellow",
-  "version": "0.31.4",
+  "version": "0.32.0",
   "description": "A calm, private desktop browser.",
   "license": "GPL-3.0-or-later",
   "private": true,

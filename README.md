@@ -6,7 +6,7 @@
 
 <p align="center"><a href="https://mellow-browser.github.io/#download"><img src="docs/img/download-en.svg" alt="Download" height="54"></a></p>
 
-<p align="center">Free for Windows 10 and 11, Ubuntu, Debian and Linux Mint.<br><a href="https://mellow-browser.github.io">Website</a> | <a href="README.pl.md">Po polsku</a></p>
+<p align="center">Free for Windows 10 and 11, Ubuntu, Debian, Linux Mint, Fedora and openSUSE.<br><a href="https://mellow-browser.github.io">Website</a> | <a href="README.pl.md">Po polsku</a></p>
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="landing/img/window-en-dark.webp">
@@ -105,6 +105,13 @@ You can change the shortcuts in settings, except F5, F11, Ctrl+Tab, Ctrl+1 to 9 
 sudo apt install ./Mellow-*-amd64.deb
 ```
 
+**Fedora and openSUSE Tumbleweed, 64-bit.** Download the `.rpm` package and use the first command on Fedora or the second on openSUSE:
+
+```
+sudo dnf install ./Mellow-*-x86_64.rpm
+sudo zypper install --allow-unsigned-rpm ./Mellow-*-x86_64.rpm
+```
+
 Mellow downloads later versions by itself.
 
 ## Run it from source
@@ -125,7 +132,7 @@ Mellow is built with Electron and TypeScript. Building the installers, tests, up
 - There is no Google Safe Browsing, so Mellow may not know very new scams. The [threat model](docs/threat-model.md) describes what is protected and what is not.
 - A page sees the chosen screen until it stops by itself or you click the sharing icon in the bar, which reloads the page. Electron does not say when a page has finished.
 - The default browser is chosen in Windows settings, which Mellow only opens (on Linux Mellow sets it directly). It does not open `.html` files from disk.
-- On Linux there is no glass window, and sign-in with passkeys was not tested. Fedora, Arch and other systems without `.deb` packages have no package yet.
+- On Linux there is no glass window, and sign-in with passkeys was not tested. Arch and other systems without `.deb` or `.rpm` packages have no package yet.
 
 ## Support Mellow
 

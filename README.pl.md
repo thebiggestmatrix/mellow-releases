@@ -6,7 +6,7 @@
 
 <p align="center"><a href="https://mellow-browser.github.io/pl/#pobierz"><img src="docs/img/download-pl.svg" alt="Pobierz" height="54"></a></p>
 
-<p align="center">Za darmo na Windows 10 i 11, Ubuntu, Debiana i Linux Minta.<br><a href="https://mellow-browser.github.io/pl/">Strona Mellow</a> | <a href="README.md">In English</a></p>
+<p align="center">Za darmo na Windows 10 i 11, Ubuntu, Debiana, Linux Minta, Fedorę i openSUSE.<br><a href="https://mellow-browser.github.io/pl/">Strona Mellow</a> | <a href="README.md">In English</a></p>
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="landing/img/window-pl-dark.webp">
@@ -105,6 +105,13 @@ Skróty można zmienić w ustawieniach, oprócz F5, F11, Ctrl+Tab, Ctrl+1 do 9 i
 sudo apt install ./Mellow-*-amd64.deb
 ```
 
+**Fedora i openSUSE Tumbleweed, 64-bitowe.** Pobierz paczkę `.rpm` i użyj pierwszego polecenia na Fedorze albo drugiego na openSUSE:
+
+```
+sudo dnf install ./Mellow-*-x86_64.rpm
+sudo zypper install --allow-unsigned-rpm ./Mellow-*-x86_64.rpm
+```
+
 Kolejne wersje Mellow pobiera samo.
 
 ## Uruchomienie z kodu
@@ -125,7 +132,7 @@ Mellow powstaje w Electronie i TypeScripcie. Budowanie instalatorów, testy, akt
 - nie ma Google Safe Browsing, więc bardzo nowych oszustw Mellow może jeszcze nie znać; co chroni, a co nie, opisuje [model zagrożeń](docs/threat-model.pl.md)
 - strona widzi wybrany ekran, dopóki sama nie skończy albo nie kliknie się ikony udostępniania na pasku, która odświeża stronę; Electron nie mówi, kiedy strona skończyła, więc ikona zostaje do przejścia na inną stronę
 - domyślną przeglądarkę wybiera się w ustawieniach Windows, Mellow tylko je otwiera (na Linuksie ustawia ją samo); plików `.html` z dysku nie otwiera
-- na Linuksie nie ma okna ze szkła, a logowanie kluczem dostępu nie było sprawdzane; Fedora, Arch i inne systemy bez paczek `.deb` nie mają jeszcze swojej paczki
+- na Linuksie nie ma okna ze szkła, a logowanie kluczem dostępu nie było sprawdzane; Arch i inne systemy bez paczek `.deb` i `.rpm` nie mają jeszcze swojej paczki
 
 ## Wesprzyj Mellow
 

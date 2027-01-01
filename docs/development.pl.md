@@ -38,16 +38,16 @@ Buduje się ją w Linuksie, bo narzędzie do pakowania nie działa na Windows:
 ```
 npm ci
 npm run build
-npx electron-builder --linux deb --x64 --publish=never
+npx electron-builder --linux --x64 --publish=never
 ```
 
-Wynik to `release/Mellow-<wersja>-amd64.deb` i `release/latest-linux.yml`. Skopiuj oba do `release/` na komputerze z kluczem i uruchom `node scripts/sign-update.ts`. Klucz nigdy nie opuszcza tego komputera.
+System potrzebuje `rpm`, `binutils` i `xz-utils`. Wynik to `release/Mellow-<wersja>-amd64.deb`, `release/Mellow-<wersja>-x86_64.rpm` i `release/latest-linux.yml`. Skopiuj je do `release/` na komputerze z kluczem i uruchom `node scripts/sign-update.ts`. Klucz nigdy nie opuszcza tego komputera. Paczka `.deb` musi być pierwsza w `latest-linux.yml`, bo Mellow do 0.31.4 porównuje pobraną aktualizację tylko z pierwszym plikiem; skrypt to sprawdza.
 
-Instalacja: `sudo apt install ./Mellow-<wersja>-amd64.deb`. Program trafia do `/opt/Mellow`, należy do roota i ma profil AppArmor, bo bez niego Ubuntu 24.04 blokuje sandbox. Dane użytkownika są w `~/.config/Mellow` i zostają po `sudo apt remove mellow`.
+Instalacja: `sudo apt install ./Mellow-<wersja>-amd64.deb`, na Fedorze `sudo dnf install ./Mellow-<wersja>-x86_64.rpm`, na openSUSE `sudo zypper install --allow-unsigned-rpm ./Mellow-<wersja>-x86_64.rpm`. Program trafia do `/opt/Mellow`, należy do roota i ma profil AppArmor, bo bez niego Ubuntu 24.04 blokuje sandbox. Dane użytkownika są w `~/.config/Mellow` i zostają po `sudo apt remove mellow`.
 
 Nie ma AppImage: na Ubuntu 24.04 uruchamiałby się bez sandboxa.
 
-`tests/packaged/deb.mjs` sprawdza instalację, odrzucone i przyjęte aktualizacje oraz usunięcie. Uruchamiaj go tylko w osobnym kontenerze, bo instaluje i usuwa Mellow.
+`tests/packaged/linux.mjs` sprawdza paczkę systemu, na którym działa: instalację, odrzucone i przyjęte aktualizacje oraz usunięcie. Uruchamiaj go tylko w osobnym kontenerze, bo instaluje i usuwa Mellow.
 
 ## Aktualizacje
 
@@ -59,13 +59,13 @@ Nowa wersja musi być podpisana kluczem wydawcy. Bez pasującego podpisu Mellow 
 
 **Miejsce.** Aktualizacje leżą w GitHub Releases, w tym repozytorium. Do wersji 0.31.2 nazywało się `mellow-releases`; GitHub przekierowuje stary adres, więc nigdy nie zakładaj nowego repozytorium o tej nazwie. Adres jest w `electron-builder.yml`.
 
-**Wydanie.** Po `npm run release` utwórz na GitHubie wydanie z tagiem `v<wersja>` i wgraj z katalogu `release/` pliki `Mellow-Setup-<wersja>.exe`, `Mellow-Setup-<wersja>.exe.blockmap`, `latest.yml`, `Mellow-<wersja>-amd64.deb` i `latest-linux.yml`, a z `filters/` pliki `lists.json` i `resources.json`, bo licencja GPL wymaga udostępnienia użytych list i skryptów. Możesz to zrobić na stronie albo programem `gh` (`gh release create v<wersja> <pliki> -R thebiggestmatrix/Mellow --draft --title "Mellow <wersja>" --notes ""`, a potem `gh release edit v<wersja> -R thebiggestmatrix/Mellow --draft=false`). Opublikuj je dopiero, gdy są wszystkie pliki. Nic nie wysyła się samo. Starych wydań nie usuwaj, bo dzięki nim pobierana jest tylko zmieniona część.
+**Wydanie.** Po `npm run release` utwórz na GitHubie wydanie z tagiem `v<wersja>` i wgraj z katalogu `release/` pliki `Mellow-Setup-<wersja>.exe`, `Mellow-Setup-<wersja>.exe.blockmap`, `latest.yml`, `Mellow-<wersja>-amd64.deb`, `Mellow-<wersja>-x86_64.rpm` i `latest-linux.yml`, a z `filters/` pliki `lists.json` i `resources.json`, bo licencja GPL wymaga udostępnienia użytych list i skryptów. Możesz to zrobić na stronie albo programem `gh` (`gh release create v<wersja> <pliki> -R thebiggestmatrix/Mellow --draft --title "Mellow <wersja>" --notes ""`, a potem `gh release edit v<wersja> -R thebiggestmatrix/Mellow --draft=false`). Opublikuj je dopiero, gdy są wszystkie pliki. Nic nie wysyła się samo. Starych wydań nie usuwaj, bo dzięki nim pobierana jest tylko zmieniona część.
 
 Wersje 0.1.0 i 0.2.0 nie znają tego adresu, więc nie zaktualizują się same.
 
 ## Strona
 
-`landing/index.html` (po angielsku) i `landing/pl/index.html` (po polsku) pisze się ręcznie i otwiera zwykłym dwukliknięciem. Pozostałe osiem wersji powstaje ze strony angielskiej i `scripts/site-texts.ts`: po każdej zmianie uruchom `node scripts/site.ts`. Polityka prywatności jest po angielsku i polsku. Przyciski dla Windows i Linuksa prowadzą do plików bieżącej wersji w GitHub Releases, więc najpierw opublikuj wydanie, a potem stronę.
+`landing/index.html` (po angielsku) i `landing/pl/index.html` (po polsku) pisze się ręcznie i otwiera zwykłym dwukliknięciem. Pozostałe osiem wersji powstaje ze strony angielskiej i `scripts/site-texts.ts`: po każdej zmianie uruchom `node scripts/site.ts`. Polityka prywatności działa tak samo, z `scripts/policy-texts.ts`. Przyciski dla Windows i Linuksa prowadzą do plików bieżącej wersji w GitHub Releases, więc najpierw opublikuj wydanie, a potem stronę.
 
 Pełny adres strony jest w `canonical`, `hreflang`, `og:url` i `og:image` na każdej podstronie. Jeśli się zmieni, zmień go wszędzie; testy sprawdzają, czy podstrony się zgadzają. Strona jest pod adresem https://mellow-browser.github.io. Wyświetla ją GitHub Pages z repozytorium [mellow-browser.github.io](https://github.com/mellow-browser/mellow-browser.github.io), w którym jest kopia `landing/` i pusty plik `.nojekyll`. Po każdym wydaniu skopiuj tam `landing/` i wyślij na `main`. Jeśli wysyłanie skończy się błędem 401, dodaj `-c http.postBuffer=20000000`.
 

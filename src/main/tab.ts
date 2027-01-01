@@ -551,7 +551,8 @@ export class Tab {
       this.held = false;
       this.#going = url;
       this.#dropQuestions();
-      update({ error: verdict(url) });
+      const error = verdict(url);
+      update(error === null ? { error } : { url, title: '', favicon: '', error });
     });
     contents.on('did-redirect-navigation', ({ url, isMainFrame }) => {
       if (!isMainFrame) return;

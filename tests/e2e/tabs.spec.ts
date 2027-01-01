@@ -434,6 +434,26 @@ test('an icon that is too large or not an image is ignored', async ({ launch, si
   }
 });
 
+test('an icon written into the page itself is shown, unless it is too large, damaged or not an image', async ({ launch, site }) => {
+  const svg = '<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16"><rect width="16" height="16"/></svg>';
+  const icons: Record<string, [string, number]> = {
+    encoded: [`data:image/svg+xml,${encodeURIComponent(svg)}`, 1],
+    base64: [`data:image/svg+xml;base64,${Buffer.from(svg).toString('base64')}`, 1],
+    text: ['data:text/html,<h1>not an image</h1>', 0],
+    damaged: ['data:image/png;base64,%%%', 0],
+    large: [`data:image/png;base64,${Buffer.alloc(200_000).toString('base64')}`, 0],
+  };
+  for (const [name, [icon]] of Object.entries(icons)) site.pages.set(`/${name}`, `<title>${name}</title><link rel="icon" href="${icon}">`);
+  const { ui } = await launch();
+  for (const [name, [, count]] of Object.entries(icons)) {
+    await open(ui, `${site.url}/${name}`);
+    await expect(activeTab(ui)).toHaveText(name);
+    await ui.waitForTimeout(400);
+    await expect(activeTab(ui).locator('img[src^="data:"]:visible'), name).toHaveCount(count);
+    if (count) await expect(activeTab(ui).locator('img')).toHaveAttribute('src', `data:image/svg+xml;base64,${Buffer.from(svg).toString('base64')}`);
+  }
+});
+
 test('an unsaved form asks before the tab is closed', async ({ launch, site }) => {
   site.pages.set('/form', page('Form', '<input><script>addEventListener("beforeunload", (event) => event.preventDefault())</script>'));
   const { app, ui } = await launch();

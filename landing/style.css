@@ -628,12 +628,18 @@ section {
     display: none;
   }
 
+  .download {
+    padding-block: 40px;
+  }
+
   .download > div {
     max-width: 100%;
   }
 
   .download .button {
-    padding-inline: 14px;
+    margin-bottom: 8px;
+    padding: 11px 14px;
+    font-size: 1rem;
   }
 }
 

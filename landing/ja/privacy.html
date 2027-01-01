@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>プライバシーとセキュリティ、Mellow</title>
+    <meta name="description" content="Mellow がパソコンに保存するもの、接続するサーバー、発行者への連絡やセキュリティの問題を報告する方法について。">
+    <meta name="theme-color" content="#FBE7EB" media="(prefers-color-scheme: light)">
+    <meta name="theme-color" content="#2C2326" media="(prefers-color-scheme: dark)">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="プライバシーとセキュリティ、Mellow">
+    <meta property="og:description" content="Mellow がパソコンに保存するもの、接続するサーバー、発行者への連絡やセキュリティの問題を報告する方法について。">
+    <meta property="og:locale" content="ja_JP">
+    <meta property="og:url" content="https://mellow-browser.github.io/ja/privacy.html">
+    <meta property="og:image" content="https://mellow-browser.github.io/img/preview-ja.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Mellow のロゴ、「でしゃばらないブラウザー」という言葉、花の咲いた木の絵を表示した Mellow のウィンドウ。">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="canonical" href="https://mellow-browser.github.io/ja/privacy.html">
+    <link rel="alternate" hreflang="en" href="https://mellow-browser.github.io/privacy.html">
+    <link rel="alternate" hreflang="de" href="https://mellow-browser.github.io/de/privacy.html">
+    <link rel="alternate" hreflang="es" href="https://mellow-browser.github.io/es/privacy.html">
+    <link rel="alternate" hreflang="fr" href="https://mellow-browser.github.io/fr/privacy.html">
+    <link rel="alternate" hreflang="it" href="https://mellow-browser.github.io/it/privacy.html">
+    <link rel="alternate" hreflang="pl" href="https://mellow-browser.github.io/pl/privacy.html">
+    <link rel="alternate" hreflang="pt" href="https://mellow-browser.github.io/pt/privacy.html">
+    <link rel="alternate" hreflang="ru" href="https://mellow-browser.github.io/ru/privacy.html">
+    <link rel="alternate" hreflang="ja" href="https://mellow-browser.github.io/ja/privacy.html">
+    <link rel="alternate" hreflang="zh-Hans" href="https://mellow-browser.github.io/zh/privacy.html">
+    <link rel="alternate" hreflang="x-default" href="https://mellow-browser.github.io/privacy.html">
+    <link rel="icon" href="../img/icon.svg" type="image/svg+xml" data-asleep="../img/sleeping-tab.svg">
+    <link rel="stylesheet" href="../style.css">
+    <script src="../script.js" defer></script>
+  </head>
+  <body>
+    <header class="site-header">
+      <a href="index.html" aria-label="Mellow、ホームページ"><img class="on-light" src="../img/logo-on-light.svg" alt="" width="101" height="34"><img class="on-dark" src="../img/logo-on-dark.svg" alt="" width="101" height="34"></a>
+      <nav aria-label="ページメニュー">
+        <button type="button" popovertarget="languages"><span lang="ja">日本語</span></button>
+        <div id="languages" popover>
+          <a href="../privacy.html" hreflang="en" lang="en">English</a>
+          <a href="../de/privacy.html" hreflang="de" lang="de">Deutsch</a>
+          <a href="../es/privacy.html" hreflang="es" lang="es">Español</a>
+          <a href="../fr/privacy.html" hreflang="fr" lang="fr">Français</a>
+          <a href="../it/privacy.html" hreflang="it" lang="it">Italiano</a>
+          <a href="../pl/privacy.html" hreflang="pl" lang="pl">Polski</a>
+          <a href="../pt/privacy.html" hreflang="pt" lang="pt-BR">Português</a>
+          <a href="../ru/privacy.html" hreflang="ru" lang="ru">Русский</a>
+          <a href="privacy.html" hreflang="ja" lang="ja" aria-current="page">日本語</a>
+          <a href="../zh/privacy.html" hreflang="zh-Hans" lang="zh-Hans">简体中文</a>
+        </div>
+      </nav>
+    </header>
+    <main>
+      <article class="policy">
+        <h1>プライバシーとセキュリティ</h1>
+        <p>Mellow にはアカウントもテレメトリーも広告もなく、閲覧に関するデータを発行者に送りません。このポリシーは、バージョン 0.26.0 以降の Windows 版と Linux 版の Mellow に適用されます。最終更新日: 2026 年 12 月 27 日。</p>
+        <h2 id="publisher">責任者</h2>
+        <p>Mellow の発行者は <a href="https://github.com/thebiggestmatrix">thebiggestmatrix</a> です。プライバシーに関することは <a href="mailto:mellowcontactinc@gmail.com">mellowcontactinc@gmail.com</a> までご連絡ください。</p>
+        <h2 id="computer">パソコンに残るもの</h2>
+        <p>Mellow は次のデータを、このパソコンのユーザーフォルダーに保存します。発行者はこれらにアクセスできません。</p>
+        <ul>
+          <li>履歴: 最大 5,000 件のアドレスとページのタイトル、訪問回数、最後の訪問日時、およびそれらのサイトの小さなアイコン。</li>
+          <li>ブックマークと、固定したものを含む開いているタブの一覧。タブグループとスペースの名前、各タブの前後それぞれ最大 20 ページのアドレスとタイトル、そのタブを最後に使った日付も含みます。</li>
+          <li>Cookie と、サイトが保存するその他のデータ。</li>
+          <li>追加した拡張機能と、それが保存するもの。拡張機能を削除すると、そのデータも消えます。</li>
+          <li>設定。例外にしたサイト、何かを非表示にしたサイト（そのページだけで非表示にした場合はページのアドレスも）、拡大率を変えたサイト、独自のスタイルを付けたサイト（その内容も）、スリープさせないサイト、追加した検索エンジンとサイト内検索の言葉、開始ページ、ダウンロードフォルダー、新しいタブの背景に選んだ画像のコピーを含みます。</li>
+          <li>プロファイルの名前と色。テーマ、色、言語を除き、上記のすべてをプロファイルごとに別々に保存します。プロファイルを削除すると、そのデータも消えます。プロファイルにパスワードはないため、このパソコンであなたのアカウントを使う人は誰でも開けます。</li>
+        </ul>
+        <p>インポートのパネル、または最初の起動時にも表示されるツアーを開くと、Mellow はこのパソコンにあるほかのブラウザーとそのプロファイルを探します。ブックマークと履歴は、あなたが選んだ後にだけ読み取って Mellow に保存し、どこにも送りません。パスワードと Cookie はコピーしません。</p>
+        <p>設定は好きな場所にファイルとして保存できます。外観、検索エンジン、サイト内検索の言葉、開始ページ、ショートカット、動作が含まれ、履歴、ブックマーク、サイトの一覧は含まれません。Mellow はこのファイルをどこにも送りません。</p>
+        <p>履歴とサイトのデータは、サイトごとに保存した拡大率と一緒にメニューから削除できます。非表示にした要素はページごとに個別に元へ戻し、サイトの独自スタイルも同じ方法で取り除きます。プライベートウィンドウでは、履歴、タブ、Cookie をディスクに保存しません。ダウンロードしたファイルと、画像や PDF として保存したページは、どちらのモードでもディスクに残ります。アドレスバーを右クリックすると、Mellow は「貼り付けて開く」を表示するためにクリップボードを読み取ります。保存はせず、あなたがそれを選ぶまでどこにも送りません。</p>
+        <p>Mellow をアンインストールするときに、これらのデータを削除するかどうかを確認します。残した場合は、後で <code>%APPDATA%\Mellow</code> フォルダーを削除すれば消せます。</p>
+        <h2 id="connections">Mellow が自動的に接続するとき</h2>
+        <p>どの接続でもそうであるように、これらのサーバーにはあなたの IP アドレスが見えます。Mellow は識別子を付けず、どのページを見ているかも伝えません。</p>
+        <ul>
+          <li><strong>広告ブロック用のリスト</strong>、1 日 1 回: easylist.to、ublockorigin.github.io、raw.githubusercontent.com。</li>
+          <li><strong>危険なサイトのリスト</strong>、1 日 1 回: hole.cert.pl、raw.githubusercontent.com。アドレスはパソコンにあるリストと照合されます。</li>
+          <li><strong>新しいバージョン</strong>、起動の少し後と 6 時間ごと: github.com。<a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">GitHub のプライバシーに関する声明</a>をご覧ください。</li>
+          <li><strong>作者から直接入手する拡張機能</strong>、入れている場合のみ: api.github.com、github.com、release-assets.githubusercontent.com。Mellow はそこから拡張機能をダウンロードし、1 日 1 回、開いているプロファイルごとに新しいバージョンを問い合わせます。GitHub にはあなたの IP アドレスと、どの拡張機能かが見えます。<a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">GitHub のプライバシーに関する声明</a>をご覧ください。</li>
+          <li><strong>Chrome ウェブストアの拡張機能</strong>、ストアを有効にした場合のみ: clients2.google.com。1 日 1 回、開いているプロファイルごとに、ストアから追加した拡張機能の一覧とバージョンがストアに送られ、新しいものがあるかどうかが返されます。拡張機能を追加するとき、ストアにはどれをダウンロードしたかが見えます。バージョン 0.29.0 より前からストアの拡張機能を使っていた場合、ストアは有効になっています。<a href="https://policies.google.com/privacy">Google のプライバシーポリシー</a>をご覧ください。</li>
+        </ul>
+        <h2 id="browsing">ページを見るとき</h2>
+        <p>アドレスバーで検索した言葉は、Enter キーを押した後に duckduckgo.com へ送られます。<a href="https://duckduckgo.com/privacy">DuckDuckGo のプライバシーポリシー</a>をご覧ください。設定で別の検索エンジンを選ぶと、言葉はそこへ送られ、その検索エンジンのポリシーが適用されます。「yt」のように「サイト内の検索」の一覧にある言葉で始めると、残りは直接そのサイトへ送られます。</p>
+        <p>検索エンジンの候補は、最初はオフです。オンにすると、アドレスバーに入力した文字が、入力中に選んだ検索エンジンへ送られます。IP アドレスは伝わりますが、Cookie は付きません。アドレスのように見える文字とプライベートウィンドウは対象外です。候補は保存しません。</p>
+        <p>開いたサイトは、あなたの IP アドレスと、あなたが渡したものを受け取ります。サイトにはそれぞれのポリシーがあります。カメラ、マイク、位置情報、クリップボードの内容は、あなたが同意した場合にだけサイトへ渡り、その同意は Mellow を閉じるか設定で取り消すと終わります。画面やウィンドウは、あなたが選んだ後にだけ見え、Mellow は毎回あらためて確認します。</p>
+        <p>Mellow のログインフォームに入力した名前とパスワードは、それを求めたサーバーにだけ送られます。Mellow はディスクに保存せず、閉じると忘れます。</p>
+        <p>拡張機能は独自のサーバーに接続でき、追加時に許可したものを見ることができます。ルールを決めるのは作者です。プライベートウィンドウでは拡張機能は動きません。</p>
+        <p>Windows の設定によっては、Windows がダウンロードしたプログラムを Microsoft に確認することがあります。</p>
+        <h2 id="website">このウェブサイトを訪れるとき</h2>
+        <p>このサイトは GitHub Pages で動いています。GitHub は安全のために訪問者の IP アドレスを記録し、インストーラーも GitHub からダウンロードされます。このサイトには Cookie もアクセス解析も広告もなく、ほかの会社から何も読み込みません。<a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">GitHub のプライバシーに関する声明</a>をご覧ください。</p>
+        <h2 id="contact">ご連絡いただくとき</h2>
+        <p>あなたのアドレスとメッセージは、返信と、書かれた問題の解決のためだけに使います。法的根拠は、メッセージに答えるという正当な利益です。メールボックスは Google が運営しており、あなたの国の外でデータが処理されることがあります。<a href="https://policies.google.com/privacy">Google のプライバシーポリシー</a>をご覧ください。メッセージは不要になった時点で、遅くとも最後のメッセージから 12 か月以内に削除します。</p>
+        <p>メニューの「不具合を報告」は、あなたの説明、Mellow のバージョン、システムのバージョンを入れたメッセージを用意し、送信はあなたが行います。GitHub を選ぶと、フォームが開いた時点で GitHub が文章を受け取り、送信後の報告は公開されます。</p>
+        <p>Mellow のウィンドウの画像や、音のない短い録画を追加できます。開いているページも写るため、送る前に確認してください。Mellow が記録するのは自分のウィンドウだけで、あなたがクリックした後だけです。ファイルは報告を準備するときにパソコンへ保存され、次の起動時に削除されます。メッセージへの添付はあなたが行います。</p>
+        <h2 id="rights">あなたの権利</h2>
+        <p>メッセージに含まれるデータの開示、訂正、削除、利用の制限を求めたり、利用に異議を唱えたりできます。お住まいの国のデータ保護機関に申し立てることもできます。Mellow はあなたについて自動的な決定を行いません。</p>
+        <h2 id="security">セキュリティの問題を報告する</h2>
+        <p>件名に「Security」と書いて <a href="mailto:mellowcontactinc@gmail.com">mellowcontactinc@gmail.com</a> までお送りください。Mellow のバージョン、問題を再現する手順、攻撃者に何ができるかを書いてください。ほかの人のデータは含めず、詳細を公開する前に、修正版を出すための時間をください。</p>
+        <p>テストは自分のパソコンとアカウントだけで行ってください。報奨金はありません。</p>
+        <h2 id="changes">変更</h2>
+        <p>Mellow のデータの扱いが変わるときは、このページと上の日付を変更します。</p>
+      </article>
+    </main>
+  </body>
+</html>

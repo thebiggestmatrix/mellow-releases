@@ -148,8 +148,8 @@ Any page or frame, ads, the network (public Wi-Fi, for example), downloaded file
 - **An extension added from a file** is as safe as its source. Mellow cannot tell who made an unsigned file and says so.
 - **HSTS exceptions** are left to Chromium.
 - **A malicious program already running on the computer** can read browser data, as with any other browser.
-- **The installer has no Windows signature**, so the first installation can be confirmed only by the download address. The same is true of the `.deb` package.
-- **On Linux an update is installed with administrator rights**, after the system asks for a password. Mellow checks the publisher's signature before the download and the file's checksum again just before installing, so a file replaced in the meantime is refused (`tests/packaged/deb.mjs`). A malicious program already running on the account could still replace it while the password window is open.
+- **The installer has no Windows signature**, so the first installation can be confirmed only by the download address. The same is true of the `.deb` and `.rpm` packages.
+- **On Linux an update is installed with administrator rights**, after the system asks for a password. Mellow checks the publisher's signature before the download and the file's checksum again just before installing, so a file replaced in the meantime is refused (`tests/packaged/linux.mjs`). A malicious program already running on the account could still replace it while the password window is open.
 - **On Linux cookies are encrypted with a key from the system keyring** (GNOME Keyring or KWallet). Without a keyring the encryption is only nominal, as in Chromium.
 - **Linux does not mark files from the internet.** Mellow asks before opening files that can start a program, also `.desktop`, `.sh`, `.AppImage` and `.deb`.
 - **Only the page knows when screen sharing ends.** Mellow shows an icon from consent until the page changes. Clicking it reloads the page and ends sharing for certain.

@@ -4,7 +4,7 @@ import { spawn } from 'node:child_process';
 import { expect } from '@playwright/test';
 import { readFile, writeFile } from 'node:fs/promises';
 import path from 'node:path';
-import { test, waitForPage } from './app.ts';
+import { shownPages, test, waitForPage } from './app.ts';
 import { defaultWords } from '../../src/shared/address.ts';
 import { messages } from '../../src/shared/i18n.ts';
 import { defaultKeys } from '../../src/shared/keys.ts';
@@ -244,6 +244,47 @@ test('the menu opens under its button', async ({ launch }) => {
   const [anchor, box] = [(await button.boundingBox())!, (await panel.boundingBox())!];
   expect(box.y).toBeCloseTo(anchor.y + anchor.height + 8, 0);
   expect(box.x + box.width).toBeCloseTo(anchor.x + anchor.width, 0);
+});
+
+for (const isMaximized of [false, true]) test(`a ${isMaximized ? 'maximized' : 'normal'} window that changes while minimized comes back whole`, async ({ launch, site }) => {
+  test.skip(process.platform !== 'win32', 'The virtual screen has no window manager to minimize with');
+  site.pages.set('/late', '<title>Early</title><h1>Page</h1>');
+  const { app, ui } = await launch({ args: [`${site.url}/late`] });
+  const late = await waitForPage(app, (url) => url.endsWith('/late'));
+  if (isMaximized) await app.evaluate(({ BaseWindow }) => BaseWindow.getAllWindows()[0]!.maximize());
+  const frames = () => app.evaluate(({ BaseWindow }) => {
+    const [window] = BaseWindow.getAllWindows();
+    const [width = 0, height = 0] = window!.getContentSize();
+    return { isMinimized: window!.isMinimized(), isMaximized: window!.isMaximized(), margins: window!.contentView.children.map((view) => [width - view.getBounds().width, height - view.getBounds().height]) };
+  });
+  await expect.poll(async () => (await frames()).isMaximized).toBe(isMaximized);
+  await expect.poll(async () => (await frames()).margins.length).toBe(2);
+  await app.evaluate(({ BaseWindow }) => BaseWindow.getAllWindows()[0]!.minimize());
+  await expect.poll(async () => (await frames()).isMinimized).toBe(true);
+  await late.evaluate(() => { document.title = 'Changed while minimized'; });
+  await expect(ui.locator('#tabs [aria-current="true"]')).toHaveText('Changed while minimized');
+  await app.evaluate(({ BaseWindow }) => BaseWindow.getAllWindows()[0]!.restore());
+  await expect.poll(async () => (await frames()).isMinimized).toBe(false);
+  await ui.waitForTimeout(500);
+  const { isMaximized: isStillMaximized, margins: [bar, shown] } = await frames();
+  expect(isStillMaximized).toBe(isMaximized);
+  expect(Math.max(...bar!)).toBeLessThanOrEqual(2);
+  expect(Math.max(...shown!)).toBeLessThanOrEqual(52);
+});
+
+test('a layout chosen while the window is minimized is in place when it comes back', async ({ launch, site }) => {
+  test.skip(process.platform !== 'win32', 'The virtual screen has no window manager to minimize with');
+  site.pages.set('/page', '<title>Page</title><h1>Page</h1>');
+  const { app, ui } = await launch({ args: [`${site.url}/page`] });
+  await waitForPage(app, (url) => url.endsWith('/page'));
+  const top = async () => (await shownPages(app))['/page']?.y;
+  await expect.poll(top).toBeGreaterThan(0);
+  const before = (await top())!;
+  await app.evaluate(({ BaseWindow }) => BaseWindow.getAllWindows()[0]!.minimize());
+  await expect.poll(() => app.evaluate(({ BaseWindow }) => BaseWindow.getAllWindows()[0]!.isMinimized())).toBe(true);
+  await ui.evaluate(() => mellow.send({ type: 'tune', name: 'density', value: 'roomy' }));
+  await app.evaluate(({ BaseWindow }) => BaseWindow.getAllWindows()[0]!.restore());
+  await expect.poll(top).toBeGreaterThan(before);
 });
 
 test('only one instance runs per profile and a second start hands over its address', async ({ launch, site, userData }) => {

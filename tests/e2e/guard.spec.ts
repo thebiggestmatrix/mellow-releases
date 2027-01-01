@@ -85,6 +85,29 @@ test('a listed site is stopped before any request, can be left or opened for thi
   await expect(tabs(again.ui)).toHaveCount(onlyTab);
 });
 
+test('a link to a listed site shows the right warning at once, without another error before it', async ({ launch, site, secure, userData }) => {
+  await listDangers(userData);
+  const { app, ui } = await launch({ args: routes(site.url, secure.port) });
+  await open(ui, 'good.com');
+  await expect(activeTab(ui)).toHaveText('Encrypted');
+  await ui.evaluate(() => {
+    const seen = ((globalThis as unknown as { seen: string[] }).seen = []) as string[];
+    const error = document.querySelector<HTMLElement>('#error')!;
+    new MutationObserver(() => error.hidden || seen.push(`${error.querySelector('#error-title')!.textContent}: ${document.querySelector<HTMLInputElement>('#address')!.value}`)).observe(error, { attributes: true, childList: true, characterData: true, subtree: true });
+  });
+  await (await show(app, 'https://good.com/')).evaluate(() => void setTimeout(() => { location.href = 'https://scam.com/login'; }));
+  await expect(title(ui)).toHaveText('This site may be dangerous');
+  await expect(address(ui)).toHaveValue('scam.com/login');
+  await ui.waitForTimeout(300);
+  const seen = await ui.evaluate(() => (globalThis as unknown as { seen: string[] }).seen);
+  expect(seen.length).toBeGreaterThan(0);
+  expect(seen.filter((text) => !text.startsWith('This site may be dangerous'))).toEqual([]);
+  expect(secure.hosts.filter((host) => host.includes('scam'))).toEqual([]);
+  await back(ui).click();
+  await expect(error(ui)).toBeHidden();
+  await expect(address(ui)).toHaveValue('good.com');
+});
+
 test('pages are opened with encryption first and without it only after a warning', async ({ launch, site, secure }) => {
   site.pages.set('/', page('Opened'));
   const { app, ui } = await launch({ args: routes(site.url, secure.port) });
