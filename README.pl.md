@@ -6,7 +6,7 @@
 
 <p align="center"><a href="https://mellow-browser.github.io/pl/#pobierz"><img src="docs/img/download-pl.svg" alt="Pobierz" height="54"></a></p>
 
-<p align="center">Za darmo na Windows 10 i 11, Ubuntu, Debiana, Linux Minta, Fedorę i openSUSE.<br><a href="https://mellow-browser.github.io/pl/">Strona Mellow</a> | <a href="README.md">In English</a></p>
+<p align="center">Za darmo na Windows 10 i 11, Ubuntu, Debiana, Linux Minta, Fedorę i openSUSE.<br><a href="https://mellow-browser.github.io/pl/">Strona Mellow</a> | <a href="https://www.youtube.com/@MellowBrowser">YouTube</a> | <a href="README.md">In English</a></p>
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="landing/img/window-pl-dark.webp">
