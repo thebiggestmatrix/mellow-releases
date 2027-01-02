@@ -145,7 +145,7 @@ for (const language of everyLanguage) {
       if (!name) break;
       focused.push(name);
     }
-    expect(focused).toEqual([...Array(3).fill('A:solid'), 'BUTTON:solid', 'A:solid', 'A:solid', 'A:solid', 'DIV:solid', ...Array(8).fill('SUMMARY:solid'), ...Array(8).fill('A:solid')]);
+    expect(focused).toEqual([...Array(3).fill('A:solid'), 'BUTTON:solid', 'A:solid', 'A:solid', 'A:solid', 'DIV:solid', ...Array(9).fill('SUMMARY:solid'), ...Array(8).fill('A:solid')]);
 
     await page.locator('.strip').focus();
     await page.keyboard.press('ArrowRight');

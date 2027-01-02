@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { colors, contrast, paletteOf } from '../../src/shared/palette.ts';
+import { colors, contrast, glassTints, paletteOf } from '../../src/shared/palette.ts';
 
 test('the default color keeps the exact Mellow look', () => {
   assert.deepEqual(paletteOf(colors.rose), {
@@ -38,5 +38,24 @@ test('every value is a plain hex color', () => {
   for (const color of samples) {
     const { light, dark, accent, onAccent } = paletteOf(color);
     for (const value of [...Object.values(light), ...Object.values(dark), accent, onAccent]) assert.match(value, /^#[0-9A-F]{6}$/);
+  }
+});
+
+test('text on the glass bar is readable over anything behind the window, for any color', () => {
+  const windowsGlass = { light: { white: 227, black: 135 }, dark: { white: 146, black: 54 } };
+  const over = (top: string, alpha: string, under: number) => {
+    const share = Number.parseInt(alpha, 16) / 255;
+    return `#${[1, 3, 5].map((start) => Math.round(Number.parseInt(top.slice(start, start + 2), 16) * share + under * (1 - share)).toString(16).padStart(2, '0')).join('')}`;
+  };
+  const kinds = [['light', 'light', glassTints.light], ['dark', 'dark', glassTints.dark], ['dark', 'light', glassTints.mixed]] as const;
+  for (const color of samples) {
+    for (const [look, system, tint] of kinds) {
+      const { bar, background, text } = paletteOf(color)[look];
+      for (const [behind, level] of Object.entries(windowsGlass[system])) {
+        const glass = over(bar, tint, level);
+        assert.ok(contrast(text, glass) >= 4.5, `${color}: ${look} on ${system} glass over ${behind}`);
+        assert.ok(contrast(text, over(background, '73', Number.parseInt(glass.slice(3, 5), 16))) >= 4.5, `${color}: ${look} hover over ${behind}`);
+      }
+    }
   }
 });

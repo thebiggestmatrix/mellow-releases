@@ -2322,6 +2322,32 @@ body:not([data-start~='bookmarks']) :is(#bookmarks, #bookmark-folders, #bookmark
   }
 }
 
+#sync {
+  h4 {
+    margin: 18px 0 4px;
+    font-size: inherit;
+    font-weight: 700;
+  }
+
+  #sync-code {
+    font-size: 17px;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+    letter-spacing: 0.04em;
+    user-select: text;
+  }
+
+  #sync-problem:empty,
+  #sync-copied:empty {
+    display: none;
+  }
+
+  #sync-copied {
+    align-self: center;
+    padding-inline: 8px;
+  }
+}
+
 #tweaks {
   .hint {
     margin: -3px 0 8px;
@@ -3273,6 +3299,11 @@ body:not([data-start~='bookmarks']) :is(#bookmarks, #bookmark-folders, #bookmark
 [data-glass='true'] :is(header, #find-bar, #hide-bar, #bookmarks-bar),
 [data-glass='true'] body[data-layout='side']:not(.side-hidden) #tab-strip {
   background: transparent;
+}
+
+[data-glass='true'] :is(header > :not(.panel, #address-form), #find-bar, #hide-bar, #bookmarks-bar) {
+  --hover: color-mix(in srgb, var(--background) 45%, transparent);
+  --pressed: color-mix(in srgb, var(--background) 70%, transparent);
 }
 
 [data-glass='none'] #glass-choice {

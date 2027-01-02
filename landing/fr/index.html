@@ -93,6 +93,8 @@
           <dd>Il cherche une mise à jour, sans envoyer d’identifiant.</dd>
           <dt>Extensions</dt>
           <dd>Si vous en ajoutez, Mellow cherche une fois par jour des versions plus récentes : chez leurs auteurs sur GitHub, et sur le Chrome Web Store seulement si vous l’activez.</dd>
+          <dt>Icônes des favoris</dt>
+          <dd>Si un favori n’a pas encore d’icône, Mellow la demande directement à ce site, sans cookies.</dd>
           <dt>Recherche</dt>
           <dd>Les mots saisis dans la barre vont à DuckDuckGo, ou au moteur de recherche choisi, après l’appui sur Entrée. Les suggestions pendant la saisie sont désactivées tant que vous ne les activez pas.</dd>
         </dl>
@@ -138,6 +140,10 @@
             <p>Oui. Choisissez un thème clair ou sombre, l’une des sept couleurs ou la vôtre, la hauteur de la barre, les coins et la taille du texte. La page de nouvel onglet peut afficher une horloge et votre propre image.</p>
           </details>
           <details>
+            <summary>Puis-je synchroniser avec un autre ordinateur ?</summary>
+            <p>Oui, les favoris et les réglages. Vous choisissez un dossier déjà partagé entre vos ordinateurs, par exemple dans Nextcloud, Syncthing ou Google Drive, et Mellow y garde des fichiers chiffrés. Aucun compte n’est nécessaire.</p>
+          </details>
+          <details>
             <summary>Mellow m’avertit-il des arnaques ?</summary>
             <p>Oui. Il garde sur votre ordinateur une liste d’environ 740 000 adresses d’arnaques et les arrête avant leur ouverture. Il n’envoie jamais nulle part les adresses que vous visitez. Les arnaques très récentes peuvent ne pas encore figurer dans la liste.</p>
           </details>
@@ -147,7 +153,7 @@
           </details>
           <details>
             <summary>Comment installer Mellow sous Linux ?</summary>
-            <p>Le paquet .deb est destiné à Ubuntu 22.04, Debian 12, Linux Mint 21 et versions ultérieures, le paquet .rpm à Fedora et openSUSE Tumbleweed. Ouvrez-le avec l’installateur de logiciels ou tapez <code>sudo apt install ./Mellow-0.32.0-amd64.deb</code>, <code>sudo dnf install ./Mellow-0.32.0-x86_64.rpm</code> ou <code>sudo zypper install --allow-unsigned-rpm ./Mellow-0.32.0-x86_64.rpm</code> dans le dossier du fichier. Les mises à jour demandent votre mot de passe. Les autres distributions et le Mac ne sont pas encore pris en charge.</p>
+            <p>Le paquet .deb est destiné à Ubuntu 22.04, Debian 12, Linux Mint 21 et versions ultérieures, le paquet .rpm à Fedora et openSUSE Tumbleweed. Ouvrez-le avec l’installateur de logiciels ou tapez <code>sudo apt install ./Mellow-0.33.0-amd64.deb</code>, <code>sudo dnf install ./Mellow-0.33.0-x86_64.rpm</code> ou <code>sudo zypper install --allow-unsigned-rpm ./Mellow-0.33.0-x86_64.rpm</code> dans le dossier du fichier. Les mises à jour demandent votre mot de passe. Les autres distributions et le Mac ne sont pas encore pris en charge.</p>
           </details>
           <details>
             <summary>Sur quoi Mellow est-il construit ?</summary>
@@ -159,9 +165,9 @@
         <div>
           <h2>Mellow pour Windows et Linux</h2>
           <p>Pour Windows 10 et 11 en 64 bits : 127 MB, sans droits d’administrateur.<br>Pour Ubuntu, Debian et Linux Mint en 64 bits : 108 MB, pour Fedora et openSUSE : 97 MB.</p>
-          <a class="button" href="https://github.com/thebiggestmatrix/Mellow/releases/download/v0.32.0/Mellow-Setup-0.32.0.exe">Télécharger pour Windows</a>
-          <a class="button" href="https://github.com/thebiggestmatrix/Mellow/releases/download/v0.32.0/Mellow-0.32.0-amd64.deb">Ubuntu, Debian, Mint (.deb)</a>
-          <a class="button" href="https://github.com/thebiggestmatrix/Mellow/releases/download/v0.32.0/Mellow-0.32.0-x86_64.rpm">Fedora, openSUSE (.rpm)</a>
+          <a class="button" href="https://github.com/thebiggestmatrix/Mellow/releases/download/v0.33.0/Mellow-Setup-0.33.0.exe">Télécharger pour Windows</a>
+          <a class="button" href="https://github.com/thebiggestmatrix/Mellow/releases/download/v0.33.0/Mellow-0.33.0-amd64.deb">Ubuntu, Debian, Mint (.deb)</a>
+          <a class="button" href="https://github.com/thebiggestmatrix/Mellow/releases/download/v0.33.0/Mellow-0.33.0-x86_64.rpm">Fedora, openSUSE (.rpm)</a>
           <a class="source" href="https://github.com/thebiggestmatrix/Mellow">Open source: code on GitHub</a>
         </div>
         <div class="face">

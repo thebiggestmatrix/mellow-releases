@@ -1,6 +1,6 @@
 # Mellow threat model
 
-As of 27 December 2026. This document says what Mellow protects, how it does it, which test checks it and what stays open. [Polish version](threat-model.pl.md).
+As of 2 January 2027. This document says what Mellow protects, how it does it, which test checks it and what stays open. [Polish version](threat-model.pl.md).
 
 ## What we protect
 
@@ -93,6 +93,9 @@ Any page or frame, ads, the network (public Wi-Fi, for example), downloaded file
 | A password from the sign-in form stays on disk | it is only in memory, and closing Mellow, clearing data or closing private windows removes it | `access.spec.ts`: nothing is written to disk |
 | The back and forward list reveals too much | only addresses and titles, without form contents, up to 20 each way; removed together with history | `tools.spec.ts` |
 | Icons in history reveal sites or fill the disk | one icon per server, up to 4 MB in total; removed together with history | `library.test.ts`, `assist.spec.ts`: history |
+| The sync folder, or the cloud service that copies it, reads or changes bookmarks | files are encrypted and authenticated with AES-256-GCM and a random 125-bit code; without the code nothing can be read, changed or added; only http and https addresses and settings that pass the usual checks are accepted, up to 30 MB a file and 100 files | `sync-code.test.ts`, `sync-state.test.ts`, `sync.spec.ts` |
+| A lost or damaged file on one computer deletes bookmarks on all of them | a bookmark counts as deleted only when Mellow removed it from a list it had read correctly; after a loss the list comes back from the folder | `sync.spec.ts` |
+| Fetching bookmark icons reveals too much or reaches the home network | only the site of the bookmark is asked, without cookies and without the saved address; sites on the home network are skipped; a picture up to 128 KB | `icons.spec.ts`, `icon-link.test.ts` |
 | A bug report reveals too much | only the user's description, the Mellow version and the system version; vulnerabilities only by email | `assist.spec.ts`: a bug report, `report.test.ts` |
 | A picture or recording for a report shows too much | Mellow records only its own window, after a click, without sound, up to 30 seconds; there is a preview, and files are deleted at the next start | `capture.spec.ts`, `report-files.test.ts` |
 | Automatic closing of tabs loses work | off by default; a tab with an unsaved form, sound, a download or a call does not fall asleep, so it is not closed either | `pages.spec.ts`: closing long unused tabs |
@@ -128,7 +131,7 @@ Any page or frame, ads, the network (public Wi-Fi, for example), downloaded file
 
 | Threat | Protection | Test |
 |---|---|---|
-| A planted update | an Ed25519 signature checked before the download, a checksum after it | `update-signature.test.ts`, `test:update` |
+| A planted update | an Ed25519 signature and the file names checked before the download, a checksum after it | `update-signature.test.ts`, `test:update` |
 | Replaced program files | Electron fuses and an integrity check of the package | `packaged.spec.ts` |
 
 ## What stays open
@@ -149,7 +152,9 @@ Any page or frame, ads, the network (public Wi-Fi, for example), downloaded file
 - **HSTS exceptions** are left to Chromium.
 - **A malicious program already running on the computer** can read browser data, as with any other browser.
 - **The installer has no Windows signature**, so the first installation can be confirmed only by the download address. The same is true of the `.deb` and `.rpm` packages.
-- **On Linux an update is installed with administrator rights**, after the system asks for a password. Mellow checks the publisher's signature before the download and the file's checksum again just before installing, so a file replaced in the meantime is refused (`tests/packaged/linux.mjs`). A malicious program already running on the account could still replace it while the password window is open.
+- **On Linux an update is installed with administrator rights**, after the system asks for a password. Mellow checks the publisher's signature before the download. After the password, the administrator side copies the package to a folder only it can change, checks the checksum there and installs that copy, so a file replaced while the password window is open is refused too (`tests/packaged/linux.mjs`).
+- **Anyone who has both the sync code and the folder** can read and change the synced bookmarks and settings, including the search engine and start page. The code is kept unencrypted in the Mellow folder on the computer, like bookmarks themselves.
+- **A cloud service with the sync folder** sees the number, size and times of the files. It can also withhold them or return older ones, which delays changes but reveals nothing.
 - **On Linux cookies are encrypted with a key from the system keyring** (GNOME Keyring or KWallet). Without a keyring the encryption is only nominal, as in Chromium.
 - **Linux does not mark files from the internet.** Mellow asks before opening files that can start a program, also `.desktop`, `.sh`, `.AppImage` and `.deb`.
 - **Only the page knows when screen sharing ends.** Mellow shows an icon from consent until the page changes. Clicking it reloads the page and ends sharing for certain.

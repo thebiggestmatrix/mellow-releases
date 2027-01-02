@@ -240,15 +240,15 @@ test.describe('glass window', () => {
     const choice = panel.getByRole('group', { name: 'Glass window' });
     await choice.getByRole('radio', { name: 'On' }).check({ force: true });
     await expect.poll(() => fill(ui)).toBe('rgba(0, 0, 0, 0)');
-    expect(await calls(app)).toEqual(['acrylic', '#BFFBE7EB', 'bar #00000000']);
+    expect(await calls(app)).toEqual(['acrylic', '#40FBE7EB', 'bar #00000000']);
     await ui.evaluate(() => mellow.send({ type: 'set-theme', theme: 'dark' }));
-    await expect.poll(() => calls(app)).toEqual(['#BF2C2326', 'bar #00000000']);
+    await expect.poll(() => calls(app)).toEqual(['#662C2326', 'bar #00000000']);
     await ui.keyboard.press('Escape');
     await pressInPage(app, '/', 'F11', []);
     await expect.poll(() => calls(app)).toEqual(['none', '#2C2326', 'bar #2C2326']);
     await expect.poll(() => fill(ui)).not.toBe('rgba(0, 0, 0, 0)');
     await pressInPage(app, '/', 'F11', []);
-    await expect.poll(() => calls(app)).toEqual(['acrylic', '#BF2C2326', 'bar #00000000']);
+    await expect.poll(() => calls(app)).toEqual(['acrylic', '#662C2326', 'bar #00000000']);
     await ui.evaluate(() => mellow.send({ type: 'set-theme', theme: 'light' }));
     await ui.evaluate(() => mellow.send({ type: 'tune', name: 'glass', value: 'off' }));
     await expect.poll(() => fill(ui)).toBe(solid);

@@ -454,3 +454,40 @@ test('tabs remember when they were last seen, but never a time from the future',
   assert.ok(b!.seen! >= now && b!.seen! <= Date.now());
   for (const tab of [c, d, e]) assert.equal('seen' in tab!, false);
 });
+
+test('sites of bookmarks without an icon are named once, only encrypted ones and never with a path', () => {
+  const library = new Library(folder);
+  for (const url of ['https://a.pl/secret?token=1', 'https://a.pl/other', 'http://plain.pl/', 'https://b.pl:8443/x']) library.toggleBookmark(mark(url));
+  library.toggleBookmark({ ...mark('https://c.pl/'), favicon: 'data:image/png;base64,cc' });
+  assert.deepEqual(library.iconless, ['https://a.pl', 'https://b.pl:8443']);
+});
+
+test('a found icon goes to every bookmark of its site that has none', () => {
+  const library = new Library(folder);
+  for (const url of ['https://a.pl/1', 'https://a.pl/2', 'https://b.pl/']) library.toggleBookmark(mark(url));
+  library.setIcon('https://a.pl/2', 'data:image/png;base64,own');
+  const before = library.revision;
+  const given = library.giveIcons(new Map([['https://a.pl', 'data:image/png;base64,aa'], ['https://b.pl', ''], ['https://unknown.pl', 'data:image/png;base64,uu']]));
+  assert.deepEqual([...given], ['https://a.pl']);
+  assert.equal(library.revision, before + 1);
+  assert.deepEqual(new Library(folder).bookmarks.map(({ favicon }) => favicon), ['data:image/png;base64,aa', 'data:image/png;base64,own', '']);
+  assert.equal(library.giveIcons(new Map()).size, 0);
+  assert.equal(library.revision, before + 1);
+});
+
+test('found icons that are too big, not pictures or too many in total are refused', () => {
+  const library = new Library(folder);
+  const many = Array.from({ length: 120 }, (_, index) => `https://s${index}.pl`);
+  for (const origin of many) library.toggleBookmark(mark(`${origin}/`));
+  assert.equal(library.giveIcons(new Map([[many[0]!, `data:image/png;base64,${'a'.repeat(40_000)}`], [many[1]!, 'javascript:alert(1)'], [many[2]!, 'data:text/html,x']])).size, 0);
+  const big = `data:image/png;base64,${'a'.repeat(39_000)}`;
+  assert.equal(library.giveIcons(new Map(many.map((origin) => [origin, big]))).size, 102);
+});
+
+test('imported bookmarks take the icon of a site that is already in the history', () => {
+  const library = new Library(folder);
+  library.visit('https://a.pl/');
+  library.setIcon('https://a.pl/', 'data:image/png;base64,aa');
+  library.add({ bookmarks: [{ url: 'https://a.pl/deep', title: 'Deep', folder: [] }, { url: 'https://b.pl/', title: 'B', folder: [] }], history: [] });
+  assert.deepEqual(library.bookmarks.map(({ favicon }) => favicon), ['data:image/png;base64,aa', '']);
+});

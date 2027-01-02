@@ -129,7 +129,7 @@ test('the restart button starts Mellow again once, without the address it was op
   await closed;
   const calls = (await readFile(log, 'utf8')).trim().split('\n').map((line) => JSON.parse(line) as string[]);
   expect(calls).toHaveLength(1);
-  expect(calls[0]!.filter((argument) => argument.includes('127.0.0.1'))).toEqual([]);
+  expect(calls[0]!.filter((argument) => argument.includes(site.url))).toEqual([]);
   expect(calls[0]).toContain(`--user-data-dir=${userData}`);
 });
 

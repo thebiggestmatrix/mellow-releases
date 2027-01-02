@@ -1,6 +1,6 @@
 # Model zagrożeń Mellow
 
-Stan na 27 grudnia 2026. [English version](threat-model.md). Dokument mówi, przed czym Mellow chroni, czym to robi, który test to sprawdza i co zostaje otwarte.
+Stan na 2 stycznia 2027. [English version](threat-model.md). Dokument mówi, przed czym Mellow chroni, czym to robi, który test to sprawdza i co zostaje otwarte.
 
 ## Co chronimy
 
@@ -27,7 +27,7 @@ Każdej stronie i ramce, reklamom, sieci (na przykład publicznemu Wi-Fi), pobra
 | Złośliwy plik | pytanie przed otwarciem pliku, który może uruchomić program, oznaczenie pliku z internetu, bezpieczne nazwy | `downloads.spec.ts`: a file that can run a program, hostile names |
 | Uruchamianie innych programów przez stronę | pytanie z pełnym adresem, niebezpieczne schematy zawsze odrzucane | `tabs.spec.ts`: links to other programs |
 | Kamera, mikrofon, położenie, schowek, sieć domowa | pytanie przy pierwszym użyciu, zgoda do zamknięcia programu, reszta zawsze odrzucana | `shell.spec.ts`, `tabs.spec.ts`: camera |
-| Podstawiona aktualizacja | podpis Ed25519 sprawdzany przed pobraniem, suma pliku po pobraniu | `update-signature.test.ts`, `test:update` |
+| Podstawiona aktualizacja | podpis Ed25519 i nazwy plików sprawdzane przed pobraniem, suma pliku po pobraniu | `update-signature.test.ts`, `test:update` |
 | Podmiana plików programu | bezpieczniki Electrona i kontrola spójności paczki | `packaged.spec.ts` |
 | Złośliwa lub uszkodzona lista z internetu | listy to dane, nie kod; skrypty tylko z paczki; lista psująca zwykłe strony lub zbyt krótka jest odrzucana | `filters.test.ts`, `danger-lists.test.ts` |
 | Podrobione lub zmienione rozszerzenie | ze sklepu: podpis sklepu i autora sprawdzany przed zapisem; od autora: tylko gotowe wydanie z repozytorium zapisanego w Mellow, przez HTTPS, z sumą SHA-256, którą GitHub podaje dla tego pliku; limit rozmiaru, bezpieczne ścieżki plików | `crx.test.ts`, `author-packages.test.ts`, `extensions.spec.ts`, `authors.spec.ts` |
@@ -87,6 +87,9 @@ Każdej stronie i ramce, reklamom, sieci (na przykład publicznemu Wi-Fi), pobra
 | Strona zasypuje Mellow zapytaniami, żeby je zawiesić | po 10 tysiącach zapytań w 5 sekund Mellow kończy proces tej karty, także gdy winna jest ramka, a przy zalewie z service workera wyrejestrowuje go i zatrzymuje karty tej witryny; inne karty działają dalej | `flood.test.ts`, `consent.spec.ts`: floods |
 | Zapomniana zgoda na kamerę lub położenie | zgody nie trafiają na dysk i znikają po zamknięciu Mellow; lista w ustawieniach pokazuje pełną nazwę strony; cofnięcie odświeża każdą kartę, w której ta strona działa, także w ramce, więc kamera się wyłącza; zgody okna prywatnego są osobne | `consent.spec.ts`: consents |
 | Słowo w pasku adresu prowadzi gdzie indziej | słowa dodaje tylko użytkownik, tylko z adresem https (http wyłącznie dla tego komputera); szukany tekst nie może zmienić serwera | `address.test.ts`, `settings.test.ts` |
+| Folder synchronizacji albo usługa w chmurze, która go kopiuje, czyta lub zmienia zakładki | pliki są szyfrowane i zabezpieczone przed zmianą (AES-256-GCM, losowy kod 125-bitowy); bez kodu nie da się nic odczytać, zmienić ani dodać; przyjmowane są tylko adresy http i https oraz ustawienia, które przejdą zwykłą kontrolę, do 30 MB na plik i 100 plików | `sync-code.test.ts`, `sync-state.test.ts`, `sync.spec.ts` |
+| Utracony lub uszkodzony plik na jednym komputerze kasuje zakładki na wszystkich | zakładka jest uznawana za usuniętą tylko wtedy, gdy zniknęła z poprawnie odczytanej listy; po utracie lista wraca z folderu | `sync.spec.ts` |
+| Pobieranie ikon zakładek zdradza za dużo lub sięga do sieci domowej | pytana jest tylko strona z zakładki, bez ciasteczek i bez zapisanego adresu; strony z sieci domowej są pomijane; obraz do 128 KB | `icons.spec.ts`, `icon-link.test.ts` |
 | Ikony w historii zdradzają strony lub zapychają dysk | jedna ikona na serwer, do 40 tysięcy znaków, razem do 4 MB; znikają razem z historią; z okna prywatnego nic | `library.test.ts`, `assist.spec.ts`: history |
 | Ślady trybu prywatnego | sesja tylko w pamięci, brak historii, kart i ciasteczek na dysku | `privacy.spec.ts`: leaves no trace |
 
@@ -108,7 +111,9 @@ Każdej stronie i ramce, reklamom, sieci (na przykład publicznemu Wi-Fi), pobra
 - **Wyjątków HSTS** Mellow nie obsługuje osobno. Robi to Chromium.
 - **Złośliwy program już działający na komputerze** może czytać dane przeglądarki, jak w każdej innej.
 - **Instalator nie ma podpisu Windows**, więc pierwszej instalacji nie da się potwierdzić inaczej niż adresem pobrania. Tak samo jest z paczkami `.deb` i `.rpm`.
-- **Na Linuksie aktualizacja instaluje się z prawami administratora**, po pytaniu systemu o hasło. Mellow sprawdza podpis wydawcy przed pobraniem, a sumę kontrolną pliku jeszcze raz tuż przed instalacją, więc plik podmieniony w międzyczasie jest odrzucany (`tests/packaged/linux.mjs`). Złośliwy program działający już na koncie mógłby go podmienić jeszcze wtedy, gdy otwarte jest okno hasła.
+- **Na Linuksie aktualizacja instaluje się z prawami administratora**, po pytaniu systemu o hasło. Mellow sprawdza podpis wydawcy przed pobraniem. Po podaniu hasła strona administratora kopiuje paczkę do folderu, który tylko ona może zmieniać, tam sprawdza sumę kontrolną i instaluje tę kopię, więc odrzucany jest też plik podmieniony przy otwartym oknie hasła (`tests/packaged/linux.mjs`).
+- **Kto ma i kod synchronizacji, i folder**, może czytać i zmieniać synchronizowane zakładki i ustawienia, także wyszukiwarkę i stronę startową. Kod leży niezaszyfrowany w folderze Mellow na komputerze, tak jak same zakładki.
+- **Usługa w chmurze, w której jest folder synchronizacji**, widzi liczbę, rozmiar i czas zmian plików. Może je też wstrzymać albo podstawić starsze, co opóźni zmiany, ale niczego nie ujawni.
 - **Na Linuksie ciasteczka są szyfrowane kluczem z pęku kluczy systemu** (GNOME Keyring albo KWallet). Bez pęku kluczy szyfrowanie jest tylko pozorne, tak jak w Chromium.
 - **Linux nie oznacza plików z internetu.** Mellow pyta przed otwarciem plików, które mogą uruchomić program, także `.desktop`, `.sh`, `.AppImage` i `.deb`.
 - **Koniec udostępniania ekranu** widzi tylko strona. Mellow pokazuje ikonę od zgody aż do przejścia na inną stronę, a jej kliknięcie odświeża stronę i na pewno kończy udostępnianie.

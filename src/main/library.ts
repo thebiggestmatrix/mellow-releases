@@ -17,7 +17,7 @@ export const longestTrail = 20;
 const longestFolderName = 100;
 const deepestFolder = 10;
 const longestHistory = 5_000;
-const mostBookmarks = 10_000;
+export const mostBookmarks = 10_000;
 const mostSuggestions = 6;
 const longestIcon = 40_000;
 const mostIconText = 4_000_000;
@@ -81,6 +81,10 @@ function folderOf(value: unknown): { folder?: string[] } {
   return folder.length ? { folder } : {};
 }
 
+export function bookmarkOf(value: unknown): (SavedPage & { folder?: string[] }) | undefined {
+  return readPages([value]).map(({ url, title, folder }) => ({ url, title, ...folderOf(folder) }))[0];
+}
+
 const keyOf = (folder: string[] = []) => JSON.stringify(folder);
 const isInside = (folder: string[], from: string[] = []) => folder.length > 0 && keyOf(from.slice(0, folder.length)) === keyOf(folder);
 const wordsOf = (text: string) => text.toLowerCase().split(/\s+/).filter(Boolean);
@@ -94,6 +98,7 @@ const count = (value: unknown) => (Number.isFinite(value) ? (value as number) : 
 export class Library {
   readonly #folder: string;
   readonly #pending = new Set<Name>();
+  readonly isLost: boolean;
   #timer: NodeJS.Timeout | undefined;
   #bookmarks = new Map<string, Bookmark>();
   #history = new Map<string, Visit>();
@@ -104,7 +109,9 @@ export class Library {
 
   constructor(folder: string) {
     this.#folder = folder;
-    for (const { url, title, favicon, folder: place } of readPages(readJson(this.#file('bookmarks')))) {
+    const stored = readJson(this.#file('bookmarks'));
+    this.isLost = !Array.isArray(stored);
+    for (const { url, title, favicon, folder: place } of readPages(stored)) {
       if (this.#bookmarks.has(url)) continue;
       this.#bookmarks.set(url, { url, title, favicon: typeof favicon === 'string' && favicon.startsWith('data:image/') ? favicon : '', ...folderOf(place) });
     }
@@ -210,7 +217,7 @@ export class Library {
     const visited = new Set(this.#history.keys());
     for (const { url, title, folder } of readPages(brought.bookmarks)) {
       if (this.#bookmarks.size >= mostBookmarks) break;
-      if (!this.#bookmarks.has(url)) this.#bookmarks.set(url, { url, title, favicon: '', ...folderOf(folder) });
+      if (!this.#bookmarks.has(url)) this.#bookmarks.set(url, { url, title, favicon: this.#icons.get(hostOf(url)) ?? '', ...folderOf(folder) });
     }
     for (const { url, title, visits, last } of readPages(brought.history)) {
       const known = this.#history.get(url);
@@ -220,6 +227,33 @@ export class Library {
     this.#save('bookmarks');
     this.#save('history');
     return { bookmarks: this.#bookmarks.size - before, history: this.visited.filter((url) => !visited.has(url)).length };
+  }
+
+  replace(pages: (SavedPage & { folder?: string[] })[]): void {
+    const next = pages.map((page): [string, Bookmark] => [page.url, { ...page, favicon: this.#bookmarks.get(page.url)?.favicon ?? this.#icons.get(hostOf(page.url)) ?? '' }]);
+    writeJson(this.#file('bookmarks'), next.map(([, bookmark]) => bookmark));
+    this.#bookmarks = new Map(next);
+    this.#revision++;
+  }
+
+  get iconless(): string[] {
+    const origins = this.bookmarks.flatMap(({ url, favicon }) => (!favicon && url.startsWith('https:') ? [new URL(url).origin] : []));
+    return [...new Set(origins)];
+  }
+
+  giveIcons(icons: Map<string, string>): Set<string> {
+    const given = new Set<string>();
+    let size = this.bookmarks.reduce((sum, { favicon }) => sum + favicon.length, 0);
+    for (const bookmark of this.#bookmarks.values()) {
+      const { origin } = new URL(bookmark.url);
+      const icon = icons.get(origin);
+      if (bookmark.favicon || !isIcon(icon) || size + icon.length > mostIconText) continue;
+      bookmark.favicon = icon;
+      size += icon.length;
+      given.add(origin);
+    }
+    if (given.size) this.#save('bookmarks');
+    return given;
   }
 
   setIcon(url: string, favicon: string): void {

@@ -6,6 +6,7 @@ import { isDeepStrictEqual } from 'node:util';
 import { defaultWords } from '../shared/address.ts';
 import type { HiddenElement, ProfileCommand, StoredSettings, Tweak } from '../shared/commands.ts';
 import { languageFor, messages, withName } from '../shared/i18n.ts';
+import { BookmarkIcons } from './bookmark-icons.ts';
 import { Dangers } from './dangers.ts';
 import { Downloads } from './downloads.ts';
 import { Extensions } from './extensions.ts';
@@ -18,6 +19,7 @@ import { ScreenRequests } from './screen.ts';
 import { createUiSession, registerSchemes } from './sessions.ts';
 import { loadSettings, saveSettings } from './settings.ts';
 import { SiteData } from './site-data.ts';
+import { Sync } from './sync.ts';
 import { urlFromArguments } from './start-url.ts';
 import { Updates } from './updates.ts';
 import { MellowWindow, reportFolder } from './window.ts';
@@ -40,6 +42,8 @@ type Space = {
   styles: Map<string, string>;
   looksChanged(): void;
   library: Library | null;
+  icons: BookmarkIcons | null;
+  sync: Sync | null;
   siteData: SiteData | null;
   extensions: Extensions | null;
   ready: Promise<unknown>;
@@ -86,6 +90,7 @@ function start(running: readonly Tweak[], isNew: boolean): void {
     } catch (error) {
       console.error('Settings were not saved', error);
     }
+    for (const space of spaces.values()) space.sync?.soon();
   };
   if (isNew) changeSettings(null, {});
   powerMonitor.on('on-battery', refresh);
@@ -130,6 +135,8 @@ function start(running: readonly Tweak[], isNew: boolean): void {
       styles,
       looksChanged: () => (profile ? changeSettings(profile, { hidden: [...hidden], undimmed: [...undimmed], styles: [...styles] }) : refreshSpace()),
       library: null,
+      icons: null,
+      sync: null,
       siteData: null,
       extensions: null,
       ready: Promise.resolve(),
@@ -137,6 +144,15 @@ function start(running: readonly Tweak[], isNew: boolean): void {
     if (!profile) return space;
     void rm(path.join(profiles.folder(profile), 'import.tmp'), { recursive: true, force: true });
     const library = (space.library = new Library(profiles.folder(profile)));
+    space.icons = new BookmarkIcons(webSession, library, profiles.folder(profile), refreshSpace);
+    space.sync = new Sync({
+      folder: profiles.folder(profile),
+      isMain: profile === mainProfile,
+      library,
+      settings: () => settingsOf(profile),
+      changeSettings: (change) => changeSettings(profile, change),
+      changed: refreshSpace,
+    });
     space.siteData = new SiteData(webSession, {
       openOrigins: () => windowsOf(space).flatMap((window) => window.openOrigins),
       visitedOrigins: () => library.visited,
@@ -184,6 +200,10 @@ function start(running: readonly Tweak[], isNew: boolean): void {
           return isFirst;
         },
         settings: () => settingsOf(profile),
+        bookmarksChanged: () => {
+          void space.icons?.fill();
+          space.sync?.soon();
+        },
         holders: (origin) => windowsOf(space).flatMap((window) => window.holders(origin)),
         changeSettings: (change) => changeSettings(profile, change),
         openPrivateWindow: (urls = []) => {
@@ -198,7 +218,10 @@ function start(running: readonly Tweak[], isNew: boolean): void {
     windows.set(window, space);
     if (profile) {
       profiles.use(profile);
-      window.base.on('focus', () => profiles.use(profile));
+      window.base.on('focus', () => {
+        profiles.use(profile);
+        space.sync?.soon();
+      });
     }
     window.base.on('close', (event) => {
       const stops = windowsOf(space).length === 1 && space.downloads.isActive;
@@ -242,6 +265,8 @@ function start(running: readonly Tweak[], isNew: boolean): void {
     stored.delete(id);
     if (!space) await profiles.forget(id);
     else {
+      space.icons!.close();
+      await space.sync!.stop();
       void space.downloads.cancelAll();
       for (const window of windowsOf(space)) window.base.destroy();
       space.extensions!.close();
@@ -277,7 +302,7 @@ function start(running: readonly Tweak[], isNew: boolean): void {
     await openProfile(profiles.last, urlFromArguments(argv));
   });
   app.on('window-all-closed', () => {
-    const settled = Promise.all([...stopping, ...[...spaces.values()].map(({ siteData }) => siteData!.settled)]);
+    const settled = Promise.all([...stopping, ...[...spaces.values()].flatMap(({ siteData, sync }) => [siteData!.settled, sync!.run()])]);
     void Promise.race([settled, new Promise((resolve) => setTimeout(resolve, longestFarewell))]).then(() => {
       if (!windows.size) app.quit();
     });
@@ -290,6 +315,7 @@ app.setAppUserModelId('app.mellow.browser');
 if (!app.isPackaged && !app.commandLine.hasSwitch('user-data-dir')) app.setPath('userData', `${app.getPath('userData')} Dev`);
 app.userAgentFallback = app.userAgentFallback.replace(/ (?:electron|mellow)\/\S+/gi, '');
 Menu.setApplicationMenu(null);
+app.on('session-created', (created) => created.setSpellCheckerLanguages([]));
 const isNew = !['settings', 'session', 'history', 'bookmarks'].some((name) => existsSync(path.join(app.getPath('userData'), `${name}.json`)));
 const { tweaks } = loadSettings(path.join(app.getPath('userData'), 'settings.json'), 'en');
 if (tweaks.includes('noAcceleration')) app.disableHardwareAcceleration();

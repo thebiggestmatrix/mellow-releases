@@ -11,6 +11,8 @@ const mellow: Palette = {
   onAccent: '#3A2A30',
 };
 
+export const glassTints = { light: '40', dark: '66', mixed: 'BF' };
+
 const lightest = 0.84;
 const darkest = 0.5;
 const readable = 4.5;

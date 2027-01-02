@@ -56,6 +56,7 @@ Co jest chronione, a co nie, opisuje [model zagrożeń](docs/threat-model.pl.md)
 - nowa karta z logo, zegarem, zakładkami i własnym obrazem albo pusta
 - skróty do zmiany, wybór przycisków na pasku, wybrane ustawienia Chromium, oszczędzanie baterii
 - profile z osobnymi kartami, zakładkami, historią, ciasteczkami i rozszerzeniami
+- zakładki i ustawienia synchronizowane między komputerami przez wybrany folder, zaszyfrowane i bez konta
 - ustawienia do zapisania w pliku i wczytania na innym komputerze
 - krótki obchód z konfiguracją i muzyką przy pierwszym uruchomieniu, który można pominąć
 - domyślnie DuckDuckGo, a do wyboru sześć innych wyszukiwarek albo własna

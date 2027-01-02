@@ -93,6 +93,8 @@
           <dd>检查是否有更新，且不发送任何标识符。</dd>
           <dt>扩展程序</dt>
           <dd>如果你添加了扩展程序，Mellow 每天检查一次新版本：向 GitHub 上的作者查询；只有在你开启后，才会查询 Chrome 应用商店。</dd>
+          <dt>书签图标</dt>
+          <dd>书签还没有图标时，Mellow 直接从该网站获取，不发送 Cookie。</dd>
           <dt>搜索</dt>
           <dd>在地址栏输入的文字会在你按下回车键后发送给 DuckDuckGo 或你选择的搜索引擎。输入时的建议默认关闭，需要你自己开启。</dd>
         </dl>
@@ -138,6 +140,10 @@
             <p>可以。你可以选择浅色或深色主题、七种颜色之一或自定义颜色、工具栏高度、圆角和文字大小。新标签页可以显示时钟和你自己的图片。</p>
           </details>
           <details>
+            <summary>可以与另一台电脑同步吗？</summary>
+            <p>可以，书签和设置都能同步。选择一个已在你的电脑之间同步的文件夹，例如 Nextcloud、Syncthing 或 Google Drive 中的文件夹，Mellow 会在其中保存加密文件。无需账号。</p>
+          </details>
+          <details>
             <summary>Mellow 会提醒我诈骗网站吗？</summary>
             <p>会。它在你的电脑上保存约 74 万个诈骗网址的列表，并在打开前将其拦下。它从不把你访问的地址发送到任何地方。最新出现的诈骗网站可能还不在列表中。</p>
           </details>
@@ -147,7 +153,7 @@
           </details>
           <details>
             <summary>如何在 Linux 上安装 Mellow？</summary>
-            <p>.deb 软件包适用于 Ubuntu 22.04、Debian 12、Linux Mint 21 及更新版本，.rpm 软件包适用于 Fedora 和 openSUSE Tumbleweed。用软件安装器打开它，或在文件所在文件夹中输入 <code>sudo apt install ./Mellow-0.32.0-amd64.deb</code>、<code>sudo dnf install ./Mellow-0.32.0-x86_64.rpm</code> 或 <code>sudo zypper install --allow-unsigned-rpm ./Mellow-0.32.0-x86_64.rpm</code>。更新时会要求输入密码。目前尚不支持其他发行版和 Mac。</p>
+            <p>.deb 软件包适用于 Ubuntu 22.04、Debian 12、Linux Mint 21 及更新版本，.rpm 软件包适用于 Fedora 和 openSUSE Tumbleweed。用软件安装器打开它，或在文件所在文件夹中输入 <code>sudo apt install ./Mellow-0.33.0-amd64.deb</code>、<code>sudo dnf install ./Mellow-0.33.0-x86_64.rpm</code> 或 <code>sudo zypper install --allow-unsigned-rpm ./Mellow-0.33.0-x86_64.rpm</code>。更新时会要求输入密码。目前尚不支持其他发行版和 Mac。</p>
           </details>
           <details>
             <summary>Mellow 基于什么构建？</summary>
@@ -159,9 +165,9 @@
         <div>
           <h2>适用于 Windows 和 Linux 的 Mellow</h2>
           <p>适用于 64 位 Windows 10 和 11：127 MB，无需管理员权限。<br>适用于 64 位 Ubuntu、Debian 和 Linux Mint：108 MB，Fedora 和 openSUSE：97 MB。</p>
-          <a class="button" href="https://github.com/thebiggestmatrix/Mellow/releases/download/v0.32.0/Mellow-Setup-0.32.0.exe">下载 Windows 版</a>
-          <a class="button" href="https://github.com/thebiggestmatrix/Mellow/releases/download/v0.32.0/Mellow-0.32.0-amd64.deb">Ubuntu, Debian, Mint (.deb)</a>
-          <a class="button" href="https://github.com/thebiggestmatrix/Mellow/releases/download/v0.32.0/Mellow-0.32.0-x86_64.rpm">Fedora, openSUSE (.rpm)</a>
+          <a class="button" href="https://github.com/thebiggestmatrix/Mellow/releases/download/v0.33.0/Mellow-Setup-0.33.0.exe">下载 Windows 版</a>
+          <a class="button" href="https://github.com/thebiggestmatrix/Mellow/releases/download/v0.33.0/Mellow-0.33.0-amd64.deb">Ubuntu, Debian, Mint (.deb)</a>
+          <a class="button" href="https://github.com/thebiggestmatrix/Mellow/releases/download/v0.33.0/Mellow-0.33.0-x86_64.rpm">Fedora, openSUSE (.rpm)</a>
           <a class="source" href="https://github.com/thebiggestmatrix/Mellow">Open source: code on GitHub</a>
         </div>
         <div class="face">

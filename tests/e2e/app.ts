@@ -36,7 +36,7 @@ export const test = base.extend<Fixtures>({
     const running: ElectronApplication[] = [];
     let output = '';
     await use(async ({ args = [], locale = 'en-US', hook, env = {} } = {}) => {
-      const app = await _electron.launch({ colorScheme: null, chromiumSandbox: true, args: [...(hook ? ['-r', hook] : []), '.', `--user-data-dir=${userData}`, `--lang=${locale}`, ...args], env: { ...process.env as Record<string, string>, ...env } });
+      const app = await _electron.launch({ colorScheme: null, chromiumSandbox: true, args: [...(hook ? ['-r', hook] : []), '.', `--user-data-dir=${userData}`, `--lang=${locale}`, '--host-resolver-rules=MAP * ~NOTFOUND , EXCLUDE 127.0.0.1 , EXCLUDE localhost , EXCLUDE *.localhost', ...args], env: { ...process.env as Record<string, string>, ...env } });
       quitBetweenTasks(app);
       running.push(app);
       app.process().stderr?.on('data', (chunk) => { output += chunk; });

@@ -86,7 +86,8 @@ test('a listed site cannot come back from its own memory', async ({ launch, site
   const { app, ui } = await launch();
   await open(ui, `${site.url}/account`);
   await expect(ui.locator('#error-title')).toHaveText('This site may be dangerous');
-  expect(await app.evaluate(({ webContents }) => webContents.getAllWebContents().map((contents) => contents.getTitle()))).not.toContain('From memory');
+  await expect.poll(() => app.evaluate(({ webContents }) => webContents.getAllWebContents().map((contents) => contents.getTitle()))).not.toContain('From memory');
+  await expect(ui.locator('#error-title')).toHaveText('This site may be dangerous');
 });
 
 const inFullScreen = (app: ElectronApplication) => app.evaluate(({ BaseWindow }) => BaseWindow.getAllWindows()[0]!.isFullScreen());

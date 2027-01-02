@@ -55,7 +55,7 @@
     <main>
       <article class="policy">
         <h1>Privacy and security</h1>
-        <p>Mellow has no accounts, telemetry or ads, and it does not send your browsing data to its publisher. This policy covers Mellow for Windows and Linux from version 0.26.0. Last changed on 27 December 2026.</p>
+        <p>Mellow has no accounts, telemetry or ads, and it does not send your browsing data to its publisher. This policy covers Mellow for Windows and Linux from version 0.26.0. Last changed on 2 January 2027.</p>
         <h2 id="publisher">Who is responsible</h2>
         <p>Mellow is published by <a href="https://github.com/thebiggestmatrix">thebiggestmatrix</a>. For anything about privacy, write to <a href="mailto:mellowcontactinc@gmail.com">mellowcontactinc@gmail.com</a>.</p>
         <h2 id="computer">What stays on your computer</h2>
@@ -70,6 +70,7 @@
         </ul>
         <p>When you open the import panel or the tour, which also appears on the first start, Mellow looks for other browsers and their profiles on this computer. It reads bookmarks and history only after you choose them, saves them in Mellow and sends them nowhere. It does not copy passwords or cookies.</p>
         <p>You can save your settings to a file wherever you choose. It holds the look, search engines, words for searching on sites, start page, shortcuts and behavior, without history, bookmarks or lists of sites. Mellow does not send this file anywhere.</p>
+        <p>If you turn on sync, Mellow keeps one encrypted file for each computer in the folder you choose, with your bookmarks and, if you want, your settings, without lists of sites. Mellow does not send it anywhere itself. If a cloud storage program copies that folder, its provider receives the encrypted file and sees its size and when it changes. The code that decrypts it is stored only on your computers. Turning sync off removes the file of this computer from the folder.</p>
         <p>You can delete history and site data in the menu, along with the zoom saved for sites. You bring hidden elements back separately, on each page, and remove your own style of a site the same way. In a private window, Mellow does not save history, tabs or cookies to disk. Files you download and pages you save as a picture or PDF stay on disk in both modes. When you right-click the address bar, Mellow reads the clipboard to offer “Paste and open”; it does not save it, or send it anywhere until you choose that.</p>
         <p>When you uninstall Mellow, it asks whether to delete this data. If you keep it, you can remove it later by deleting the folder <code>%APPDATA%\Mellow</code>.</p>
         <h2 id="connections">When Mellow goes online by itself</h2>
@@ -80,6 +81,8 @@
           <li><strong>New versions</strong>, shortly after start and every six hours: github.com. See the <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">GitHub privacy statement</a>.</li>
           <li><strong>Extensions from their authors</strong>, only if you have any: api.github.com, github.com and release-assets.githubusercontent.com. Mellow downloads the extension from there and once a day, separately for each open profile, asks for its newer version. GitHub sees your IP address and which extension it is. See the <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">GitHub privacy statement</a>.</li>
           <li><strong>Extensions from the Chrome Web Store</strong>, only if you turn the store on: clients2.google.com. Once a day, separately for each open profile, the store gets the list of extensions you added from it and their versions, to answer whether there are newer ones. When you add an extension, it sees which one you download. Anyone who had extensions from the store before version 0.29.0 has it turned on. See the <a href="https://policies.google.com/privacy">Google privacy policy</a>.</li>
+          <li><strong>Bookmark icons</strong>, when a bookmark has none yet: the site it leads to. Mellow asks only sites with an HTTPS address, for the icon and, if needed, the home page, without cookies and without saying which page you saved. If there is no icon, it asks again after three days at the earliest.</li>
+          <li><strong>Spelling dictionary</strong>, only up to version 0.32.0 and depending on the language of your system: a Google server, redirector.gvt1.com. Mellow does not check spelling, so later versions do not download it.</li>
         </ul>
         <h2 id="browsing">When you browse</h2>
         <p>Words you search for in the address bar go to duckduckgo.com after you press Enter. See the <a href="https://duckduckgo.com/privacy">DuckDuckGo privacy policy</a>. If you choose another search engine in settings, the words go there and its policy applies. When you start with a word from the “Searching on sites” list, such as “yt”, the rest goes straight to that site.</p>

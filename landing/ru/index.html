@@ -93,6 +93,8 @@
           <dd>Он проверяет обновления и не отправляет при этом никаких идентификаторов.</dd>
           <dt>Расширения</dt>
           <dd>Если вы их добавите, Mellow раз в день проверяет новые версии: у авторов на GitHub, а в магазине Chrome только если вы его включите.</dd>
+          <dt>Значки закладок</dt>
+          <dd>Если у закладки ещё нет значка, Mellow берёт его прямо с этого сайта, без cookie.</dd>
           <dt>Поиск</dt>
           <dd>Слова из адресной строки уходят в DuckDuckGo или выбранную вами поисковую систему после нажатия Enter. Подсказки при вводе выключены, пока вы их не включите.</dd>
         </dl>
@@ -138,6 +140,10 @@
             <p>Да. Выберите светлую или тёмную тему, один из семи цветов или свой, высоту панели, углы и размер текста. На странице новой вкладки могут быть часы и ваша картинка.</p>
           </details>
           <details>
+            <summary>Можно ли синхронизировать с другим компьютером?</summary>
+            <p>Да, закладки и настройки. Вы выбираете папку, которая уже синхронизируется между вашими компьютерами, например в Nextcloud, Syncthing или Google Drive, и Mellow хранит в ней зашифрованные файлы. Аккаунт не нужен.</p>
+          </details>
+          <details>
             <summary>Предупредит ли Mellow о мошенниках?</summary>
             <p>Да. Он хранит на вашем компьютере список примерно из 740 000 мошеннических адресов и останавливает их до открытия. Адреса, которые вы посещаете, никуда не отправляются. Самых новых мошеннических сайтов в списке может ещё не быть.</p>
           </details>
@@ -147,7 +153,7 @@
           </details>
           <details>
             <summary>Как установить Mellow на Linux?</summary>
-            <p>Пакет .deb подходит для Ubuntu 22.04, Debian 12, Linux Mint 21 и новее, а пакет .rpm для Fedora и openSUSE Tumbleweed. Откройте его в установщике программ или введите <code>sudo apt install ./Mellow-0.32.0-amd64.deb</code>, <code>sudo dnf install ./Mellow-0.32.0-x86_64.rpm</code> или <code>sudo zypper install --allow-unsigned-rpm ./Mellow-0.32.0-x86_64.rpm</code> в папке с файлом. Обновления спрашивают ваш пароль. Другие дистрибутивы и Mac пока не поддерживаются.</p>
+            <p>Пакет .deb подходит для Ubuntu 22.04, Debian 12, Linux Mint 21 и новее, а пакет .rpm для Fedora и openSUSE Tumbleweed. Откройте его в установщике программ или введите <code>sudo apt install ./Mellow-0.33.0-amd64.deb</code>, <code>sudo dnf install ./Mellow-0.33.0-x86_64.rpm</code> или <code>sudo zypper install --allow-unsigned-rpm ./Mellow-0.33.0-x86_64.rpm</code> в папке с файлом. Обновления спрашивают ваш пароль. Другие дистрибутивы и Mac пока не поддерживаются.</p>
           </details>
           <details>
             <summary>На чём построен Mellow?</summary>
@@ -159,9 +165,9 @@
         <div>
           <h2>Mellow для Windows и Linux</h2>
           <p>Для 64-разрядных Windows 10 и 11: 127 MB, права администратора не нужны.<br>Для 64-разрядных Ubuntu, Debian и Linux Mint: 108 MB, для Fedora и openSUSE: 97 MB.</p>
-          <a class="button" href="https://github.com/thebiggestmatrix/Mellow/releases/download/v0.32.0/Mellow-Setup-0.32.0.exe">Скачать для Windows</a>
-          <a class="button" href="https://github.com/thebiggestmatrix/Mellow/releases/download/v0.32.0/Mellow-0.32.0-amd64.deb">Ubuntu, Debian, Mint (.deb)</a>
-          <a class="button" href="https://github.com/thebiggestmatrix/Mellow/releases/download/v0.32.0/Mellow-0.32.0-x86_64.rpm">Fedora, openSUSE (.rpm)</a>
+          <a class="button" href="https://github.com/thebiggestmatrix/Mellow/releases/download/v0.33.0/Mellow-Setup-0.33.0.exe">Скачать для Windows</a>
+          <a class="button" href="https://github.com/thebiggestmatrix/Mellow/releases/download/v0.33.0/Mellow-0.33.0-amd64.deb">Ubuntu, Debian, Mint (.deb)</a>
+          <a class="button" href="https://github.com/thebiggestmatrix/Mellow/releases/download/v0.33.0/Mellow-0.33.0-x86_64.rpm">Fedora, openSUSE (.rpm)</a>
           <a class="source" href="https://github.com/thebiggestmatrix/Mellow">Open source: code on GitHub</a>
         </div>
         <div class="face">

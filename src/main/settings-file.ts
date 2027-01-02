@@ -7,6 +7,13 @@ export type MovedSettings = Pick<StoredSettings, (typeof moved)[number]>;
 
 const pick = (settings: object) => Object.fromEntries(Object.entries(settings).filter(([name]) => (moved as readonly string[]).includes(name)));
 
+const global: readonly string[] = ['theme', 'language', 'color'];
+const ofOneComputer: readonly string[] = ['size', 'sideWidth', 'sideFolded', 'background', 'tweaks'];
+
+export function syncedSettings(settings: StoredSettings, isMain: boolean): Record<string, unknown> {
+  return Object.fromEntries(moved.filter((name) => !ofOneComputer.includes(name) && (isMain || !global.includes(name))).map((name) => [name, settings[name]]));
+}
+
 export function writeSettings(settings: StoredSettings): string {
   const { background, ...rest } = pick(settings);
   return JSON.stringify({ mellow: 'settings', ...rest, ...(background === 'image' ? {} : { background }) }, null, 2);

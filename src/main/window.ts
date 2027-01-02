@@ -8,7 +8,7 @@ import { displayAddress, engines, resolveAddress, searchAddress } from '../share
 import { barHeights, sideWidths, type Command, type DownloadCommand, type HiddenElement, type PanelName, parseCommand, parseExtensionAction, parseHistoryRequest, parseImportAction, parseSiteDataAction, type Profile, profileColors, type ProfileCommand, type ShareSource, type SiteDataAction, type Space, type StoredSettings, type TabGroup, type TabState, type Tuning, type Tweak, type UiState, zoomSteps, type PermissionKind } from '../shared/commands.ts';
 import { defaultKeys } from '../shared/keys.ts';
 import { type MessageKey, messages, type Messages, withName } from '../shared/i18n.ts';
-import { paletteOf } from '../shared/palette.ts';
+import { glassTints, paletteOf } from '../shared/palette.ts';
 import { framesOf, mostPanes } from '../shared/panes.ts';
 import { contact, reportAddress, reportText, type reportWays } from '../shared/report.ts';
 import { ask } from './ask.ts';
@@ -29,6 +29,7 @@ import { keepReportFiles } from './report-files.ts';
 import { screenSources } from './screen.ts';
 import { uiUrl } from './sessions.ts';
 import { readSettings, sitesIn, writeSettings } from './settings-file.ts';
+import type { Sync } from './sync.ts';
 import { awakeSites, ownEngines, ownWords, sideWidthOf, startPageOf } from './settings.ts';
 import { ownerOf, type SiteData } from './site-data.ts';
 import { type Action, shortcutFor } from './shortcuts.ts';
@@ -52,7 +53,6 @@ const mostClosedTabs = 25;
 const longestPlace = 200;
 export const windowIcon = path.join(app.getAppPath(), 'dist', process.platform === 'win32' ? 'icon.ico' : 'icon.png');
 const canBeGlass = process.platform === 'win32' && Number(os.release().split('.')[2]) >= 22_621;
-const glassTint = 'BF';
 const system = `${{ win32: 'Windows', darwin: 'macOS' }[process.platform as string] ?? 'Linux'} ${process.getSystemVersion()}`;
 
 let uses = 0;
@@ -87,6 +87,8 @@ type Options = {
   extensions: Extensions | null;
   isFirstStart: () => boolean;
   settings: () => StoredSettings;
+  bookmarksChanged: () => void;
+  sync: Sync | null;
   changeSettings: (change: Partial<StoredSettings>) => void;
   openPrivateWindow: (urls?: string[]) => void;
   profile: string | null;
@@ -735,6 +737,18 @@ export class MellowWindow implements BrowserHost {
         return void this.#saveSettings();
       case 'load-settings':
         return void this.#loadSettings();
+      case 'start-sync':
+        return void this.#startSync();
+      case 'join-sync':
+        return void this.#options.sync?.join(command.text);
+      case 'renew-sync':
+        return void this.#options.sync?.startAnew();
+      case 'sync-settings':
+        return void this.#options.sync?.setSettings(command.on);
+      case 'copy-sync-code':
+        return void clipboard.writeText(this.#options.sync?.info?.code ?? '');
+      case 'stop-sync':
+        return void this.#stopSync();
       case 'choose-download-folder':
         return void this.#chooseDownloadFolder();
       case 'reset-download-folder':
@@ -1037,6 +1051,25 @@ export class MellowWindow implements BrowserHost {
       clipboard.writeText(`${contact}\n\n${body}`);
       if (!this.base.isDestroyed()) this.tell(this.#texts.mailFailed, withName(this.#texts.mailFailedDetail, contact));
     }
+  }
+
+  async #startSync(): Promise<void> {
+    const { sync } = this.#options;
+    if (!sync || sync.info) return;
+    const { filePaths: [folder] } = await dialog.showOpenDialog(this.base, { properties: ['openDirectory', 'createDirectory', 'dontAddToRecent'] });
+    if (!folder || sync.info || this.base.isDestroyed()) return;
+    try {
+      await rmdir(await mkdtemp(path.join(folder, 'mellow-')));
+    } catch {
+      return this.tell(this.#texts.folderRefused, folder);
+    }
+    sync.start(folder);
+  }
+
+  async #stopSync(): Promise<void> {
+    const { sync } = this.#options;
+    if (!sync?.info || !(await this.confirmText(this.#texts.syncStopTitle, this.#texts.syncStopDetail, this.#texts.turnOff))) return;
+    await sync.stop();
   }
 
   async #chooseDownloadFolder(): Promise<void> {
@@ -1632,7 +1665,9 @@ export class MellowWindow implements BrowserHost {
 
   #paint(): void {
     const isGlass = this.#wantsGlass && this.base.isVisible();
-    const color = isGlass ? `#${glassTint}${this.#colors.bar.slice(1)}` : this.#colors.bar;
+    const isDark = nativeTheme.shouldUseDarkColors;
+    const tint = glassTints[isDark ? 'dark' : this.isPrivate ? 'mixed' : 'light'];
+    const color = isGlass ? `#${tint}${this.#colors.bar.slice(1)}` : this.#colors.bar;
     if (this.#painted === color) return;
     if (this.#isGlass !== isGlass) this.base.setBackgroundMaterial(isGlass ? 'acrylic' : 'none');
     this.#isGlass = isGlass;
@@ -1792,10 +1827,12 @@ export class MellowWindow implements BrowserHost {
       extensions: extensions?.buttons(active.contents) ?? [],
       store: store ? { id: store, added: extensions!.has(store) } : null,
       update: this.#options.updates.state,
+      sync: this.#options.sync?.info ?? null,
       version: app.getVersion(),
       system,
       restartNeeded: this.#options.settings().tweaks.join() !== this.#options.tweaks.join(),
     };
+    if (revision !== this.#sentBookmarks) this.#options.bookmarksChanged();
     this.#sentBookmarks = revision;
     this.#ui.webContents.send('ui:state', state);
   }

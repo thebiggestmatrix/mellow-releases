@@ -13,6 +13,7 @@ const [step, work] = process.argv.slice(2);
 if (process.platform !== 'linux' || !['build', 'run'].includes(step) || !path.isAbsolute(work ?? '')) throw new Error('On Linux: node tests/packaged/linux.mjs build|run /work/folder');
 const { version: oldVersion } = JSON.parse(await readFile('package.json', 'utf8'));
 const newVersion = '99.0.0';
+const foreignVersion = '98.0.0';
 const port = 18_347;
 const isRpm = existsSync('/etc/fedora-release') || existsSync('/usr/bin/zypper');
 const format = isRpm ? 'rpm' : 'deb';
@@ -24,7 +25,7 @@ if (step === 'build') {
   assert.match(settings, /^publish:\n(?: .+\n)+/m);
   const config = path.join(work, 'electron-builder.yml');
   await writeFile(config, settings.replace(/^publish:\n(?: .+\n)+/m, `publish:\n  provider: generic\n  url: http://127.0.0.1:${port}\n`));
-  for (const version of [oldVersion, newVersion]) {
+  for (const version of [oldVersion, foreignVersion, newVersion]) {
     execFileSync('npx', ['electron-builder', '--linux', '--x64', '--publish=never', '--config', config, '-c.deb.compression=gz', '-c.rpm.compression=gzip', `-c.extraMetadata.version=${version}`, `-c.directories.output=${path.join(work, version)}`], { stdio: ['ignore', 'ignore', 'inherit'] });
   }
   await copyFile(path.join(work, newVersion, 'latest-linux.yml'), path.join(work, 'good.yml'));
@@ -37,6 +38,7 @@ const program = '/opt/Mellow/mellow';
 const home = await mkdtemp(path.join(os.tmpdir(), 'mellow-linux-'));
 const profile = path.join(home, '.config', 'Mellow');
 const refusal = path.join(home, 'refused');
+const swap = path.join(home, 'swapped');
 const wait = (time) => new Promise((resolve) => setTimeout(resolve, time));
 async function until(what, check, limit = 40_000) {
   for (const end = Date.now() + limit; Date.now() < end; await wait(250)) if (await check()) return;
@@ -49,6 +51,12 @@ const currentVersion = () => {
 };
 const hasZypper = existsSync('/usr/bin/zypper');
 const install = (file) => (hasZypper ? root('zypper', '--non-interactive', 'install', '--allow-unsigned-rpm', file) : isRpm ? root('dnf', 'install', '-y', file) : root('env', 'DEBIAN_FRONTEND=noninteractive', 'apt-get', 'install', '-y', file));
+const passwordWindow = `#!/bin/bash
+[ -e "$MELLOW_TEST_REFUSAL" ] && exit 126
+[ -e "$MELLOW_TEST_SWAP" ] && cp "$(cat "$MELLOW_TEST_SWAP")" "$HOME"/.cache/mellow-updater/pending/Mellow-* && touch "$MELLOW_TEST_SWAP.done"
+[ "$1" = --disable-internal-agent ] && shift
+exec sudo "$@"
+`;
 const remove = () => (isRpm ? root('rpm', '-e', 'mellow') : root('dpkg', '--purge', 'mellow'));
 const running = () => spawnSync('pgrep', ['-x', 'mellow']).status === 0;
 const inHome = { ...process.env, HOME: home, XDG_CONFIG_HOME: path.join(home, '.config'), XDG_CACHE_HOME: path.join(home, '.cache'), XDG_DATA_HOME: path.join(home, '.local/share') };
@@ -57,7 +65,10 @@ const variant = (name) => path.join(work, `${name}.yml`);
 const manifest = path.join(work, newVersion, 'latest-linux.yml');
 for (const name of ['unsigned', 'forged']) await copyFile(manifest, variant(name));
 await signUpdate(variant('forged'), generateKeyPairSync('ed25519', { publicKeyEncoding: { type: 'spki', format: 'pem' }, privateKeyEncoding: { type: 'pkcs8', format: 'pem' } }).privateKey);
-assert.match(await readFile(variant('good'), 'utf8'), /^signature: /m, 'good.yml is not signed');
+const good = await readFile(variant('good'), 'utf8');
+assert.match(good, /^signature: /m, 'good.yml is not signed');
+await writeFile(variant('renamed'), good.replaceAll(/(url|path): Mellow-\S+(\.\w+)$/gm, `$1: "Mellow-1';touch hacked;'$2"`));
+assert.notEqual(await readFile(variant('renamed'), 'utf8'), good);
 
 const requests = [];
 let feed = 'none';
@@ -105,6 +116,8 @@ const isOffered = (offer) => offer.evaluate((button) => !button.hidden);
 const lineOf = (pid) => readFile(`/proc/${pid}/cmdline`, 'utf8').then((text) => text.split('\0'), () => []);
 
 try {
+  await writeFile(path.join(home, 'pkexec'), passwordWindow);
+  root('install', '-m', '755', path.join(home, 'pkexec'), '/usr/bin/pkexec');
   install(path.join(work, oldVersion, packageFile(oldVersion)));
   assert.equal(currentVersion(), oldVersion);
   const foreign = execFileSync('find', ['/opt/Mellow', '(', '!', '-user', 'root', '-o', '-perm', '-o+w', ')', '!', '-type', 'l']).toString();
@@ -135,7 +148,7 @@ try {
   const check = () => zero.ui.locator('#check-updates').dispatchEvent('click');
   const status = () => zero.ui.locator('#check-updates span').textContent();
   assert.equal(await zero.ui.locator('#check-updates kbd').textContent(), oldVersion);
-  for (feed of ['none', 'unsigned', 'forged']) {
+  for (feed of ['none', 'unsigned', 'forged', 'renamed']) {
     const before = asked('.yml');
     await check();
     await until(`refused: ${feed}`, async () => asked('.yml') > before && (await status()).startsWith('The update failed'));
@@ -148,7 +161,7 @@ try {
   assert.equal(await isOffered(zero.offer), false);
   await zero.quit();
   assert.equal(currentVersion(), oldVersion);
-  console.log('ok: the sandbox works; a missing file, a missing signature, a foreign signature and a swapped file are refused');
+  console.log('ok: the sandbox works; a missing file, a missing signature, a foreign signature, a changed file name and a swapped file are refused');
 
   feed = 'good';
   const first = await start({ MELLOW_TEST_REFUSAL: refusal });
@@ -161,7 +174,7 @@ try {
   console.log('ok: an ordinary quit installs nothing');
 
   const relaunched = async (wanted, name, before = async () => {}) => {
-    const { ui, offer, exited } = await start({ MELLOW_TEST_REFUSAL: refusal });
+    const { ui, offer, exited } = await start({ MELLOW_TEST_REFUSAL: refusal, MELLOW_TEST_SWAP: swap });
     await until('update offer', () => isOffered(offer));
     await ui.getByRole('combobox').fill(`http://127.0.0.1:${port}/page`);
     await ui.getByRole('combobox').press('Enter');
@@ -187,7 +200,14 @@ try {
     await writeFile(pending, content);
   });
   console.log('ok: a file swapped after the download gets no administrator rights');
+  await writeFile(swap, path.join(work, foreignVersion, packageFile(foreignVersion)));
+  await relaunched(oldVersion, 'refusal of a file swapped while the password window is open');
+  assert.ok(existsSync(`${swap}.done`), 'the file was really swapped');
+  await rm(swap);
+  assert.equal(existsSync('/var/cache/mellow-update'), false);
+  console.log('ok: another working package, put there while the password window is open, is not installed');
   await relaunched(newVersion, 'restart in the new version');
+  assert.equal(existsSync('/var/cache/mellow-update'), false);
   assert.equal(await realpath('/usr/bin/mellow'), program, 'the command stays after an update');
   console.log('ok: update on demand, back to the program and tabs');
 

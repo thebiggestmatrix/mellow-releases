@@ -307,11 +307,12 @@ test('settings are found in every part by words without accents', async ({ launc
   await expect(panel(ui).getByRole('tab', { selected: true })).toHaveCount(0);
   await expect(panel(ui).getByRole('group', { name: 'Language' })).toBeVisible();
   await search.fill('GOOGLE');
-  await expect(groups).toHaveCount(2);
+  await expect(groups).toHaveCount(3);
+  await expect(panel(ui).getByRole('group', { name: 'Sync through a folder' })).toBeVisible();
   await expect(panel(ui).getByRole('group', { name: 'Search engine', exact: true })).toBeVisible();
   await expect(panel(ui).getByRole('group', { name: 'Chrome Web Store' })).toBeVisible();
   await search.fill('tabs on the side');
-  await expect(headings).toHaveText(['Tabs and bar']);
+  await expect(headings).toHaveText(['Tabs and bar', 'Start and files']);
   await search.fill('pages');
   expect(await headings.count()).toBeGreaterThan(1);
   await search.fill('xyzzy');

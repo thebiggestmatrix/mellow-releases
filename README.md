@@ -56,6 +56,7 @@ What is protected and what is not is in the [threat model](docs/threat-model.md)
 - a new tab page with a logo, clock, bookmarks and your own picture, or empty
 - shortcuts you can change, a choice of bar buttons, selected Chromium settings, battery saving
 - profiles with separate tabs, bookmarks, history, cookies and extensions
+- bookmarks and settings synced between computers through a folder you choose, encrypted and without an account
 - settings you can save to a file and load on another computer
 - a short tour with setup and music on the first start, which you can skip
 - DuckDuckGo by default, six other search engines or your own

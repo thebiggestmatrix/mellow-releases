@@ -617,6 +617,46 @@
                 <button class="button" id="choose-default" data-text="chooseDefault"></button>
               </div>
             </fieldset>
+            <fieldset class="ordinary-only" id="sync" aria-describedby="sync-hint">
+              <legend data-text="sync"></legend>
+              <p class="hint" id="sync-hint" data-text="syncHint"></p>
+              <div class="row">
+                <button class="button" id="start-sync" data-text="syncStart"></button>
+              </div>
+              <div id="sync-details" hidden>
+                <p id="sync-folder"></p>
+                <p class="hint" id="sync-last"></p>
+                <p id="sync-problem" role="status"></p>
+                <form id="join-sync" hidden>
+                  <label for="sync-other-code" data-text="syncOtherCode"></label>
+                  <input id="sync-other-code" type="text" autocomplete="off" autocapitalize="characters" spellcheck="false" aria-describedby="sync-problem">
+                  <div class="row">
+                    <button class="button" data-text="syncJoin"></button>
+                    <button class="button quiet" id="renew-sync" type="button" data-text="syncRenew"></button>
+                  </div>
+                </form>
+                <div id="sync-code-row">
+                  <h4 data-text="syncCode"></h4>
+                  <p id="sync-code"></p>
+                  <p class="hint" id="sync-code-hint" data-text="syncCodeHint"></p>
+                  <div class="row">
+                    <button class="button" id="copy-sync-code" data-text="copyCode" aria-describedby="sync-code-hint"></button>
+                    <p id="sync-copied" role="status"></p>
+                  </div>
+                  <div role="radiogroup" aria-labelledby="sync-settings-label" aria-describedby="sync-settings-hint">
+                    <h4 id="sync-settings-label" data-text="syncSettings"></h4>
+                    <div class="choice">
+                      <label><input type="radio" name="syncSettings" value="off"><span data-text="off"></span></label>
+                      <label><input type="radio" name="syncSettings" value="on"><span data-text="on"></span></label>
+                    </div>
+                    <p class="hint" id="sync-settings-hint" data-text="syncSettingsHint"></p>
+                  </div>
+                </div>
+                <div class="row">
+                  <button class="button quiet" id="stop-sync" data-text="syncStop"></button>
+                </div>
+              </div>
+            </fieldset>
             <fieldset class="ordinary-only" aria-describedby="settings-file-hint">
               <legend data-text="settingsInFile"></legend>
               <p class="hint" id="settings-file-hint" data-text="settingsFileHint"></p>

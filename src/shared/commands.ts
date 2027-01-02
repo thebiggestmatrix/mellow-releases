@@ -142,11 +142,13 @@ export type UiState = Settings & Choices & {
   extensions: ExtensionButton[];
   store: { id: string; added: boolean } | null;
   update: UpdateState;
+  sync: SyncInfo | null;
   version: string;
   system: string;
   restartNeeded: boolean;
 };
 
+export type SyncInfo = { folder: string; code: string; withSettings: boolean; last: number; problem: '' | 'folder' | 'failed' | 'other' | 'wrong' };
 export type UpdateState = { status: 'off' | 'idle' | 'checking' | 'current' | 'downloading' | 'ready' | 'failed'; version: string };
 
 export type Command =
@@ -176,7 +178,8 @@ export type Command =
   | { type: 'remove-awake'; site: string }
   | { type: 'forget-permission'; origin: string; kind: PermissionKind }
   | { type: 'set-key'; name: KeyName; keys: string }
-  | { type: 'set-recording'; on: boolean }
+  | { type: 'set-recording' | 'sync-settings'; on: boolean }
+  | { type: 'join-sync'; text: string }
   | { type: 'set-style'; host: string; text: string }
   | { type: 'open-beside'; url: string }
   | { type: 'set-overlay'; open: boolean }
@@ -207,7 +210,7 @@ export type Command =
   | { type: 'place-folder'; folder: string[]; before: string[] }
   | { type: 'open-extension'; id: string; right: number }
   | { type: 'toggle-split' | 'close-glance' | 'keep-glance' | 'split-glance' }
-  | { type: 'new-tab' | 'back' | 'forward' | 'stop' | 'focus-page' | 'new-private-window' | 'toggle-bookmark' | 'toggle-protection' | 'clear-data' | 'check-updates' | 'install-update' | 'open-anyway' | 'leave-page' | 'choose-picture' | 'remove-picture' | 'choose-download-folder' | 'reset-download-folder' | 'open-download-folder' | 'reset-keys' | 'restart' | 'open-graphics' | 'open-find' | 'close-find' | 'print' | 'save-pdf' | 'save-image' | 'open-style' | 'reopen-tab' | 'toggle-full-screen' | 'toggle-tools' | 'choose-default' | 'stop-sharing' | 'toggle-reader' | 'toggle-float' | 'toggle-hiding' | 'undo-hiding' | 'show-hidden' | 'toggle-dimming' | 'save-settings' | 'load-settings' };
+  | { type: 'new-tab' | 'back' | 'forward' | 'stop' | 'focus-page' | 'new-private-window' | 'toggle-bookmark' | 'toggle-protection' | 'clear-data' | 'check-updates' | 'install-update' | 'open-anyway' | 'leave-page' | 'choose-picture' | 'remove-picture' | 'choose-download-folder' | 'reset-download-folder' | 'open-download-folder' | 'reset-keys' | 'restart' | 'open-graphics' | 'open-find' | 'close-find' | 'print' | 'save-pdf' | 'save-image' | 'open-style' | 'reopen-tab' | 'toggle-full-screen' | 'toggle-tools' | 'choose-default' | 'stop-sharing' | 'toggle-reader' | 'toggle-float' | 'toggle-hiding' | 'undo-hiding' | 'show-hidden' | 'toggle-dimming' | 'save-settings' | 'load-settings' | 'start-sync' | 'stop-sync' | 'renew-sync' | 'copy-sync-code' };
 
 export type PanelName = 'history' | 'downloads' | 'tour' | 'find' | 'bookmark' | 'group' | 'switcher' | 'style';
 export const mostEngines = 50;
@@ -389,7 +392,10 @@ export function parseCommand(value: unknown): Command | null {
       return name && (input.keys === '' || isCombo(input.keys)) ? { type: 'set-key', name, keys: input.keys } : null;
     }
     case 'set-recording':
-      return typeof input.on === 'boolean' ? { type: 'set-recording', on: input.on } : null;
+    case 'sync-settings':
+      return typeof input.on === 'boolean' ? { type: input.type, on: input.on } : null;
+    case 'join-sync':
+      return typeof input.text === 'string' && input.text.length <= longestSearch ? { type: 'join-sync', text: input.text } : null;
     case 'set-style':
       return isHost(input.host) && typeof input.text === 'string' && input.text.length <= longestStyle ? { type: 'set-style', host: input.host, text: input.text } : null;
     case 'forget-permission': {
@@ -523,6 +529,10 @@ export function parseCommand(value: unknown): Command | null {
     case 'choose-picture':
     case 'save-settings':
     case 'load-settings':
+    case 'start-sync':
+    case 'stop-sync':
+    case 'renew-sync':
+    case 'copy-sync-code':
     case 'remove-picture':
     case 'choose-download-folder':
     case 'reset-download-folder':
